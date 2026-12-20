@@ -1,14 +1,16 @@
 """Checks beyond rounded table values, including counterexamples to invalid joins and unified audit invariants."""
 
 import json
+import re
 import unittest
 from collections import Counter, defaultdict
 from decimal import Decimal
 from hashlib import sha256
 from math import log
 from statistics import mean
+from xml.etree import ElementTree
 
-from analysis import ROOT, audit, bets, clues, extensions, paired, read
+from analysis import ROOT, audit, bets, clues, extensions, figures, paired, read
 from reproduce import PAPER, check_figures, check_tables, evidence
 
 
@@ -21,6 +23,41 @@ class Paper(unittest.TestCase):
         self.assertEqual(evidence(self.ext), (PAPER / "evidence.tex").read_text(encoding="utf-8"))
         self.assertEqual(check_tables(evidence(self.ext)), 21)
         check_figures(self.ext)
+
+    def test_figures_in_reading_order(self):
+        main = ("movies", "assignments", "mechanisms", "boards", "calibration", "betting", "controls_ood")
+        supplement = ("gain", "interaction", "distractors")
+        for document, order in (("report", main), ("supplement", supplement)):
+            source = (PAPER / f"{document}.tex").read_text(encoding="utf-8")
+            names = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\.pdf\}", source)
+            self.assertEqual(tuple(names), order)
+        # The original gain plot is archived. All other embedded figures are regenerated.
+        self.assertEqual(set(figures.RENDERERS), set(main + supplement) - {"gain"})
+        for stem in figures.RENDERERS:
+            with self.subTest(stem=stem):
+                svg = ElementTree.parse(PAPER / f"{stem}.svg").getroot()
+                self.assertEqual(svg.get("role"), "img")
+                self.assertEqual(svg.get("aria-labelledby"), "title desc")
+                for tag in ("title", "desc"):
+                    self.assertTrue(svg.findtext(f"{{*}}{tag}[@id='{tag}']"))
+
+    def test_food_pair_outcomes(self):
+        pairs = bets.validation()
+        self.assertEqual(figures.bet_outcomes(pairs, "top"), (55, 6, 0, 11))
+        self.assertEqual(figures.bet_outcomes(pairs, "target_1"), (61, 10, 1, 0))
+
+    def test_controls_including_ties(self):
+        for model, expected in (("exp3a", ("1", "9", "13–14")), ("exp3b", ("1", "1", "1"))):
+            arms = self.ext[model]["res"]
+            controls = [arm for k, arm in arms.items() if k.startswith("ctrl_")]
+            self.assertEqual(len(controls), 19)
+            measures = (lambda r: r["loto_D"], lambda r: r["random_rank"] - r["rank"], lambda r: r["hits"])
+            for measure, places in zip(measures, expected, strict=True):
+                self.assertEqual(
+                    figures._place(measure(arms["doubled"]), [measure(r) for r in controls]), places
+                )
+            for topic, margin, others, _ in figures.topic_effects(arms):
+                self.assertGreater(margin, max(others), topic)
 
     def test_two_answers_per_question_pair(self):
         rows = [{"roll": 0, "side": i} for i in (0, 1)]
@@ -255,7 +292,11 @@ class Paper(unittest.TestCase):
         sp = e2a["splits"]["D"]
         self.assertGreater(sp["E_share"], 0.90)
         self.assertGreater(sp["live_frozen_ratio"], 0.50)
-        self.assertAlmostEqual(sp["I_tot"], sp["I_held"] + sp["I_transfer"], places=10)
+        for donor, held, swap in figures.interaction_terms(self.ext):
+            with self.subTest(donor=donor):
+                self.assertLess(held, 0)
+                self.assertGreater(swap, 0)
+                self.assertAlmostEqual(sp["I_tot"], held + swap, places=10)
         self.assertEqual(e2a["res"]["10_E_2x"]["hits"], 39)
         self.assertGreater(e2a["res"]["10_E_2x"]["hits"], e2a["res"]["11_EL_2x"]["hits"])
         self.assertAlmostEqual(sp["drop_doubled"], 0.793747, places=6)

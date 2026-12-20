@@ -6,7 +6,9 @@ Start with [the Movies row](clues.csv?plain=1#L6). The key is `pair=1, order=ear
 
 The [main paper](../paper/report.pdf) has tables 1–5. The [supplement](../paper/supplement.pdf) has tables S1–S16. Head indices start at zero. For example, `32.0` means layer 32, head 0. [design.json](design.json) records the model revisions, board definitions, selected heads, controls, measurements and file hashes.
 
-The [seven main figures](../analysis/figures.py) use the same rows as the tables. Figures 1–2 follow one film pair. Figure 3 uses the activation replacements in [mechanisms_scores.csv](mechanisms_scores.csv). Figures 4 and 7 compare each model's own selected group with its 19 controls. Figure 5 refits the inverse temperature for every held-out topic and condition. Figure 6 uses the held-out [bets](bets.csv) with grid 1, table 1, points and Pizza as favourite.
+The [seven main figures](../analysis/figures.py) use the same rows as the tables. Figures 1–2 follow one film pair. Figure 3 uses the activation replacements in [mechanisms_scores.csv](mechanisms_scores.csv). Figures 4 and 7 compare each model's own selected group with its 19 controls. Figure 5 refits the inverse temperature for every held-out topic and condition. Figure 6 follows one held-out [bet pair](bets.csv) with grid 1, table 1, points and Pizza as favourite, then counts all 72 pairs.
+
+In the supplement, Figure S2 uses the same activation replacements as Figure 3 to decompose the interaction between early and late heads. Figure S3 counts distractor choices in [the four-board betting experiment](multiboard_bets.csv). Figure S1 and the [five corrections](../paper/runner-up.svg) come from the original study.
 
 ## Reading the measurements
 
@@ -68,7 +70,7 @@ python3 reproduce.py
 python3 -m unittest discover -s tests -v
 ```
 
-The first command compares the regenerated [table values](../paper/evidence.tex) and seven SVGs with the published copies. It checks the worked ticket example directly in [report.tex](../paper/report.tex), covering 21 tables in total. The tests check the release layout and hashes, including both original figures. In a Git clone, `python3 tests/test_layout.py --index` checks the staged files.
+The first command compares the regenerated [table values](../paper/evidence.tex) and nine SVGs with the published copies. It checks the worked ticket example directly in [report.tex](../paper/report.tex), covering 21 tables in total. The tests check the release layout and hashes, including both original figures. In a Git clone, `python3 tests/test_layout.py --index` checks the staged files.
 
 To build both PDFs, install Tectonic, Cairo and CairoSVG. The first Tectonic run may download TeX resources.
 
@@ -92,7 +94,7 @@ python analysis/export.py build/archive build/export
 for file in build/export/*.csv; do cmp "$file" "data/$(basename "$file")" || exit 1; done
 ```
 
-Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.2.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.2.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
+Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.3.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.3.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
 
 ```sh
 unzip -q build/pairwise-accuracy-protocol.zip -d build

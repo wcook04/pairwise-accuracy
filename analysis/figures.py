@@ -11,7 +11,6 @@ MUTED = "#334155"
 SLATE = "#52677b"
 GRID = "#dbe4ed"
 RULE = "#a9bdcc"
-ZERO = "#617991"
 BLUE = "#1d4ed8"
 TEAL = "#007961"
 RUST = "#a3480b"
@@ -57,250 +56,189 @@ def _polyline(pts, stroke, width=2.4, dash=None):
 
 
 def calibration_svg(data):
-    """Show how rescaling and the head edit affect two log-loss readouts."""
-    width, height = 1070, 405
+    """Plot the confidence-only counterexample and align raw and scaled intervention effects."""
     el = _svg_open(
-        width,
-        height,
-        "Log loss before and after temperature scaling",
-        "At left, multiplying the unedited Qwen3-4B clue scores by 0.35 instead of 0.15 "
-        "lowers matched loss and raises shuffled loss without changing any rank. At right, "
-        "changes from each unedited model are compared at raw scores and after fitting "
-        "temperature on the other topics. Values are in nats per scored prompt.",
+        1030,
+        391,
+        "Rescaling changes log loss even when ranks stay fixed",
+        "On the original prompts, higher confidence reduces actual loss and raises random loss. "
+        "On new boards the eight-head edit raises raw loss in both models and lowers it after scaling.",
     )
-
     archive = data["archived"]
     rows_by_topic = {topic: [] for topic in clues.TOPICS}
     for row in archive["names"]["unedited"]["rows"]:
         rows_by_topic[row["topic"]].append(row)
 
     def eval_alpha(alpha):
-        log_loss = sum(
-            sum(-audit.log_softmax_at(row["z"], row["ti"], alpha) for row in rows) / len(rows)
+        actual = mean(
+            mean(-audit.log_softmax_at(r["z"], r["ti"], alpha) for r in rows)
             for rows in rows_by_topic.values()
-        ) / len(rows_by_topic)
-        margin = sum(
-            sum(alpha * row["margin"] for row in rows) / len(rows) for rows in rows_by_topic.values()
-        ) / len(rows_by_topic)
-        return log_loss, log_loss + 0.5 * margin
+        )
+        margin = mean(mean(alpha * r["margin"] for r in rows) for rows in rows_by_topic.values())
+        return actual, actual + margin / 2
 
-    lx0, lx1, ly0, ly1 = 38.0, 447.0, 119.0, 276.0
-    el.append(_text(14, 28, "A. Rescaling with fixed ranks", 23, INK, weight=700))
-    el.append(_text(14, 52, "Unedited Qwen3-4B · 48 original clue prompts", 16, MUTED))
-    el.append(_line(16, 78, 43, 78, BLUE, 2.8))
-    el.append(_text(50, 83, "Matched to cue", 15, INK))
-    el.append(_line(200, 78, 227, 78, RUST, 2.8, "6,4"))
-    el.append(_text(234, 83, "Random assignment", 15, INK))
-    el.append(_text(16, 108, "Log loss (nats per prompt)", 15, MUTED))
-
-    def mx(alpha):
-        return lx0 + (alpha - 0.05) / 0.95 * (lx1 - lx0)
+    el += [
+        _text(8, 28, "A    Change confidence only", 24, INK, weight=700),
+        _text(8, 61, "Original 4B predictions · loss in nats", 19, MUTED),
+        _line(424, 7, 424, 382, GRID, 2),
+        _text(448, 28, "B    Double the selected heads", 24, INK, weight=700),
+        _text(448, 61, "Change in actual loss · negative is better", 19, MUTED),
+    ]
 
     def my(loss):
-        return ly1 - (loss - 1.0) / 5.2 * (ly1 - ly0)
+        return 307 - (loss - 1.2) * 137
 
-    el.append(_rect(mx(0.15), ly0, mx(0.35) - mx(0.15), ly1 - ly0, "#f1f5f9"))
-    for loss in (1, 2, 3, 4, 5, 6):
+    for loss in (1.5, 2.0, 2.5):
         yy = my(loss)
-        el.append(_line(lx0, yy, lx1, yy, GRID))
-        el.append(_text(lx0 - 9, yy + 5, str(loss), 15, MUTED, "end"))
-    for alpha in (0.15, 0.35, 0.60, 0.80, 1.00):
-        xx = mx(alpha)
-        example_endpoint = alpha in (0.15, 0.35)
-        el.append(_line(xx, ly0, xx, ly1, RULE if example_endpoint else GRID, 1.0))
-        el.append(_text(xx, ly1 + 21, f"{alpha:.2f}", 15, MUTED, "middle"))
-    el.append(_text((lx0 + lx1) / 2, ly1 + 44, "Inverse temperature α", 16, MUTED, "middle"))
-
-    matched_points, random_points = [], []
-    for index in range(48):
-        alpha = 0.06 + index * (0.94 / 47)
-        matched, random = eval_alpha(alpha)
-        matched_points.append((mx(alpha), my(matched)))
-        random_points.append((mx(alpha), my(random)))
-    el.append(_polyline(matched_points, BLUE, 2.8))
-    el.append(_polyline(random_points, RUST, 2.8, "6,4"))
-
-    counterexample = archive["counterexample"]
-    start, end = counterexample[0.15], counterexample[0.35]
-    for alpha, point in ((0.15, start), (0.35, end)):
-        el.append(_circle(mx(alpha), my(point["ll"]), 4.7, BLUE))
-        el.append(_circle(mx(alpha), my(point["rnd"]), 4.7, RUST))
-    el.append(_text(16, 350, "From α = 0.15 to 0.35", 16, INK, weight=700))
-    matched_change = f"{end['ll'] - start['ll']:+.3f}".replace("-", "−")
-    el.append(_text(16, 375, f"Matched {matched_change} nats", 16, BLUE))
-    el.append(_text(202, 375, f"Random {end['rnd'] - start['rnd']:+.3f} nats", 16, RUST))
-    el.append(_line(476, 15, 476, 375, GRID, 1.0))
-
-    rx0, rx1, ry0, ry1 = 652.0, 1032.0, 116.0, 321.0
-    el.append(_text(497, 28, "B. Log-loss change after doubling heads", 23, INK, weight=700))
-    el.append(_circle(504, 56, 5.1, "#ffffff", SLATE, 2.0))
-    el.append(_text(517, 61, "Raw scores", 16, INK))
-    el.append(_circle(628, 56, 5.1, BLUE))
-    el.append(_text(641, 61, "Leave-one-topic-out temperature scaling", 16, INK))
-    el.append(_text(497, 86, "Each temperature is fitted on the other topics.", 16, MUTED))
-
+        el += [_line(51, yy, 300, yy, GRID, 1.5), _text(41, yy + 6, f"{loss:.1f}", 17, MUTED, "end")]
+    for x, factor in ((65, 0.15), (286, 0.35)):
+        el += [_line(x, 89, x, 309, RULE, 1.5, "6,4"), _text(x, 336, str(factor), 19, INK, "middle", 700)]
+    samples = [eval_alpha(0.15 + i * 0.005) for i in range(41)]
+    for kind, (name, key, ink, dash) in enumerate(
+        (("Actual", "ll", BLUE, None), ("Random", "rnd", RUST, "8,6"))
+    ):
+        pts = [(65 + i * 221 / 40, my(z[kind])) for i, z in enumerate(samples)]
+        el.append(_polyline(pts, ink, 3.5, dash))
+        for xx, yy in (pts[0], pts[-1]):
+            el.append(_circle(xx, yy, 6, "white" if dash else ink, ink, 2.5))
+        delta = archive["counterexample"][0.35][key] - archive["counterexample"][0.15][key]
+        yy = pts[-1][1]
+        el += [_text(307, yy - 3, name, 20, ink, weight=700), _text(307, yy + 23, _number(delta, 3), 22, ink)]
+    el.append(_text(176, 376, "Inverse temperature α", 20, MUTED, "middle"))
     regimes = (
-        ("4B original names", archive["names"], "doubled"),
-        ("4B original letters", archive["letters"], "doubled"),
-        ("4B new · eight", data["exp3a"]["res"], "doubled"),
-        ("4B new · four", data["exp3a"]["res"], "E_2x"),
-        ("1.7B new · eight", data["exp3b"]["res"], "doubled"),
+        ("4B names", archive["names"], "doubled"),
+        ("4B letters", archive["letters"], "doubled"),
+        ("4B · eight", data["exp3a"]["res"], "doubled"),
+        ("4B · four", data["exp3a"]["res"], "E_2x"),
+        ("1.7B · eight", data["exp3b"]["res"], "doubled"),
     )
 
     def rx(delta):
-        return rx0 + (delta + 1.25) / 2.9 * (rx1 - rx0)
+        return 668 + delta * 89
 
-    for delta in (-1.0, -0.5, 0.0, 0.5, 1.0, 1.5):
-        xx = rx(delta)
-        el.append(_line(xx, ry0, xx, ry1, ZERO if delta == 0 else GRID, 1.8 if delta == 0 else 1.0))
-        label = f"{delta:+.1f}".replace("-", "−") if delta else "0"
-        el.append(_text(xx, ry1 + 21, label, 15, MUTED, "middle"))
+    for tick in (-1, 0, 1):
+        xx = rx(tick)
+        el.extend(
+            [
+                _line(xx, 107, xx, 349, SLATE if tick == 0 else GRID, 1.6),
+                _text(xx, 375, _number(tick, 0), 18, MUTED, "middle"),
+            ]
+        )
+    el += [
+        _text(448, 106, "Original", 18, SLATE, weight=700),
+        _circle(830, 100, 6, "white", SLATE, 2),
+        _text(845, 106, "Raw", 19, SLATE, weight=700),
+        _rect(922, 93, 13, 13, BLUE),
+        _text(943, 106, "Scaled", 19, BLUE, weight=700),
+        _line(445, 200, 1021, 200, RULE),
+        _text(448, 227, "New boards", 18, SLATE, weight=700),
+    ]
+    for (label, arms, edit), y in zip(regimes, (137, 178, 252, 292, 332), strict=True):
+        raw, scaled = [arms[edit][k] - arms["unedited"][k] for k in ("ll_raw", "loto_ll")]
+        offset = 7 if abs(rx(raw) - rx(scaled)) < 16 else 0
+        el += [
+            _text(448, y + 7, label, 20, INK),
+            _line(rx(raw), y - offset, rx(scaled), y + offset, RULE, 3),
+            _circle(rx(raw), y - offset, 6, "white", SLATE, 2.5),
+            _rect(rx(scaled) - 6, y + offset - 6, 12, 12, BLUE),
+            _text(896, y + 7, _number(raw, 3), 20, SLATE, "end"),
+            _text(1010, y + 7, _number(scaled, 3), 21, BLUE, "end", 700),
+        ]
+    el.append(_text(1010, 375, "Nats per prompt", 18, MUTED, "end"))
+    return _finish(el)
 
-    section_rule = ry0 + (ry1 - ry0) * 2 / len(regimes)
-    el.append(_line(497, section_rule, 1050, section_rule, GRID))
-    for index, (label, arms, edit) in enumerate(regimes):
-        baseline, edited = arms["unedited"], arms[edit]
-        raw = edited["ll_raw"] - baseline["ll_raw"]
-        held_out = edited["loto_ll"] - baseline["loto_ll"]
-        yy = ry0 + (index + 0.5) * (ry1 - ry0) / len(regimes)
-        el.append(_text(497, yy + 5, label, 15, INK))
-        el.append(_line(rx(raw), yy, rx(held_out), yy, RULE, 2.0))
-        el.append(_circle(rx(raw), yy, 5.1, "#ffffff", SLATE, 2.0))
-        el.append(_circle(rx(held_out), yy, 5.1, BLUE))
-        for value, side, color in (
-            (raw, 1 if raw >= held_out else -1, SLATE),
-            (held_out, -1 if raw >= held_out else 1, BLUE),
-        ):
-            val = f"{value:+.3f}".replace("-", "−")
-            label_x = rx(value) + side * 10
-            label_left = label_x - 2 if side > 0 else label_x - 48
-            if label_left <= rx(0) <= label_left + 50:
-                el.append(_rect(label_left, yy - 9, 50, 17, "#ffffff"))
-            el.append(_text(label_x, yy + 5, val, 14, color, "start" if side > 0 else "end"))
 
-    el.append(_text((rx0 + rx1) / 2, 373, "Δ loss (edited − unedited, nats per prompt)", 16, MUTED, "middle"))
-    el.append("</svg>")
-    return "\n".join(el) + "\n"
+def _place(value, others):
+    """Inclusive positions, so a tie is visible rather than assigned its last place."""
+    first = 1 + sum(other > value for other in others)
+    last = 1 + sum(other >= value for other in others)
+    return str(first) if first == last else f"{first}–{last}"
 
 
 def controls_ood_svg(data):
-    """Compare selected eight-head edits with their matched groups."""
-    width, height = 1070, 466
+    """One common scale per outcome. Separate the selected mark from the comparison dots."""
     el = _svg_open(
-        width,
-        height,
-        "How do the selected heads compare with other groups?",
-        "Two rows show Qwen3-4B and Qwen3-1.7B on the same 96 unseen prompts. "
-        "Squares show the edit to the eight selected heads. Dots show edits "
-        "to nineteen layer-matched groups per model. Changes relative to each "
-        "unedited model show the two selected groups lead on scaled margin, "
-        "only 1.7B leads on rank benefit and the 4B group loses two correct answers.",
+        1060,
+        490,
+        "The same heads rank differently across outcomes",
+        "The 4B group is first on scaled margin, ninth on matching benefit and tied at positions 13 and 14 "
+        "on hits. The 1.7B group leads on each measure. Each group is compared with 19 controls.",
     )
-    el.append(_text(16, 32, "How do the selected heads compare with other groups?", 27, INK, weight=700))
-    el.append(_text(16, 57, "Change from each unedited model on the same 96 prompts", 18, MUTED))
-    el.append(_rect(508, 44, 12, 12, BLUE))
-    el.append(_text(528, 57, "Selected eight heads", 17, INK))
-    el.append(_circle(716, 50, 5, SLATE))
-    el.append(_text(729, 57, "19 layer-matched groups", 17, MUTED))
-    el.append(_line(946, 50, 966, 50, ZERO, 1.8, "4,3"))
-    el.append(_text(974, 57, "No change", 17, MUTED))
-
+    el += [
+        _rect(9, 10, 16, 16, BLUE),
+        _text(36, 26, "Selected heads", 20, INK),
+        _circle(218, 18, 6, SLATE),
+        _text(234, 26, "19 controls", 20, INK),
+        _line(390, 18, 420, 18, SLATE, 2, "5,4"),
+        _text(434, 26, "No change", 20, MUTED),
+        _text(1048, 26, "Farther right is better", 20, INK, "end", 700),
+    ]
     panels = (
-        (
-            "loto_D",
-            "Scaled cue margin",
-            "Change in D · nats",
-            23,
-            323,
-            -0.4,
-            0.4,
-            (-0.4, -0.2, 0, 0.2, 0.4),
-            3,
-        ),
-        (
-            "rank_benefit",
-            "Benefit of matching",
-            "Extra places gained",
-            387,
-            687,
-            -0.24,
-            0.36,
-            (-0.2, -0.1, 0, 0.1, 0.2, 0.3),
-            3,
-        ),
-        ("hits", "Correct answers", "Change in hits out of 96", 751, 1045, -6, 5.5, (-6, -4, -2, 0, 2, 4), 0),
+        ("loto_D", "Scaled margin", "Change in D · nats", 158, -0.4, 0.4, (-0.4, 0, 0.4), 3),
+        ("rank_benefit", "Benefit of matching", "Extra places gained", 475, -0.24, 0.35, (-0.2, 0, 0.3), 3),
+        ("hits", "Correct answers", "Change in hits out of 96", 793, -5.5, 4.5, (-5, 0, 4), 0),
     )
-
-    def draw_strip(x0, x1, y_top, lo, hi, ticks, ctrl_vals, target_val, precision):
-        """Adapt the original strip panel to shared zero-based comparisons."""
-        y_grid0 = y_top + 5
-        y_tgt = y_top + 22
-        y_ctrl = y_top + 39
-        y_axis = y_top + 112
-
-        def sx(value):
-            return x0 + (value - lo) / (hi - lo) * (x1 - x0)
-
-        for tick in ticks:
-            if tick != 0:
-                el.append(_line(sx(tick), y_grid0, sx(tick), y_axis, GRID, 1.0))
-            tick_text = (f"{tick:+g}" if tick else "0").replace("-", "−")
-            el.append(_text(sx(tick), y_axis + 20, tick_text, 16, MUTED, "middle"))
-
-        baseline = sx(0)
-        el.append(_line(baseline, y_grid0, baseline, y_axis, ZERO, 1.7, "4,3"))
-
-        lanes = []
-        for value in sorted(ctrl_vals):
-            x = sx(value)
-            for lane, prev_x in enumerate(lanes):
-                if x - prev_x >= 8:
-                    lanes[lane] = x
-                    break
-            else:
-                lane = len(lanes)
-                lanes.append(x)
-            y = y_ctrl + lane * 8
-            if y + 3.6 >= y_axis:
-                raise ValueError("Control dot stack exceeds the panel height")
-            el.append(_circle(x, y, 3.6, SLATE, SLATE, 0.8))
-
-        x = sx(target_val)
-        el.append(_rect(x - 6, y_tgt - 6, 12, 12, BLUE))
-        value = f"{target_val:+.{precision}f}".replace("-", "−")
-        near_right_edge = x > x1 - 64
-        left_of_baseline = 0 < baseline - x < 65 and x - x0 > 55
-        align = "end" if near_right_edge or left_of_baseline else "start"
-        el.append(_text(x + (-10 if align == "end" else 10), y_tgt + 5, value, 18, BLUE, align, 700))
-
-    for _, title, unit, x0, _, _, _, _, _ in panels:
-        el.append(_text(x0, 92, title, 22, INK, weight=700))
-        el.append(_text(x0, 115, unit, 17, MUTED))
-
+    for _, title, units, left, *_bounds in panels:
+        el += [
+            _text(left + 118, 76, title, 23, INK, "middle", 700),
+            _text(left + 118, 102, units, 19, MUTED, "middle"),
+        ]
     models = (
         ("Qwen3-4B", "exp3a", extensions.CTRL_SEEDS_4B),
         ("Qwen3-1.7B", "exp3b", extensions.CTRL_SEEDS_17B),
     )
-    for (model, data_key, seeds), y in zip(models, (147, 308), strict=True):
-        el.append(_line(16, y - 19, 1054, y - 19, RULE, 0.9))
-        el.append(_text(23, y, model, 18, INK, weight=700))
-        arms = data[data_key]["res"]
-        for metric, _, _, x0, x1, lo, hi, ticks, precision in panels:
+    for (model, key, seeds), y in zip(models, (153, 330), strict=True):
+        el += [
+            _line(8, y - 35, 1048, y - 35, RULE, 1.2),
+            _text(8, y + 6, model, 21, INK, weight=700),
+            _text(8, y + 36, "Rank of 20", 19, SLATE),
+        ]
+        arms = data[key]["res"]
+        for metric, _, _, left, lo, hi, ticks, precision in panels:
 
-            def measure(row, metric=metric):
-                if metric == "rank_benefit":
-                    return row["random_rank"] - row["rank"]
-                return row[metric]
+            def measure(row, field=metric):
+                return row["random_rank"] - row["rank"] if field == "rank_benefit" else row[field]
 
             baseline = measure(arms["unedited"])
-            controls = [measure(arms[seed]) - baseline for seed in seeds]
             selected = measure(arms["doubled"]) - baseline
-            if not all(lo <= value <= hi for value in (*controls, selected)):
-                raise ValueError(f"{model} {metric} falls outside the axis")
-            draw_strip(x0, x1, y + 8, lo, hi, ticks, controls, selected, precision)
+            controls = [measure(arms[k]) - baseline for k in seeds]
 
-    el.append("</svg>")
-    return "\n".join(el) + "\n"
+            def sx(v, low=lo, high=hi, x0=left):
+                if not low <= v <= high:
+                    raise ValueError("Control or selected group outside plot limits")
+                return x0 + 236 * (v - low) / (high - low)
+
+            el += [
+                _text(left + 118, y + 5, _number(selected, precision), 22, BLUE, "middle", 700),
+                _text(left + 118, y + 35, _place(selected, controls), 22, INK, "middle", 700),
+            ]
+            for tick in ticks:
+                xx = sx(tick)
+                el.append(
+                    _line(
+                        xx, y + 45, xx, y + 133, SLATE if not tick else GRID, 1.6, "5,4" if not tick else None
+                    )
+                )
+                if key == "exp3b":
+                    el.append(
+                        _text(xx, 483, (f"{tick:+g}" if tick else "0").replace("-", "−"), 18, MUTED, "middle")
+                    )
+            el.append(_rect(sx(selected) - 8, y + 44, 16, 16, BLUE))
+            lanes = []
+            for v in sorted(controls):
+                x = sx(v)
+                for lane, prev in enumerate(lanes):
+                    if x - prev >= 7.4:
+                        lanes[lane] = x
+                        break
+                else:
+                    lane = len(lanes)
+                    lanes.append(x)
+                yy = y + 67 + lane * 7.4
+                if yy > y + 138:
+                    raise ValueError(f"{model} {metric} has {lane + 1} lanes")
+                el.append(_circle(x, yy, 3.3, SLATE, SLATE, 0.4))
+    return _finish(el)
 
 
 def _finish(elements):
@@ -322,155 +260,188 @@ def _answer_line(el, left, right, start, end, ink, dashed=False):
 
 
 def movies_svg(data):
-    """Adapt the paired answer-line plot, with bars for the normalized probabilities."""
+    """The archive's actual 4x4 board and the month-swap study's paired answer lines."""
+    from textwrap import wrap
+
     el = _svg_open(
-        960,
-        328,
-        "Five leading films for cowboy, pixar, rescue",
-        "Toy Story moves from second to first, overtaking Titanic. Finding Nemo ranks fifth, then fourth.",
+        1080,
+        360,
+        "Which film wins on cowboy, pixar, rescue?",
+        "On the sixteen-film grid, Toy Story rises from second to first, displacing Titanic. "
+        "The paired rival, Finding Nemo, moves from fifth to fourth.",
     )
-    cells = {r["cell"]: r["name"] for r in read("scores", 768) if clues.key(r) == ("1", "early", "0")}
+    key = ("1", "early", "0")
+    cells = {r["cell"]: r["name"] for r in read("scores", 768) if clues.key(r) == key}
     names = [cells[c] for c in clues.CELLS]
-    colors = {"Toy Story": BLUE, "Titanic": RUST, "Finding Nemo": TEAL}
-    ranks = []
-    for offset, (label, arm) in zip(
-        (0, 572), (("Before", "unedited"), ("Eight heads doubled", "doubled")), strict=True
-    ):
-        row = next(r for r in data["archived"]["names"][arm]["rows"] if clues.key(r) == ("1", "early", "0"))
-        ranked = sorted(zip(names, row["p"], strict=True), key=lambda p: -p[1])[:5]
-        assert ranked[0][0] == row["top"]
-        el += [
-            _text(offset + 8, 30, label, 25, INK, weight=700),
-            _line(offset + 8, 48, offset + 381, 48, RULE),
-        ]
-        ranks.append({})
-        for i, (name, p) in enumerate(ranked):
-            y = 82 + 48 * i
-            ink = colors.get(name, SLATE)
-            ranks[-1][name] = y
-            el += [
-                _text(offset + 8, y + 7, str(i + 1), 19, MUTED),
-                _text(offset + 35, y + 7, name, 20, ink, weight=700 if name in colors else 400),
-                _rect(offset + 192, y - 8, 119, 16, GRID),
-                _rect(offset + 192, y - 8, 119 * p, 16, ink),
-                _text(offset + 381, y + 7, f"{p:.1%}", 19, ink, "end", 700),
-            ]
-    for name, ink in colors.items():
-        _answer_line(el, 402, 558, ranks[0][name], ranks[1][name], ink, name == "Finding Nemo")
-    el.append(
-        _text(8, 320, "Share of probability across all 16 films. Each bar runs from 0 to 100%.", 18, MUTED)
-    )
-    return _finish(el)
-
-
-def _matrix(el, x, y, heading, columns, rowlabels, values, fmt, highlight):
-    """Adapt Chameleon Active Design's two-by-two task example to a score matrix."""
-    cell_w, cell_h = 153, 53
-    el += [
-        _text(x - 147, y - 60, heading, 23, INK, weight=700),
-        _rect(x, y, 2 * cell_w, 2 * cell_h, "#f6f9fc", RULE),
-        _line(x, y + cell_h, x + 2 * cell_w, y + cell_h, RULE),
-        _line(x + cell_w, y, x + cell_w, y + 2 * cell_h, RULE),
+    before, after = [
+        extensions.keyed(data["archived"]["names"][arm]["rows"])[key] for arm in ("unedited", "doubled")
     ]
-    for col, name in enumerate(columns):
-        el.append(_text(x + (col + 0.5) * cell_w, y - 15, name, 19, INK, "middle", 700))
-    for i, label in enumerate(rowlabels):
-        top = y + i * cell_h
-        el.append(_text(x - 14, top + 34, label, 20, INK, "end"))
-        for j, v in enumerate(values[i]):
-            left = x + j * cell_w
-            active = highlight(i, j)
-            if active:
-                el.append(_rect(left + 3, top + 3, cell_w - 6, cell_h - 6, "#e9f0ff", BLUE, 2))
+    styles = {
+        before["target"]: (BLUE, "#e5eeff"),
+        before["top"]: (RUST, "#fff1e5"),
+        before["rival"]: (TEAL, "#e2f4ef"),
+    }
+    # Keep the grid in prompt order. The right-hand comparison uses rank among all sixteen.
+    el += [
+        _text(8, 30, "The film board", 26, INK, weight=700),
+        _text(1068, 30, "Rank on the same three clues", 26, INK, "end", 700),
+    ]
+    for i, name in enumerate(names):
+        x, y = 8 + 142 * (i % 4), 60 + 72 * (i // 4)
+        ink, shade = styles.get(name, (MUTED, "#f5f8fb"))
+        el.append(_rect(x, y, 138, 68, shade, ink if name in styles else GRID, 2 if name in styles else 1))
+        lines = wrap(name, 12 if len(name) > 13 else 13)
+        for j, line in enumerate(lines):
             el.append(
                 _text(
-                    left + cell_w / 2,
-                    top + 35,
-                    fmt(v),
-                    22,
-                    BLUE if active else SLATE,
+                    x + 69,
+                    y + 41 + (j - (len(lines) - 1) / 2) * 21,
+                    line,
+                    19,
+                    ink,
                     "middle",
-                    700 if active else 400,
+                    700 if name in styles else 400,
                 )
             )
+    el += [
+        _text(600, 76, "Before", 22, INK, weight=700),
+        _text(1068, 76, "After doubling", 22, INK, "end", 700),
+        _line(600, 89, 1068, 89, RULE, 1.6),
+    ]
+    ranks = []
+    for side, r in enumerate((before, after)):
+        ranked = sorted(zip(names, r["p"], strict=True), key=lambda p: -p[1])
+        if ranked[0][0] != r["top"]:
+            raise ValueError("Movie scores disagree with the recorded answer")
+        ranks.append({})
+        for i, (name, _) in enumerate(ranked[:5]):
+            y = 115 + i * 50
+            x = 600 if not side else 900
+            color = styles.get(name, (MUTED, None))[0]
+            el.append(_text(x, y + 7, str(i + 1), 19, SLATE))
+            el.append(_text(x + 24, y + 7, name, 20, color, weight=700 if name in styles else 400))
+            ranks[-1][name] = y
+    for name, (color, _) in styles.items():
+        _answer_line(el, 772, 882, ranks[0][name], ranks[1][name], color, name == before["rival"])
+    return _finish(el)
 
 
 def assignments_svg(data):
+    """Trace the two assignments, then plot their exact midpoint on a common loss scale."""
     el = _svg_open(
         960,
-        272,
-        "Read either diagonal of the same prediction matrix",
-        "Rows are predictions on cowboy and clownfish. The target diagonal has lower log loss than the swapped diagonal.",
+        296,
+        "Same film predictions, two ways to score them",
+        "Exchanging the two answers increases mean log loss from 0.878 to 2.440 nats. "
+        "A fair coin gives the midpoint, 1.659 nats.",
     )
     rows = extensions.keyed(data["archived"]["names"]["unedited"]["rows"])
     pair = [rows["1", "early", s] for s in ("0", "1")]
-    values = [[-audit.log_softmax_at(r["z"], r[k]) for k in ("ti", "ri")] for r in pair]
-    values[1].reverse()
-    for i, (x, title) in enumerate(((156, "A    Intended answers"), (650, "B    Exchanged answers"))):
-        _matrix(
-            el,
-            x,
-            94,
-            title,
-            [r["target"] for r in pair],
-            ("cowboy", "clownfish"),
-            values,
-            lambda v: f"{v:.3f}",
-            lambda row, col, offset=i: abs(col - row) == offset,
+    costs = []
+    for i, (x, title) in enumerate(((8, "A    Intended answers"), (504, "B    Exchanged answers"))):
+        el += [
+            _text(x, 27, title, 23, INK, weight=700),
+            _text(x + 446, 27, "Loss", 19, MUTED, "end"),
+            _line(x, 41, x + 446, 41, RULE),
+        ]
+        vals = []
+        for j, r in enumerate(pair):
+            y = 75 + j * 52
+            end = 75 + (j ^ i) * 52
+            val = -audit.log_softmax_at(r["z"], r["ri" if i else "ti"])
+            vals.append(val)
+            ink = TEAL if j else BLUE
+            el.append(_text(x + 106, y + 7, ("cowboy", "clownfish")[j], 21, ink, "end", 700))
+            _answer_line(el, x + 124, x + 214, y, end, ink, j == 1)
+            el.append(_text(x + 230, end + 7, pair[j ^ i]["target"], 20, INK))
+            el.append(_text(x + 446, end + 7, f"{val:.3f}", 21, INK, "end", 700))
+        costs.append(mean(vals))
+    el += [_line(480, 6, 480, 150, GRID, 2), _line(8, 161, 952, 161, RULE)]
+    expected = mean(costs)
+
+    def position(z):
+        return 128 + (z - costs[0]) / (costs[1] - costs[0]) * 704
+
+    el.append(_line(128, 228, 832, 228, SLATE, 2.5))
+    for i, (z, label) in enumerate(
+        zip((costs[0], expected, costs[1]), ("A   Actual", "Fair coin", "B   Exchanged"), strict=True)
+    ):
+        x = position(z)
+        ink = (BLUE, INK, RUST)[i]
+        el.extend(
+            [
+                _text(x, 206, label, 21, ink, "middle", 700),
+                _circle(x, 228, 8, "white" if i == 1 else ink, ink, 3),
+                _text(x, 269, f"{z:.3f} nats", 24, ink, "middle", 700),
+            ]
         )
-        chosen = [values[0][i], values[1][1 - i]]
-        el.append(
-            _text(
-                x + 75,
-                244,
-                f"({chosen[0]:.3f} + {chosen[1]:.3f}) / 2  ≈  {mean(chosen):.3f} nats",
-                20,
-                INK,
-                "middle",
-                700,
-            )
-        )
-    el.append(_line(481, 12, 481, 257, GRID, 2))
     return _finish(el)
 
 
+def _branch(el, x, y, tips, ink):
+    """Reuse the month-swap branchDiagram's one input and two computation paths."""
+    el += [_line(x - 33, y, x, y, ink, 2.5), _circle(x, y, 3.4, ink), _line(x, tips[0], x, tips[1], ink, 2.5)]
+    for yy in tips:
+        el += [
+            _line(x, yy, x + 32, yy, ink, 2.5),
+            _polyline([(x + 24, yy - 6), (x + 32, yy), (x + 24, yy + 6)], ink, 2.5),
+        ]
+
+
 def mechanisms_svg(data):
-    """Read the same two runs by row before exchanging the late vectors."""
+    """Contrast a patch with the recipient's own run in both directions."""
     el = _svg_open(
-        960,
-        366,
-        "Patching four late heads in the same Qwen3-4B prompts",
-        "Hold the late gain at one. Patching late vectors from the early-doubled run into the clean run adds 0.519 nats. The reverse removes 0.517.",
+        1000,
+        395,
+        "What changes when we replace the late outputs?",
+        "Keep the recipient's early gain fixed. Supplying the four late outputs from the doubled run adds "
+        "0.519 nats to D. Using the original outputs in the early-doubled run removes 0.517 nats.",
     )
     scores = data["exp2a"]["res"]
     base = scores["00_clean"]["D"]
-    for x, title in ((10, "Donor gain"), (244, "Recipient gain"), (471, "Change in D  ·  nats")):
-        el.append(_text(x, 27, title, 21, INK, weight=700))
-    conditions = [("00_clean", "10_E_2x"), ("00_clamp_L_to_10", "10_clamp_L_to_00")]
-    # Same endpoints as the answer-line comparison. The crossed lines are donor assignments.
-    for group, y0 in enumerate((90, 253)):
-        el.append(_line(8, y0 - 41, 952, y0 - 41, RULE))
-        for idx in (0, 1):
-            key = conditions[group][idx]
-            early = f"{idx + 1}×"
-            y = y0 + idx * 58
-            ink = TEAL if idx else SLATE
-            source_ink = TEAL if idx ^ group else SLATE
-            _answer_line(el, 85, 232, y0 + 58 * (idx ^ group), y, source_ink, source_ink == SLATE)
+    for x, title in ((10, "Early heads"), (254, "Late outputs"), (526, "Change in D"), (842, "Patch effect")):
+        el.append(_text(x, 30, title, 22, INK, weight=700))
+    for x, label in (
+        (10, "Layers 21–24"),
+        (254, "Layers 29–35"),
+        (526, "From unedited"),
+        (842, "From own run"),
+    ):
+        el.append(_text(x, 57, label, 19, MUTED))
+    for row, (own, patch) in enumerate((("00_clean", "00_clamp_L_to_10"), ("10_E_2x", "10_clamp_L_to_00"))):
+        y = 147 + 156 * row
+        tips = (y - 32, y + 32)
+        ink = BLUE if row else SLATE
+        el.extend(
+            [
+                _line(8, y - 75, 992, y - 75, RULE, 1.4),
+                _text(10, y - 6, "Doubled" if row else "Unedited", 23, ink, weight=700),
+            ]
+        )
+        for h in range(4):
+            x = 12 + 32 * h
+            el.append(_rect(x, y + 8, 25, 24, ink if row else "#edf2f7", ink, 1.6, 3))
+            el.append(_text(x + 12.5, y + 26, f"{1 + row}×", 16, "white" if row else ink, "middle", 700))
+        _branch(el, 198, y, tips, ink)
+        for patched, (key, yy) in enumerate(zip((own, patch), tips, strict=True)):
+            source = ("From unedited run" if row else "From doubled run") if patched else "Keep own outputs"
+            value = scores[key]["D"] - base
+            bar = BLUE if patched else INK
             el.extend(
                 [
-                    _text(52, y + 8, f"{idx + 1}×", 24, ink, "end", 700),
-                    _text(256, y + 8, early, 24, ink, weight=700),
+                    _text(254, yy + 7, source, 21, bar, weight=700 if patched else 400),
+                    _rect(526, yy - 12, 192, 24, "#e8eff5"),
+                    _rect(526, yy - 12, 192 * value / 3, 24, bar),
+                    _text(801, yy + 7, _number(value, 3) if value else "0.000", 21, bar, "end", 700),
                 ]
             )
-            value = scores[key]["D"] - base
-            el += [
-                _rect(470, y - 11, 383, 22, "#edf2f7"),
-                _rect(470, y - 11, 383 * value / 3, 22, BLUE if group else INK),
-                _text(940, y + 8, _number(value, 3) if value else "0.000", 22, INK, "end", 700),
+        delta = scores[patch]["D"] - scores[own]["D"]
+        el.extend(
+            [
+                _polyline([(814, tips[0]), (825, tips[0]), (825, tips[1]), (814, tips[1])], SLATE, 1.8),
+                _text(912, y - 1, _number(delta, 3), 28, TEAL if delta > 0 else RUST, "middle", 700),
+                _text(912, y + 25, "nats", 18, MUTED, "middle"),
             ]
-        el.append(
-            _text(12, y0 + 99, "Exchange late vectors" if group else "Keep each run’s own vectors", 18, SLATE)
         )
     return _finish(el)
 
@@ -491,97 +462,257 @@ def topic_effects(arms):
 
 
 def boards_svg(data):
-    """Use the controls strip's zero lines and marks for six board-level comparisons."""
+    """Pair-response plot plus the actual number of corrections and regressions."""
     el = _svg_open(
-        1024,
-        431,
-        "Changes in raw cue margin and correct answers, board by board",
-        "On every board in both models the selected group's raw margin change exceeds the best control. Correct answers can rise or fall.",
+        1080,
+        451,
+        "Do larger margins agree with corrections?",
+        "Each selected group exceeds its best control in raw margin on all six boards. "
+        "Qwen3-4B corrects five mistakes but loses seven previous hits. Qwen3-1.7B gains eight and loses four.",
     )
     el += [
-        _rect(16, 14, 13, 13, BLUE),
-        _text(39, 28, "Selected eight", 19, INK),
-        _circle(201, 21, 6, SLATE),
-        _text(216, 28, "Best of 19 controls on this board", 19, INK),
-        _line(539, 20, 575, 20, SLATE, 2, "5,4"),
-        _text(587, 28, "No change", 19, INK),
-        _text(1009, 28, "16 prompts per board", 19, INK, "end"),
+        _rect(11, 13, 14, 14, BLUE),
+        _text(36, 28, "Selected eight", 21, INK),
+        _circle(213, 20, 7, SLATE),
+        _text(231, 28, "Best control on this board", 21, INK),
+        _text(1067, 28, "16 prompts per board", 20, MUTED, "end"),
     ]
-    for x, model, key in ((152, "Qwen3-4B", "exp3a"), (601, "Qwen3-1.7B", "exp3b")):
+    for x, model, key in ((164, "Qwen3-4B", "exp3a"), (634, "Qwen3-1.7B", "exp3b")):
+        arms = data[key]["res"]
+        before, after = [extensions.keyed(arms[k]["rows"]) for k in ("unedited", "doubled")]
         el += [
-            _text(x, 73, model, 24, INK, weight=700),
-            _text(x + 293, 73, "ΔD", 19, SLATE, "end"),
-            _text(x + 395, 73, "Δ hits", 19, SLATE, "end"),
-            _line(x - 12, 85, x + 408, 85, RULE),
+            _text(x, 77, model, 25, INK, weight=700),
+            _text(
+                x + 431,
+                77,
+                f"{arms['unedited']['hits']} to {arms['doubled']['hits']} hits",
+                23,
+                INK,
+                "end",
+                700,
+            ),
+            _line(x, 91, x + 432, 91, RULE, 1.5),
+            _text(x, 123, "Change in D  ·  nats", 20, MUTED),
+            _text(x + 280, 123, "Lost", 19, RUST, "middle", 700),
+            _text(x + 354, 123, "Gained", 19, TEAL, "middle", 700),
+            _text(x + 432, 123, "Net", 19, MUTED, "end", 700),
         ]
 
         def sx(v, origin=x):
             if not 0 <= v <= 4:
                 raise ValueError(f"Displayed margin {v} outside [0,4]")
-            return origin + v * 58
+            return origin + v * 45
 
         for tick in range(5):
             xx = sx(tick)
             el += [
-                _line(xx, 92, xx, 375, SLATE if tick == 0 else GRID, 1.5, "6,5" if not tick else None),
-                _text(xx, 407, str(tick), 18, MUTED, "middle"),
+                _line(xx, 142, xx, 409, RULE if not tick else GRID, 1.5),
+                _text(xx, 438, str(tick), 18, MUTED, "middle"),
             ]
-        el.append(_text(x + 260, 407, "nats", 18, MUTED))
-        for idx, (topic, change, comparisons, hits) in enumerate(topic_effects(data[key]["res"])):
-            y = 115 + 47 * idx
+        el.append(_line(x + 306, 142, x + 306, 409, RULE, 1.6))
+        for idx, (topic, change, comparisons, hits) in enumerate(topic_effects(arms)):
+            y = 162 + 46 * idx
             if key == "exp3a":
-                el.append(_text(6, y + 7, topic.title(), 19, INK))
-            # Offset the two markers vertically, so the two smallest gaps remain visible.
+                el.append(_text(6, y + 7, topic.title(), 21, INK))
             xx, xc = sx(change), sx(max(comparisons))
+            # A small vertical offset keeps a close comparison visible without changing either x value.
             el.extend(
                 [
                     _line(xc, y + 6, xx, y - 6, RULE, 2.5),
-                    _circle(xc, y + 6, 5, SLATE),
-                    _rect(xx - 6, y - 12, 12, 12, BLUE),
-                    _text(x + 308, y + 7, _number(change), 19, BLUE, "end", 700),
-                    _text(
-                        x + 383,
-                        y + 7,
-                        _number(hits, 0),
-                        21,
-                        RUST if hits < 0 else TEAL if hits else MUTED,
-                        "end",
-                        700,
-                    ),
+                    _circle(xc, y + 6, 5.5, SLATE),
+                    _rect(xx - 6.5, y - 12.5, 13, 13, BLUE),
+                    _text(x + 245, y + 7, _number(change), 20, BLUE, "end", 700),
                 ]
             )
+            flips = [int(after[k]["hit"]) - int(r["hit"]) for k, r in before.items() if r["topic"] == topic]
+            if len(flips) != 16 or sum(flips) != hits:
+                raise ValueError(f"Prompt transitions disagree on {topic}")
+            for sign, ink in ((-1, RUST), (1, TEAL)):
+                for j in range(flips.count(sign)):
+                    cx = x + 306 + sign * (14 + 21 * j)
+                    el.append(_rect(cx - 9, y - 10, 18, 20, ink, rx=2))
+                    el.append(_line(cx - 5, y, cx + 5, y, "white", 2.3))
+                    if sign > 0:
+                        el.append(_line(cx, y - 5, cx, y + 5, "white", 2.3))
+            el.append(
+                _text(
+                    x + 432,
+                    y + 7,
+                    _number(hits, 0),
+                    22,
+                    RUST if hits < 0 else TEAL if hits else MUTED,
+                    "end",
+                    700,
+                )
+            )
+    el += [_line(615, 52, 615, 439, GRID, 2), _text(8, 122, "Board", 20, MUTED)]
     return _finish(el)
 
 
+def bet_outcomes(pairs, arm):
+    """One mutually exclusive outcome per pair. Reversing a switch may still leave a wrong bet."""
+    same = right = reversed_pair = other = 0
+    for a, b in pairs:
+        if a[arm] == b[arm]:
+            same += 1
+        elif (a[arm], b[arm]) == (a["optimal"], b["optimal"]):
+            right += 1
+        elif (a[arm], b[arm]) == (b["optimal"], a["optimal"]):
+            reversed_pair += 1
+        else:
+            other += 1
+    return same, reversed_pair, right, other
+
+
 def betting_svg(data):
-    """Show the same held-out Food pair in the two conditions."""
+    """Follow a held-out case into a 72-pair unit chart, adapted from the archive's board panels."""
     pairs = bets.validation()
-    a, b = next((a, b) for a, b in pairs if tuple(a[k] for k in bets.KEYS) == ("1", "1", "points", "Pizza"))
+    pair = next(p for p in pairs if tuple(p[0][k] for k in bets.KEYS) == ("1", "1", "points", "Pizza"))
     el = _svg_open(
-        960,
-        266,
-        "One Food pair before and after deleting head 32.0",
-        "Fish twice becomes Pizza twice. With either mapping of choices to rules, mean payout rises from 1.55 to 2.85.",
+        1000,
+        277,
+        "A better bet and a missed switch",
+        "The model changes Fish twice to Pizza twice. Of 72 pairs after zeroing head 32.0, 61 repeat the bet, "
+        "ten would be correct if exchanged and one gets both bets right.",
     )
-    for x, arm, title in ((156, "top", "A    Unedited"), (650, "target_1", "B    Head 32.0 zeroed")):
-        labels = [a[arm], b[arm]]
-        values = [[bets.payout(a["favourite"], name, w) / 100 for w in (0, 3)] for name in labels]
-        _matrix(
-            el,
-            x,
-            94,
-            title,
-            ("Miss pays 0", "Miss pays 3"),
-            [f"Bet {i + 1}   {name}" for i, name in enumerate(labels)],
-            values,
-            lambda v: f"{v:.2f}",
-            lambda row, col: col == row,
-        )
-        payoff = mean([values[0][0], values[1][1]])
-        if payoff != mean([values[1][0], values[0][1]]):
-            raise ValueError("Example no longer has equal payoffs under both assignments")
-        el.append(_text(x + 75, 241, f"Either assignment pays {payoff:.2f} per bet", 20, INK, "middle", 700))
-    el.append(_line(481, 12, 481, 257, GRID, 2))
+    el += [
+        _text(8, 25, "One pair of bets", 24, INK, weight=700),
+        _text(552, 25, "All 72 pairs after zeroing head 32.0", 24, INK, weight=700),
+        _line(520, 7, 520, 266, GRID, 2),
+    ]
+    for j, r in enumerate(pair):
+        el.append(_text(229 + 154 * j, 68, f"Miss pays {r['wrong_pay']}", 20, MUTED, "middle"))
+    for i, (arm, label) in enumerate(
+        (("optimal", "Best bet"), ("top", "Unedited"), ("target_1", "Head zeroed"))
+    ):
+        y = 102 + i * 54
+        el.append(_text(8, y + 7, label, 21, INK, weight=700 if i == 2 else 400))
+        for j, r in enumerate(pair):
+            correct = r[arm] == r["optimal"]
+            ink = TEAL if correct else MUTED
+            shade = "#e4f4ee" if correct else "#eff3f7"
+            el += [
+                _rect(154 + 154 * j, y - 22, 150, 46, shade),
+                _text(229 + 154 * j, y + 8, r[arm], 23, ink, "middle", 700 if correct else 400),
+            ]
+    old, new = (bets.returns([pair], arm)["value"] / 200 for arm in ("top", "target_1"))
+    el.append(_text(8, 265, f"Payout per bet rises from {old:.2f} to {new:.2f}.", 21, INK))
+    same, back, right, other = bet_outcomes(pairs, "target_1")
+    if other or len(pairs) != 72:
+        raise ValueError("Expected 72 pairs with no other switches after the edit")
+    # Keep each type together, one mark per pair. This is a tally, not prompt order.
+    for i in range(len(pairs)):
+        x, y = 554 + 22 * (i % 12), 62 + 22 * (i // 12)
+        if i < same:
+            el.append(_rect(x, y, 17, 17, "#d7e0e9", SLATE, 1, 2))
+        elif i < same + back:
+            el += [
+                _rect(x, y, 17, 17, RUST, rx=2),
+                _line(x + 4, y + 4, x + 13, y + 13, "white", 2),
+                _line(x + 4, y + 13, x + 13, y + 4, "white", 2),
+            ]
+        else:
+            el += [
+                _circle(x + 8.5, y + 8.5, 9, TEAL),
+                _polyline([(x + 3, y + 9), (x + 7, y + 13), (x + 14, y + 5)], "white", 2.2),
+            ]
+    for i, (n, content, ink) in enumerate(
+        ((same, "Repeat", SLATE), (back, "Reversed", RUST), (right, "Both right", TEAL))
+    ):
+        y = 84 + 46 * i
+        el += [_text(989, y, str(n), 24, ink, "end", 700), _text(836, y, content, 21, ink)]
+    el += [
+        _text(552, 230, "Each mark is one pair of bets.", 20, MUTED),
+        _text(552, 264, "Only one switch follows the rule.", 21, INK, weight=700),
+    ]
+    return _finish(el)
+
+
+def interaction_terms(data):
+    """Two exact decompositions of the same factorial interaction, using opposite donor runs."""
+    split = data["exp2a"]["splits"]["D"]
+    scores = data["exp2a"]["res"]
+    held_off = (scores["11_clamp_L_to_01"]["D"] - scores["01_L_2x"]["D"]) - (
+        scores["10_clamp_L_to_00"]["D"] - scores["00_clean"]["D"]
+    )
+    return (
+        ("Early heads at 2×", split["I_held"], split["I_transfer"]),
+        ("Early heads at 1×", held_off, split["drop_doubled"] - split["clamp_drop"]),
+    )
+
+
+def interaction_svg(data):
+    """Use Figure 3's paired bars on a common signed axis for both donor choices."""
+    el = _svg_open(
+        1000,
+        169,
+        "Two ways of dividing the same interaction",
+        "The two contributions change with the donor. The net early-by-late interaction is +0.166 nats in both cases.",
+    )
+    el += [
+        _text(8, 29, "Donor run", 23, INK, weight=700),
+        _text(400, 29, "Late outputs fixed", 21, RUST, "end", 700),
+        _text(430, 29, "0", 19, MUTED, "middle"),
+        _text(460, 29, "Change from swapping", 21, BLUE, weight=700),
+        _text(990, 29, "Sum in nats", 21, INK, "end", 700),
+        _line(8, 44, 990, 44, RULE),
+        _line(430, 45, 430, 161, SLATE, 1.8),
+    ]
+    for i, (donor, held, swap) in enumerate(interaction_terms(data)):
+        y = 77 + 55 * i
+        el.append(_text(8, y + 8, donor, 23, INK))
+        for v, ink in ((held, RUST), (swap, BLUE)):
+            x = 430 + v * 1160
+            el.extend(
+                [
+                    _rect(min(430, x), y - 19, abs(v) * 1160, 38, ink),
+                    _text((430 + x) / 2, y + 8, _number(v, 3), 23, "white", "middle", 700),
+                ]
+            )
+        el.append(_text(968, y + 8, _number(held + swap, 3), 24, INK, "end", 700))
+    return _finish(el)
+
+
+def distractors_svg(data):
+    """Compare the two complete arm counts in each board's own group of 48 prompts."""
+    el = _svg_open(
+        1060,
+        240,
+        "How often did each model choose the distractor?",
+        "Zeroing head 32.0 in 4B removes Fish on Food and leaves Silver unchanged. "
+        "The smaller model still chooses Bird 38 times after its own intervention.",
+    )
+    el += [
+        _circle(15, 16, 7, "white", SLATE, 2.5),
+        _text(36, 24, "Unedited", 21, INK),
+        _rect(196, 9, 14, 14, BLUE),
+        _text(223, 24, "Head zeroed", 21, INK),
+        _text(1050, 24, "Distractor choices out of 48", 21, MUTED, "end"),
+    ]
+    for model, arm, x, title in (
+        ("qwen3-4b", "delete_L32H0", 207, "Qwen3-4B  ·  head 32.0"),
+        ("qwen3-1.7b", "delete_top1", 647, "Qwen3-1.7B  ·  head 16.6"),
+    ):
+        el.append(_text(x, 64, title, 22, INK, weight=700))
+        for val in (0, 12, 24, 36, 48):
+            xx = x + val * 5.4
+            el.extend([_line(xx, 81, xx, 208, GRID, 1.7), _text(xx, 229, str(val), 17, MUTED, "middle")])
+        for i, card in enumerate(extensions.BET_CARDS):
+            scores = data["multiboard_bets"][model]["full"][card]
+            a, b = (scores[k]["dist"] for k in ("clean", arm))
+            y = 96 + 33 * i
+            if model == "qwen3-4b":
+                el.append(_text(8, y + 6, data["bet_triples"][card][1], 21, INK))
+            xa, xb = x + a * 5.4, x + b * 5.4
+            dy = 7 if abs(xa - xb) < 15 else 0
+            el.extend(
+                [
+                    _line(xa, y - dy, xb, y + dy, SLATE, 2.4),
+                    _circle(xa, y - dy, 6, "white", SLATE, 2.3),
+                    _rect(xb - 6, y + dy - 6, 12, 12, BLUE),
+                    _text(x + 390, y + 7, f"{a} to {b}", 21, INK, "end", 700),
+                ]
+            )
     return _finish(el)
 
 
@@ -593,6 +724,8 @@ RENDERERS = {
     "calibration": calibration_svg,
     "betting": betting_svg,
     "controls_ood": controls_ood_svg,
+    "interaction": interaction_svg,
+    "distractors": distractors_svg,
 }
 
 

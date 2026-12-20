@@ -30,7 +30,7 @@
 
 \setlength{\parindent}{1em}
 \setlength{\emergencystretch}{1.5em}
-\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.2.0/#1}{#2}}
+\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.3.0/#1}{#2}}
 \begin{document}
 \special{pdf:minorversion 7}
 \maketitle
@@ -305,20 +305,13 @@ before applying the recipient's gain. Replacing the four late vectors
 with their own clean values reproduced all $48\times16$ clean scores
 exactly in the saved runs.
 
-Let $Y_{ab}$ denote $D$ with early gain $1+a$ and late gain $1+b$.
-Let $R_b$ denote $Y_{0b}$ recomputed with the late vectors from the
-$Y_{1b}$ run. This transfer holds the late gain fixed between donor and
-recipient. It added $R_b-Y_{0b}=0.519$ nats at ordinary late gain
-and $0.826$ at double late gain. Consequently the $+0.166$-nat
-early-by-late gain interaction equals $-0.141$ with late vectors held
-at their early-on values, plus $0.307$ from the difference between
-the two transfers. The opposite swap removed $0.517$ nats at ordinary
-late gain and $0.794$ at double gain.
+Write $Y_{ab}$ for $D$ at early gain $1+a$ and late gain $1+b$. The interaction
+$I=(Y_{11}-Y_{01})-(Y_{10}-Y_{00})$ asks how much doubling the late heads changes the effect of doubling the early ones. For a given late gain, let $R_b$ be $Y_{0b}$ with late outputs copied from the $Y_{1b}$ run. This adds $R_b-Y_{0b}=0.519$ nats at ordinary late gain and $0.826$ at double late gain. Their difference contributes $+0.307$ to $I$. The remaining term, $(Y_{11}-R_1)-(Y_{10}-R_0)$, holds the late outputs fixed within each comparison.
 
-Using the other donor direction, the same interaction splits into
-$-0.111$ with late inputs held at their early-off values and $+0.277$
-from the blocking contrasts. The modest positive interaction combines two
-opposing effects. Its division between them depends on the donor.
+\begin{figure}[H]\centering
+\includegraphics[width=0.97\linewidth]{interaction.pdf}
+\caption{The two terms have opposite signs. Reversing the donor changes their sizes but preserves their sum. In the second row, restoring the late outputs removes 0.517 and 0.794 nats respectively, a difference of 0.277. All values use unrounded contrasts.}
+\end{figure}
 
 \paragraph{What the clamps identify.}
 For a selected head with output $u(g)$ before projection, original projection block $W$ and common gain $g$, we have the vector identity
@@ -431,7 +424,6 @@ Block & Head & Mean (nats) & Positive /144 & Block & Head\\
 
 Validation scored all sixteen completed names on three other grid orders. Transfer took the three head outputs from a prompt with the Pizza and Cake payout rows exchanged, preserving the optimum. The donor was fixed independently of its prediction. Selected-head transfer raised hits from 41 to 55 of 144 with zero complete pairs. Control transfer gave 41 hits and one complete pair. Clean replay and 24 self-transfers matched exactly. These interventions test one card and one token position.
 
-% Requires the paper preamble and the generated evidence.tex.
 \paragraph{Best possible assignment of the edited bets.}
 Of 72 pairs, 61 repeat a bet and one already has both bets correct. Reversing the other ten gains $1.5(0.54-0.18)=0.54$ per bet on those pairs. The highest achievable mean with the choices held fixed is therefore $2.69875+10(0.54)/72=2.77375$. Always backing the food with 54 tickets earns $(2.16+3.54)/2=2.85$.
 
@@ -443,11 +435,12 @@ Of 72 pairs, 61 repeat a bet and one already has both bets correct. Reversing th
 \captionsetup{font=footnotesize}
 \setlength{\intextsep}{5pt}
 
-Deleting head 32.0 in Qwen3-4B eliminates Fish on Food and leaves Silver
-on the same nine Elements prompts. On Food, masking Fish in the clean scores
-recovers most of the payout gain, and random assignment preserves $93.5\%$
-of the deletion gain. Animals gains one hit and two complete pairs, with no
-change under the control. Countries gains one hit under either deletion.
+\begin{figure}[H]\centering
+\includegraphics[width=0.97\linewidth]{distractors.pdf}
+\caption{Each row counts bets on one distractor in 48 decisions. Read positions horizontally. Deleting head 32.0 eliminates Fish on Food but leaves Silver on the same nine Elements prompts. The 1.7B model uses its own head selection.}
+\end{figure}
+
+On Food, ignoring Fish in the original 4B ranking recovers most of the payout gain, and random assignment preserves $93.5\%$ of the deletion gain. Animals gains one hit and two complete pairs, with no change under the control. Countries gains one hit under either deletion.
 
 \begin{table}[H]\centering\footnotesize
 \setlength{\tabcolsep}{3.5pt}

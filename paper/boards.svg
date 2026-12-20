@@ -1,108 +1,175 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 431" width="1024" height="431" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
-<title id="title">Changes in raw cue margin and correct answers, board by board</title>
-<desc id="desc">On every board in both models the selected group&#x27;s raw margin change exceeds the best control. Correct answers can rise or fall.</desc>
-<rect width="1024" height="431" fill="#ffffff"/>
-<rect x="16.0" y="14.0" width="13.0" height="13.0" fill="#1d4ed8"/>
-<text x="39.0" y="28.0" text-anchor="start" font-size="19" fill="#10283f">Selected eight</text>
-<circle cx="201.0" cy="21.0" r="6.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<text x="216.0" y="28.0" text-anchor="start" font-size="19" fill="#10283f">Best of 19 controls on this board</text>
-<line x1="539.0" y1="20.0" x2="575.0" y2="20.0" stroke="#52677b" stroke-width="2.0" stroke-dasharray="5,4"/>
-<text x="587.0" y="28.0" text-anchor="start" font-size="19" fill="#10283f">No change</text>
-<text x="1009.0" y="28.0" text-anchor="end" font-size="19" fill="#10283f">16 prompts per board</text>
-<text x="152.0" y="73.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">Qwen3-4B</text>
-<text x="445.0" y="73.0" text-anchor="end" font-size="19" fill="#52677b">ΔD</text>
-<text x="547.0" y="73.0" text-anchor="end" font-size="19" fill="#52677b">Δ hits</text>
-<line x1="140.0" y1="85.0" x2="560.0" y2="85.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<line x1="152.0" y1="92.0" x2="152.0" y2="375.0" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6,5"/>
-<text x="152.0" y="407.0" text-anchor="middle" font-size="18" fill="#334155">0</text>
-<line x1="210.0" y1="92.0" x2="210.0" y2="375.0" stroke="#dbe4ed" stroke-width="1.5"/>
-<text x="210.0" y="407.0" text-anchor="middle" font-size="18" fill="#334155">1</text>
-<line x1="268.0" y1="92.0" x2="268.0" y2="375.0" stroke="#dbe4ed" stroke-width="1.5"/>
-<text x="268.0" y="407.0" text-anchor="middle" font-size="18" fill="#334155">2</text>
-<line x1="326.0" y1="92.0" x2="326.0" y2="375.0" stroke="#dbe4ed" stroke-width="1.5"/>
-<text x="326.0" y="407.0" text-anchor="middle" font-size="18" fill="#334155">3</text>
-<line x1="384.0" y1="92.0" x2="384.0" y2="375.0" stroke="#dbe4ed" stroke-width="1.5"/>
-<text x="384.0" y="407.0" text-anchor="middle" font-size="18" fill="#334155">4</text>
-<text x="412.0" y="407.0" text-anchor="start" font-size="18" fill="#334155">nats</text>
-<text x="6.0" y="122.0" text-anchor="start" font-size="19" fill="#10283f">Animals</text>
-<line x1="160.1" y1="121.0" x2="186.4" y2="109.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="160.1" cy="121.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="180.4" y="103.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="460.0" y="122.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+0.59</text>
-<text x="535.0" y="122.0" text-anchor="end" font-size="21" fill="#334155" font-weight="700">0</text>
-<text x="6.0" y="169.0" text-anchor="start" font-size="19" fill="#10283f">Astronomy</text>
-<line x1="169.7" y1="168.0" x2="228.6" y2="156.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="169.7" cy="168.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="222.6" y="150.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="460.0" y="169.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+1.32</text>
-<text x="535.0" y="169.0" text-anchor="end" font-size="21" fill="#007961" font-weight="700">+1</text>
-<text x="6.0" y="216.0" text-anchor="start" font-size="19" fill="#10283f">Elements</text>
-<line x1="161.7" y1="215.0" x2="176.9" y2="203.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="161.7" cy="215.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="170.9" y="197.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="460.0" y="216.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+0.43</text>
-<text x="535.0" y="216.0" text-anchor="end" font-size="21" fill="#a3480b" font-weight="700">−2</text>
-<text x="6.0" y="263.0" text-anchor="start" font-size="19" fill="#10283f">Instruments</text>
-<line x1="164.7" y1="262.0" x2="167.0" y2="250.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="164.7" cy="262.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="161.0" y="244.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="460.0" y="263.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+0.26</text>
-<text x="535.0" y="263.0" text-anchor="end" font-size="21" fill="#a3480b" font-weight="700">−1</text>
-<text x="6.0" y="310.0" text-anchor="start" font-size="19" fill="#10283f">Landmarks</text>
-<line x1="248.3" y1="309.0" x2="366.8" y2="297.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="248.3" cy="309.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="360.8" y="291.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="460.0" y="310.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+3.70</text>
-<text x="535.0" y="310.0" text-anchor="end" font-size="21" fill="#a3480b" font-weight="700">−1</text>
-<text x="6.0" y="357.0" text-anchor="start" font-size="19" fill="#10283f">Sports</text>
-<line x1="173.1" y1="356.0" x2="314.0" y2="344.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="173.1" cy="356.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="308.0" y="338.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="460.0" y="357.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+2.79</text>
-<text x="535.0" y="357.0" text-anchor="end" font-size="21" fill="#007961" font-weight="700">+1</text>
-<text x="601.0" y="73.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">Qwen3-1.7B</text>
-<text x="894.0" y="73.0" text-anchor="end" font-size="19" fill="#52677b">ΔD</text>
-<text x="996.0" y="73.0" text-anchor="end" font-size="19" fill="#52677b">Δ hits</text>
-<line x1="589.0" y1="85.0" x2="1009.0" y2="85.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<line x1="601.0" y1="92.0" x2="601.0" y2="375.0" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6,5"/>
-<text x="601.0" y="407.0" text-anchor="middle" font-size="18" fill="#334155">0</text>
-<line x1="659.0" y1="92.0" x2="659.0" y2="375.0" stroke="#dbe4ed" stroke-width="1.5"/>
-<text x="659.0" y="407.0" text-anchor="middle" font-size="18" fill="#334155">1</text>
-<line x1="717.0" y1="92.0" x2="717.0" y2="375.0" stroke="#dbe4ed" stroke-width="1.5"/>
-<text x="717.0" y="407.0" text-anchor="middle" font-size="18" fill="#334155">2</text>
-<line x1="775.0" y1="92.0" x2="775.0" y2="375.0" stroke="#dbe4ed" stroke-width="1.5"/>
-<text x="775.0" y="407.0" text-anchor="middle" font-size="18" fill="#334155">3</text>
-<line x1="833.0" y1="92.0" x2="833.0" y2="375.0" stroke="#dbe4ed" stroke-width="1.5"/>
-<text x="833.0" y="407.0" text-anchor="middle" font-size="18" fill="#334155">4</text>
-<text x="861.0" y="407.0" text-anchor="start" font-size="18" fill="#334155">nats</text>
-<line x1="612.3" y1="121.0" x2="612.8" y2="109.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="612.3" cy="121.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="606.8" y="103.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="909.0" y="122.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+0.20</text>
-<text x="984.0" y="122.0" text-anchor="end" font-size="21" fill="#a3480b" font-weight="700">−1</text>
-<line x1="615.0" y1="168.0" x2="640.4" y2="156.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="615.0" cy="168.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="634.4" y="150.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="909.0" y="169.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+0.68</text>
-<text x="984.0" y="169.0" text-anchor="end" font-size="21" fill="#334155" font-weight="700">0</text>
-<line x1="614.1" y1="215.0" x2="630.0" y2="203.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="614.1" cy="215.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="624.0" y="197.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="909.0" y="216.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+0.50</text>
-<text x="984.0" y="216.0" text-anchor="end" font-size="21" fill="#a3480b" font-weight="700">−1</text>
-<line x1="616.4" y1="262.0" x2="622.3" y2="250.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="616.4" cy="262.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="616.3" y="244.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="909.0" y="263.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+0.37</text>
-<text x="984.0" y="263.0" text-anchor="end" font-size="21" fill="#007961" font-weight="700">+1</text>
-<line x1="613.0" y1="309.0" x2="735.6" y2="297.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="613.0" cy="309.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="729.6" y="291.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="909.0" y="310.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+2.32</text>
-<text x="984.0" y="310.0" text-anchor="end" font-size="21" fill="#007961" font-weight="700">+1</text>
-<line x1="632.0" y1="356.0" x2="640.0" y2="344.0" stroke="#a9bdcc" stroke-width="2.5"/>
-<circle cx="632.0" cy="356.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="634.0" y="338.0" width="12.0" height="12.0" fill="#1d4ed8"/>
-<text x="909.0" y="357.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">+0.67</text>
-<text x="984.0" y="357.0" text-anchor="end" font-size="21" fill="#007961" font-weight="700">+4</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 451" width="1080" height="451" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<title id="title">Do larger margins agree with corrections?</title>
+<desc id="desc">Each selected group exceeds its best control in raw margin on all six boards. Qwen3-4B corrects five mistakes but loses seven previous hits. Qwen3-1.7B gains eight and loses four.</desc>
+<rect width="1080" height="451" fill="#ffffff"/>
+<rect x="11.0" y="13.0" width="14.0" height="14.0" fill="#1d4ed8"/>
+<text x="36.0" y="28.0" text-anchor="start" font-size="21" fill="#10283f">Selected eight</text>
+<circle cx="213.0" cy="20.0" r="7.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<text x="231.0" y="28.0" text-anchor="start" font-size="21" fill="#10283f">Best control on this board</text>
+<text x="1067.0" y="28.0" text-anchor="end" font-size="20" fill="#334155">16 prompts per board</text>
+<text x="164.0" y="77.0" text-anchor="start" font-size="25" fill="#10283f" font-weight="700">Qwen3-4B</text>
+<text x="595.0" y="77.0" text-anchor="end" font-size="23" fill="#10283f" font-weight="700">46 to 44 hits</text>
+<line x1="164.0" y1="91.0" x2="596.0" y2="91.0" stroke="#a9bdcc" stroke-width="1.5"/>
+<text x="164.0" y="123.0" text-anchor="start" font-size="20" fill="#334155">Change in D  ·  nats</text>
+<text x="444.0" y="123.0" text-anchor="middle" font-size="19" fill="#a3480b" font-weight="700">Lost</text>
+<text x="518.0" y="123.0" text-anchor="middle" font-size="19" fill="#007961" font-weight="700">Gained</text>
+<text x="596.0" y="123.0" text-anchor="end" font-size="19" fill="#334155" font-weight="700">Net</text>
+<line x1="164.0" y1="142.0" x2="164.0" y2="409.0" stroke="#a9bdcc" stroke-width="1.5"/>
+<text x="164.0" y="438.0" text-anchor="middle" font-size="18" fill="#334155">0</text>
+<line x1="209.0" y1="142.0" x2="209.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
+<text x="209.0" y="438.0" text-anchor="middle" font-size="18" fill="#334155">1</text>
+<line x1="254.0" y1="142.0" x2="254.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
+<text x="254.0" y="438.0" text-anchor="middle" font-size="18" fill="#334155">2</text>
+<line x1="299.0" y1="142.0" x2="299.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
+<text x="299.0" y="438.0" text-anchor="middle" font-size="18" fill="#334155">3</text>
+<line x1="344.0" y1="142.0" x2="344.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
+<text x="344.0" y="438.0" text-anchor="middle" font-size="18" fill="#334155">4</text>
+<line x1="470.0" y1="142.0" x2="470.0" y2="409.0" stroke="#a9bdcc" stroke-width="1.6"/>
+<text x="6.0" y="169.0" text-anchor="start" font-size="21" fill="#10283f">Animals</text>
+<line x1="170.3" y1="168.0" x2="190.7" y2="156.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="170.3" cy="168.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="184.2" y="149.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="409.0" y="169.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+0.59</text>
+<text x="596.0" y="169.0" text-anchor="end" font-size="22" fill="#334155" font-weight="700">0</text>
+<text x="6.0" y="215.0" text-anchor="start" font-size="21" fill="#10283f">Astronomy</text>
+<line x1="177.7" y1="214.0" x2="223.4" y2="202.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="177.7" cy="214.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="216.9" y="195.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="409.0" y="215.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+1.32</text>
+<rect x="447.0" y="198.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="451.0" y1="208.0" x2="461.0" y2="208.0" stroke="white" stroke-width="2.3"/>
+<rect x="426.0" y="198.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="430.0" y1="208.0" x2="440.0" y2="208.0" stroke="white" stroke-width="2.3"/>
+<rect x="475.0" y="198.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="479.0" y1="208.0" x2="489.0" y2="208.0" stroke="white" stroke-width="2.3"/>
+<line x1="484.0" y1="203.0" x2="484.0" y2="213.0" stroke="white" stroke-width="2.3"/>
+<rect x="496.0" y="198.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="500.0" y1="208.0" x2="510.0" y2="208.0" stroke="white" stroke-width="2.3"/>
+<line x1="505.0" y1="203.0" x2="505.0" y2="213.0" stroke="white" stroke-width="2.3"/>
+<rect x="517.0" y="198.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="521.0" y1="208.0" x2="531.0" y2="208.0" stroke="white" stroke-width="2.3"/>
+<line x1="526.0" y1="203.0" x2="526.0" y2="213.0" stroke="white" stroke-width="2.3"/>
+<text x="596.0" y="215.0" text-anchor="end" font-size="22" fill="#007961" font-weight="700">+1</text>
+<text x="6.0" y="261.0" text-anchor="start" font-size="21" fill="#10283f">Elements</text>
+<line x1="171.6" y1="260.0" x2="183.3" y2="248.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="171.6" cy="260.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="176.8" y="241.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="409.0" y="261.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+0.43</text>
+<rect x="447.0" y="244.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="451.0" y1="254.0" x2="461.0" y2="254.0" stroke="white" stroke-width="2.3"/>
+<rect x="426.0" y="244.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="430.0" y1="254.0" x2="440.0" y2="254.0" stroke="white" stroke-width="2.3"/>
+<text x="596.0" y="261.0" text-anchor="end" font-size="22" fill="#a3480b" font-weight="700">−2</text>
+<text x="6.0" y="307.0" text-anchor="start" font-size="21" fill="#10283f">Instruments</text>
+<line x1="173.8" y1="306.0" x2="175.6" y2="294.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="173.8" cy="306.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="169.1" y="287.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="409.0" y="307.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+0.26</text>
+<rect x="447.0" y="290.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="451.0" y1="300.0" x2="461.0" y2="300.0" stroke="white" stroke-width="2.3"/>
+<rect x="426.0" y="290.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="430.0" y1="300.0" x2="440.0" y2="300.0" stroke="white" stroke-width="2.3"/>
+<rect x="475.0" y="290.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="479.0" y1="300.0" x2="489.0" y2="300.0" stroke="white" stroke-width="2.3"/>
+<line x1="484.0" y1="295.0" x2="484.0" y2="305.0" stroke="white" stroke-width="2.3"/>
+<text x="596.0" y="307.0" text-anchor="end" font-size="22" fill="#a3480b" font-weight="700">−1</text>
+<text x="6.0" y="353.0" text-anchor="start" font-size="21" fill="#10283f">Landmarks</text>
+<line x1="238.7" y1="352.0" x2="330.6" y2="340.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="238.7" cy="352.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="324.1" y="333.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="409.0" y="353.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+3.70</text>
+<rect x="447.0" y="336.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="451.0" y1="346.0" x2="461.0" y2="346.0" stroke="white" stroke-width="2.3"/>
+<text x="596.0" y="353.0" text-anchor="end" font-size="22" fill="#a3480b" font-weight="700">−1</text>
+<text x="6.0" y="399.0" text-anchor="start" font-size="21" fill="#10283f">Sports</text>
+<line x1="180.4" y1="398.0" x2="289.7" y2="386.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="180.4" cy="398.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="283.2" y="379.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="409.0" y="399.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+2.79</text>
+<rect x="475.0" y="382.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="479.0" y1="392.0" x2="489.0" y2="392.0" stroke="white" stroke-width="2.3"/>
+<line x1="484.0" y1="387.0" x2="484.0" y2="397.0" stroke="white" stroke-width="2.3"/>
+<text x="596.0" y="399.0" text-anchor="end" font-size="22" fill="#007961" font-weight="700">+1</text>
+<text x="634.0" y="77.0" text-anchor="start" font-size="25" fill="#10283f" font-weight="700">Qwen3-1.7B</text>
+<text x="1065.0" y="77.0" text-anchor="end" font-size="23" fill="#10283f" font-weight="700">10 to 14 hits</text>
+<line x1="634.0" y1="91.0" x2="1066.0" y2="91.0" stroke="#a9bdcc" stroke-width="1.5"/>
+<text x="634.0" y="123.0" text-anchor="start" font-size="20" fill="#334155">Change in D  ·  nats</text>
+<text x="914.0" y="123.0" text-anchor="middle" font-size="19" fill="#a3480b" font-weight="700">Lost</text>
+<text x="988.0" y="123.0" text-anchor="middle" font-size="19" fill="#007961" font-weight="700">Gained</text>
+<text x="1066.0" y="123.0" text-anchor="end" font-size="19" fill="#334155" font-weight="700">Net</text>
+<line x1="634.0" y1="142.0" x2="634.0" y2="409.0" stroke="#a9bdcc" stroke-width="1.5"/>
+<text x="634.0" y="438.0" text-anchor="middle" font-size="18" fill="#334155">0</text>
+<line x1="679.0" y1="142.0" x2="679.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
+<text x="679.0" y="438.0" text-anchor="middle" font-size="18" fill="#334155">1</text>
+<line x1="724.0" y1="142.0" x2="724.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
+<text x="724.0" y="438.0" text-anchor="middle" font-size="18" fill="#334155">2</text>
+<line x1="769.0" y1="142.0" x2="769.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
+<text x="769.0" y="438.0" text-anchor="middle" font-size="18" fill="#334155">3</text>
+<line x1="814.0" y1="142.0" x2="814.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
+<text x="814.0" y="438.0" text-anchor="middle" font-size="18" fill="#334155">4</text>
+<line x1="940.0" y1="142.0" x2="940.0" y2="409.0" stroke="#a9bdcc" stroke-width="1.6"/>
+<line x1="642.8" y1="168.0" x2="643.1" y2="156.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="642.8" cy="168.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="636.6" y="149.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="879.0" y="169.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+0.20</text>
+<rect x="917.0" y="152.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="921.0" y1="162.0" x2="931.0" y2="162.0" stroke="white" stroke-width="2.3"/>
+<rect x="896.0" y="152.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="900.0" y1="162.0" x2="910.0" y2="162.0" stroke="white" stroke-width="2.3"/>
+<rect x="945.0" y="152.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="949.0" y1="162.0" x2="959.0" y2="162.0" stroke="white" stroke-width="2.3"/>
+<line x1="954.0" y1="157.0" x2="954.0" y2="167.0" stroke="white" stroke-width="2.3"/>
+<text x="1066.0" y="169.0" text-anchor="end" font-size="22" fill="#a3480b" font-weight="700">−1</text>
+<line x1="644.9" y1="214.0" x2="664.6" y2="202.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="644.9" cy="214.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="658.1" y="195.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="879.0" y="215.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+0.68</text>
+<rect x="917.0" y="198.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="921.0" y1="208.0" x2="931.0" y2="208.0" stroke="white" stroke-width="2.3"/>
+<rect x="945.0" y="198.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="949.0" y1="208.0" x2="959.0" y2="208.0" stroke="white" stroke-width="2.3"/>
+<line x1="954.0" y1="203.0" x2="954.0" y2="213.0" stroke="white" stroke-width="2.3"/>
+<text x="1066.0" y="215.0" text-anchor="end" font-size="22" fill="#334155" font-weight="700">0</text>
+<line x1="644.2" y1="260.0" x2="656.5" y2="248.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="644.2" cy="260.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="650.0" y="241.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="879.0" y="261.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+0.50</text>
+<rect x="917.0" y="244.0" width="18.0" height="20.0" fill="#a3480b" rx="2.0"/>
+<line x1="921.0" y1="254.0" x2="931.0" y2="254.0" stroke="white" stroke-width="2.3"/>
+<text x="1066.0" y="261.0" text-anchor="end" font-size="22" fill="#a3480b" font-weight="700">−1</text>
+<line x1="646.0" y1="306.0" x2="650.5" y2="294.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="646.0" cy="306.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="644.0" y="287.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="879.0" y="307.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+0.37</text>
+<rect x="945.0" y="290.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="949.0" y1="300.0" x2="959.0" y2="300.0" stroke="white" stroke-width="2.3"/>
+<line x1="954.0" y1="295.0" x2="954.0" y2="305.0" stroke="white" stroke-width="2.3"/>
+<text x="1066.0" y="307.0" text-anchor="end" font-size="22" fill="#007961" font-weight="700">+1</text>
+<line x1="643.3" y1="352.0" x2="738.4" y2="340.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="643.3" cy="352.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="731.9" y="333.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="879.0" y="353.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+2.32</text>
+<rect x="945.0" y="336.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="949.0" y1="346.0" x2="959.0" y2="346.0" stroke="white" stroke-width="2.3"/>
+<line x1="954.0" y1="341.0" x2="954.0" y2="351.0" stroke="white" stroke-width="2.3"/>
+<text x="1066.0" y="353.0" text-anchor="end" font-size="22" fill="#007961" font-weight="700">+1</text>
+<line x1="658.1" y1="398.0" x2="664.2" y2="386.0" stroke="#a9bdcc" stroke-width="2.5"/>
+<circle cx="658.1" cy="398.0" r="5.5" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="657.7" y="379.5" width="13.0" height="13.0" fill="#1d4ed8"/>
+<text x="879.0" y="399.0" text-anchor="end" font-size="20" fill="#1d4ed8" font-weight="700">+0.67</text>
+<rect x="945.0" y="382.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="949.0" y1="392.0" x2="959.0" y2="392.0" stroke="white" stroke-width="2.3"/>
+<line x1="954.0" y1="387.0" x2="954.0" y2="397.0" stroke="white" stroke-width="2.3"/>
+<rect x="966.0" y="382.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="970.0" y1="392.0" x2="980.0" y2="392.0" stroke="white" stroke-width="2.3"/>
+<line x1="975.0" y1="387.0" x2="975.0" y2="397.0" stroke="white" stroke-width="2.3"/>
+<rect x="987.0" y="382.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="991.0" y1="392.0" x2="1001.0" y2="392.0" stroke="white" stroke-width="2.3"/>
+<line x1="996.0" y1="387.0" x2="996.0" y2="397.0" stroke="white" stroke-width="2.3"/>
+<rect x="1008.0" y="382.0" width="18.0" height="20.0" fill="#007961" rx="2.0"/>
+<line x1="1012.0" y1="392.0" x2="1022.0" y2="392.0" stroke="white" stroke-width="2.3"/>
+<line x1="1017.0" y1="387.0" x2="1017.0" y2="397.0" stroke="white" stroke-width="2.3"/>
+<text x="1066.0" y="399.0" text-anchor="end" font-size="22" fill="#007961" font-weight="700">+4</text>
+<line x1="615.0" y1="52.0" x2="615.0" y2="439.0" stroke="#dbe4ed" stroke-width="2.0"/>
+<text x="8.0" y="122.0" text-anchor="start" font-size="20" fill="#334155">Board</text>
 </svg>

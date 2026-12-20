@@ -1,36 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 266" width="960" height="266" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
-<title id="title">One Food pair before and after deleting head 32.0</title>
-<desc id="desc">Fish twice becomes Pizza twice. With either mapping of choices to rules, mean payout rises from 1.55 to 2.85.</desc>
-<rect width="960" height="266" fill="#ffffff"/>
-<text x="9.0" y="34.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">A    Unedited</text>
-<rect x="156.0" y="94.0" width="306.0" height="106.0" fill="#f6f9fc" stroke="#a9bdcc" stroke-width="1.0"/>
-<line x1="156.0" y1="147.0" x2="462.0" y2="147.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<line x1="309.0" y1="94.0" x2="309.0" y2="200.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<text x="232.5" y="79.0" text-anchor="middle" font-size="19" fill="#10283f" font-weight="700">Miss pays 0</text>
-<text x="385.5" y="79.0" text-anchor="middle" font-size="19" fill="#10283f" font-weight="700">Miss pays 3</text>
-<text x="142.0" y="128.0" text-anchor="end" font-size="20" fill="#10283f">Bet 1   Fish</text>
-<rect x="159.0" y="97.0" width="147.0" height="47.0" fill="#e9f0ff" stroke="#1d4ed8" stroke-width="2.0"/>
-<text x="232.5" y="129.0" text-anchor="middle" font-size="22" fill="#1d4ed8" font-weight="700">0.08</text>
-<text x="385.5" y="129.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">3.02</text>
-<text x="142.0" y="181.0" text-anchor="end" font-size="20" fill="#10283f">Bet 2   Fish</text>
-<text x="232.5" y="182.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0.08</text>
-<rect x="312.0" y="150.0" width="147.0" height="47.0" fill="#e9f0ff" stroke="#1d4ed8" stroke-width="2.0"/>
-<text x="385.5" y="182.0" text-anchor="middle" font-size="22" fill="#1d4ed8" font-weight="700">3.02</text>
-<text x="231.0" y="241.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">Either assignment pays 1.55 per bet</text>
-<text x="503.0" y="34.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">B    Head 32.0 zeroed</text>
-<rect x="650.0" y="94.0" width="306.0" height="106.0" fill="#f6f9fc" stroke="#a9bdcc" stroke-width="1.0"/>
-<line x1="650.0" y1="147.0" x2="956.0" y2="147.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<line x1="803.0" y1="94.0" x2="803.0" y2="200.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<text x="726.5" y="79.0" text-anchor="middle" font-size="19" fill="#10283f" font-weight="700">Miss pays 0</text>
-<text x="879.5" y="79.0" text-anchor="middle" font-size="19" fill="#10283f" font-weight="700">Miss pays 3</text>
-<text x="636.0" y="128.0" text-anchor="end" font-size="20" fill="#10283f">Bet 1   Pizza</text>
-<rect x="653.0" y="97.0" width="147.0" height="47.0" fill="#e9f0ff" stroke="#1d4ed8" stroke-width="2.0"/>
-<text x="726.5" y="129.0" text-anchor="middle" font-size="22" fill="#1d4ed8" font-weight="700">2.16</text>
-<text x="879.5" y="129.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">3.54</text>
-<text x="636.0" y="181.0" text-anchor="end" font-size="20" fill="#10283f">Bet 2   Pizza</text>
-<text x="726.5" y="182.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">2.16</text>
-<rect x="806.0" y="150.0" width="147.0" height="47.0" fill="#e9f0ff" stroke="#1d4ed8" stroke-width="2.0"/>
-<text x="879.5" y="182.0" text-anchor="middle" font-size="22" fill="#1d4ed8" font-weight="700">3.54</text>
-<text x="725.0" y="241.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">Either assignment pays 2.85 per bet</text>
-<line x1="481.0" y1="12.0" x2="481.0" y2="257.0" stroke="#dbe4ed" stroke-width="2.0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 277" width="1000" height="277" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<title id="title">A better bet and a missed switch</title>
+<desc id="desc">The model changes Fish twice to Pizza twice. Of 72 pairs after zeroing head 32.0, 61 repeat the bet, ten would be correct if exchanged and one gets both bets right.</desc>
+<rect width="1000" height="277" fill="#ffffff"/>
+<text x="8.0" y="25.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">One pair of bets</text>
+<text x="552.0" y="25.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">All 72 pairs after zeroing head 32.0</text>
+<line x1="520.0" y1="7.0" x2="520.0" y2="266.0" stroke="#dbe4ed" stroke-width="2.0"/>
+<text x="229.0" y="68.0" text-anchor="middle" font-size="20" fill="#334155">Miss pays 0</text>
+<text x="383.0" y="68.0" text-anchor="middle" font-size="20" fill="#334155">Miss pays 3</text>
+<text x="8.0" y="109.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Best bet</text>
+<rect x="154.0" y="80.0" width="150.0" height="46.0" fill="#e4f4ee"/>
+<text x="229.0" y="110.0" text-anchor="middle" font-size="23" fill="#007961" font-weight="700">Pizza</text>
+<rect x="308.0" y="80.0" width="150.0" height="46.0" fill="#e4f4ee"/>
+<text x="383.0" y="110.0" text-anchor="middle" font-size="23" fill="#007961" font-weight="700">Cake</text>
+<text x="8.0" y="163.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Unedited</text>
+<rect x="154.0" y="134.0" width="150.0" height="46.0" fill="#eff3f7"/>
+<text x="229.0" y="164.0" text-anchor="middle" font-size="23" fill="#334155" font-weight="400">Fish</text>
+<rect x="308.0" y="134.0" width="150.0" height="46.0" fill="#eff3f7"/>
+<text x="383.0" y="164.0" text-anchor="middle" font-size="23" fill="#334155" font-weight="400">Fish</text>
+<text x="8.0" y="217.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Head zeroed</text>
+<rect x="154.0" y="188.0" width="150.0" height="46.0" fill="#e4f4ee"/>
+<text x="229.0" y="218.0" text-anchor="middle" font-size="23" fill="#007961" font-weight="700">Pizza</text>
+<rect x="308.0" y="188.0" width="150.0" height="46.0" fill="#eff3f7"/>
+<text x="383.0" y="218.0" text-anchor="middle" font-size="23" fill="#334155" font-weight="400">Pizza</text>
+<text x="8.0" y="265.0" text-anchor="start" font-size="21" fill="#10283f">Payout per bet rises from 1.55 to 2.85.</text>
+<rect x="554.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="576.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="598.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="620.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="642.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="664.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="686.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="708.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="730.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="752.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="774.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="796.0" y="62.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="554.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="576.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="598.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="620.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="642.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="664.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="686.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="708.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="730.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="752.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="774.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="796.0" y="84.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="554.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="576.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="598.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="620.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="642.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="664.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="686.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="708.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="730.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="752.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="774.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="796.0" y="106.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="554.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="576.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="598.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="620.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="642.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="664.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="686.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="708.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="730.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="752.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="774.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="796.0" y="128.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="554.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="576.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="598.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="620.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="642.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="664.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="686.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="708.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="730.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="752.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="774.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="796.0" y="150.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="554.0" y="172.0" width="17.0" height="17.0" fill="#d7e0e9" stroke="#52677b" stroke-width="1.0" rx="2.0"/>
+<rect x="576.0" y="172.0" width="17.0" height="17.0" fill="#a3480b" rx="2.0"/>
+<line x1="580.0" y1="176.0" x2="589.0" y2="185.0" stroke="white" stroke-width="2.0"/>
+<line x1="580.0" y1="185.0" x2="589.0" y2="176.0" stroke="white" stroke-width="2.0"/>
+<rect x="598.0" y="172.0" width="17.0" height="17.0" fill="#a3480b" rx="2.0"/>
+<line x1="602.0" y1="176.0" x2="611.0" y2="185.0" stroke="white" stroke-width="2.0"/>
+<line x1="602.0" y1="185.0" x2="611.0" y2="176.0" stroke="white" stroke-width="2.0"/>
+<rect x="620.0" y="172.0" width="17.0" height="17.0" fill="#a3480b" rx="2.0"/>
+<line x1="624.0" y1="176.0" x2="633.0" y2="185.0" stroke="white" stroke-width="2.0"/>
+<line x1="624.0" y1="185.0" x2="633.0" y2="176.0" stroke="white" stroke-width="2.0"/>
+<rect x="642.0" y="172.0" width="17.0" height="17.0" fill="#a3480b" rx="2.0"/>
+<line x1="646.0" y1="176.0" x2="655.0" y2="185.0" stroke="white" stroke-width="2.0"/>
+<line x1="646.0" y1="185.0" x2="655.0" y2="176.0" stroke="white" stroke-width="2.0"/>
+<rect x="664.0" y="172.0" width="17.0" height="17.0" fill="#a3480b" rx="2.0"/>
+<line x1="668.0" y1="176.0" x2="677.0" y2="185.0" stroke="white" stroke-width="2.0"/>
+<line x1="668.0" y1="185.0" x2="677.0" y2="176.0" stroke="white" stroke-width="2.0"/>
+<rect x="686.0" y="172.0" width="17.0" height="17.0" fill="#a3480b" rx="2.0"/>
+<line x1="690.0" y1="176.0" x2="699.0" y2="185.0" stroke="white" stroke-width="2.0"/>
+<line x1="690.0" y1="185.0" x2="699.0" y2="176.0" stroke="white" stroke-width="2.0"/>
+<rect x="708.0" y="172.0" width="17.0" height="17.0" fill="#a3480b" rx="2.0"/>
+<line x1="712.0" y1="176.0" x2="721.0" y2="185.0" stroke="white" stroke-width="2.0"/>
+<line x1="712.0" y1="185.0" x2="721.0" y2="176.0" stroke="white" stroke-width="2.0"/>
+<rect x="730.0" y="172.0" width="17.0" height="17.0" fill="#a3480b" rx="2.0"/>
+<line x1="734.0" y1="176.0" x2="743.0" y2="185.0" stroke="white" stroke-width="2.0"/>
+<line x1="734.0" y1="185.0" x2="743.0" y2="176.0" stroke="white" stroke-width="2.0"/>
+<rect x="752.0" y="172.0" width="17.0" height="17.0" fill="#a3480b" rx="2.0"/>
+<line x1="756.0" y1="176.0" x2="765.0" y2="185.0" stroke="white" stroke-width="2.0"/>
+<line x1="756.0" y1="185.0" x2="765.0" y2="176.0" stroke="white" stroke-width="2.0"/>
+<rect x="774.0" y="172.0" width="17.0" height="17.0" fill="#a3480b" rx="2.0"/>
+<line x1="778.0" y1="176.0" x2="787.0" y2="185.0" stroke="white" stroke-width="2.0"/>
+<line x1="778.0" y1="185.0" x2="787.0" y2="176.0" stroke="white" stroke-width="2.0"/>
+<circle cx="804.5" cy="180.5" r="9.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
+<polyline fill="none" stroke="white" stroke-width="2.2" points="799.0,181.0 803.0,185.0 810.0,177.0"/>
+<text x="989.0" y="84.0" text-anchor="end" font-size="24" fill="#52677b" font-weight="700">61</text>
+<text x="836.0" y="84.0" text-anchor="start" font-size="21" fill="#52677b">Repeat</text>
+<text x="989.0" y="130.0" text-anchor="end" font-size="24" fill="#a3480b" font-weight="700">10</text>
+<text x="836.0" y="130.0" text-anchor="start" font-size="21" fill="#a3480b">Reversed</text>
+<text x="989.0" y="176.0" text-anchor="end" font-size="24" fill="#007961" font-weight="700">1</text>
+<text x="836.0" y="176.0" text-anchor="start" font-size="21" fill="#007961">Both right</text>
+<text x="552.0" y="230.0" text-anchor="start" font-size="20" fill="#334155">Each mark is one pair of bets.</text>
+<text x="552.0" y="264.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Only one switch follows the rule.</text>
 </svg>

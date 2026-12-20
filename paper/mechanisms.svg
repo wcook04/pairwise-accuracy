@@ -1,48 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 366" width="960" height="366" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
-<title id="title">Patching four late heads in the same Qwen3-4B prompts</title>
-<desc id="desc">Hold the late gain at one. Patching late vectors from the early-doubled run into the clean run adds 0.519 nats. The reverse removes 0.517.</desc>
-<rect width="960" height="366" fill="#ffffff"/>
-<text x="10.0" y="27.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Donor gain</text>
-<text x="244.0" y="27.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Recipient gain</text>
-<text x="471.0" y="27.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Change in D  ·  nats</text>
-<line x1="8.0" y1="49.0" x2="952.0" y2="49.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<line x1="85.0" y1="90.0" x2="232.0" y2="90.0" stroke="white" stroke-width="8.0"/>
-<line x1="85.0" y1="90.0" x2="232.0" y2="90.0" stroke="#52677b" stroke-width="3.5" stroke-dasharray="9,6"/>
-<circle cx="85.0" cy="90.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="227.0" y="85.0" width="10.0" height="10.0" fill="#52677b"/>
-<text x="52.0" y="98.0" text-anchor="end" font-size="24" fill="#52677b" font-weight="700">1×</text>
-<text x="256.0" y="98.0" text-anchor="start" font-size="24" fill="#52677b" font-weight="700">1×</text>
-<rect x="470.0" y="79.0" width="383.0" height="22.0" fill="#edf2f7"/>
-<rect x="470.0" y="79.0" width="0.0" height="22.0" fill="#10283f"/>
-<text x="940.0" y="98.0" text-anchor="end" font-size="22" fill="#10283f" font-weight="700">0.000</text>
-<line x1="85.0" y1="148.0" x2="232.0" y2="148.0" stroke="white" stroke-width="8.0"/>
-<line x1="85.0" y1="148.0" x2="232.0" y2="148.0" stroke="#007961" stroke-width="3.5"/>
-<circle cx="85.0" cy="148.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
-<rect x="227.0" y="143.0" width="10.0" height="10.0" fill="#007961"/>
-<text x="52.0" y="156.0" text-anchor="end" font-size="24" fill="#007961" font-weight="700">2×</text>
-<text x="256.0" y="156.0" text-anchor="start" font-size="24" fill="#007961" font-weight="700">2×</text>
-<rect x="470.0" y="137.0" width="383.0" height="22.0" fill="#edf2f7"/>
-<rect x="470.0" y="137.0" width="362.3" height="22.0" fill="#10283f"/>
-<text x="940.0" y="156.0" text-anchor="end" font-size="22" fill="#10283f" font-weight="700">+2.838</text>
-<text x="12.0" y="189.0" text-anchor="start" font-size="18" fill="#52677b">Keep each run’s own vectors</text>
-<line x1="8.0" y1="212.0" x2="952.0" y2="212.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<line x1="85.0" y1="311.0" x2="232.0" y2="253.0" stroke="white" stroke-width="8.0"/>
-<line x1="85.0" y1="311.0" x2="232.0" y2="253.0" stroke="#007961" stroke-width="3.5"/>
-<circle cx="85.0" cy="311.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
-<rect x="227.0" y="248.0" width="10.0" height="10.0" fill="#007961"/>
-<text x="52.0" y="261.0" text-anchor="end" font-size="24" fill="#52677b" font-weight="700">1×</text>
-<text x="256.0" y="261.0" text-anchor="start" font-size="24" fill="#52677b" font-weight="700">1×</text>
-<rect x="470.0" y="242.0" width="383.0" height="22.0" fill="#edf2f7"/>
-<rect x="470.0" y="242.0" width="66.2" height="22.0" fill="#1d4ed8"/>
-<text x="940.0" y="261.0" text-anchor="end" font-size="22" fill="#10283f" font-weight="700">+0.519</text>
-<line x1="85.0" y1="253.0" x2="232.0" y2="311.0" stroke="white" stroke-width="8.0"/>
-<line x1="85.0" y1="253.0" x2="232.0" y2="311.0" stroke="#52677b" stroke-width="3.5" stroke-dasharray="9,6"/>
-<circle cx="85.0" cy="253.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<rect x="227.0" y="306.0" width="10.0" height="10.0" fill="#52677b"/>
-<text x="52.0" y="319.0" text-anchor="end" font-size="24" fill="#007961" font-weight="700">2×</text>
-<text x="256.0" y="319.0" text-anchor="start" font-size="24" fill="#007961" font-weight="700">2×</text>
-<rect x="470.0" y="300.0" width="383.0" height="22.0" fill="#edf2f7"/>
-<rect x="470.0" y="300.0" width="296.2" height="22.0" fill="#1d4ed8"/>
-<text x="940.0" y="319.0" text-anchor="end" font-size="22" fill="#10283f" font-weight="700">+2.320</text>
-<text x="12.0" y="352.0" text-anchor="start" font-size="18" fill="#52677b">Exchange late vectors</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 395" width="1000" height="395" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<title id="title">What changes when we replace the late outputs?</title>
+<desc id="desc">Keep the recipient&#x27;s early gain fixed. Supplying the four late outputs from the doubled run adds 0.519 nats to D. Using the original outputs in the early-doubled run removes 0.517 nats.</desc>
+<rect width="1000" height="395" fill="#ffffff"/>
+<text x="10.0" y="30.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Early heads</text>
+<text x="254.0" y="30.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Late outputs</text>
+<text x="526.0" y="30.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Change in D</text>
+<text x="842.0" y="30.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Patch effect</text>
+<text x="10.0" y="57.0" text-anchor="start" font-size="19" fill="#334155">Layers 21–24</text>
+<text x="254.0" y="57.0" text-anchor="start" font-size="19" fill="#334155">Layers 29–35</text>
+<text x="526.0" y="57.0" text-anchor="start" font-size="19" fill="#334155">From unedited</text>
+<text x="842.0" y="57.0" text-anchor="start" font-size="19" fill="#334155">From own run</text>
+<line x1="8.0" y1="72.0" x2="992.0" y2="72.0" stroke="#a9bdcc" stroke-width="1.4"/>
+<text x="10.0" y="141.0" text-anchor="start" font-size="23" fill="#52677b" font-weight="700">Unedited</text>
+<rect x="12.0" y="155.0" width="25.0" height="24.0" fill="#edf2f7" stroke="#52677b" stroke-width="1.6" rx="3.0"/>
+<text x="24.5" y="173.0" text-anchor="middle" font-size="16" fill="#52677b" font-weight="700">1×</text>
+<rect x="44.0" y="155.0" width="25.0" height="24.0" fill="#edf2f7" stroke="#52677b" stroke-width="1.6" rx="3.0"/>
+<text x="56.5" y="173.0" text-anchor="middle" font-size="16" fill="#52677b" font-weight="700">1×</text>
+<rect x="76.0" y="155.0" width="25.0" height="24.0" fill="#edf2f7" stroke="#52677b" stroke-width="1.6" rx="3.0"/>
+<text x="88.5" y="173.0" text-anchor="middle" font-size="16" fill="#52677b" font-weight="700">1×</text>
+<rect x="108.0" y="155.0" width="25.0" height="24.0" fill="#edf2f7" stroke="#52677b" stroke-width="1.6" rx="3.0"/>
+<text x="120.5" y="173.0" text-anchor="middle" font-size="16" fill="#52677b" font-weight="700">1×</text>
+<line x1="165.0" y1="147.0" x2="198.0" y2="147.0" stroke="#52677b" stroke-width="2.5"/>
+<circle cx="198.0" cy="147.0" r="3.4" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="198.0" y1="115.0" x2="198.0" y2="179.0" stroke="#52677b" stroke-width="2.5"/>
+<line x1="198.0" y1="115.0" x2="230.0" y2="115.0" stroke="#52677b" stroke-width="2.5"/>
+<polyline fill="none" stroke="#52677b" stroke-width="2.5" points="222.0,109.0 230.0,115.0 222.0,121.0"/>
+<line x1="198.0" y1="179.0" x2="230.0" y2="179.0" stroke="#52677b" stroke-width="2.5"/>
+<polyline fill="none" stroke="#52677b" stroke-width="2.5" points="222.0,173.0 230.0,179.0 222.0,185.0"/>
+<text x="254.0" y="122.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Keep own outputs</text>
+<rect x="526.0" y="103.0" width="192.0" height="24.0" fill="#e8eff5"/>
+<rect x="526.0" y="103.0" width="0.0" height="24.0" fill="#10283f"/>
+<text x="801.0" y="122.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">0.000</text>
+<text x="254.0" y="186.0" text-anchor="start" font-size="21" fill="#1d4ed8" font-weight="700">From doubled run</text>
+<rect x="526.0" y="167.0" width="192.0" height="24.0" fill="#e8eff5"/>
+<rect x="526.0" y="167.0" width="33.2" height="24.0" fill="#1d4ed8"/>
+<text x="801.0" y="186.0" text-anchor="end" font-size="21" fill="#1d4ed8" font-weight="700">+0.519</text>
+<polyline fill="none" stroke="#52677b" stroke-width="1.8" points="814.0,115.0 825.0,115.0 825.0,179.0 814.0,179.0"/>
+<text x="912.0" y="146.0" text-anchor="middle" font-size="28" fill="#007961" font-weight="700">+0.519</text>
+<text x="912.0" y="172.0" text-anchor="middle" font-size="18" fill="#334155">nats</text>
+<line x1="8.0" y1="228.0" x2="992.0" y2="228.0" stroke="#a9bdcc" stroke-width="1.4"/>
+<text x="10.0" y="297.0" text-anchor="start" font-size="23" fill="#1d4ed8" font-weight="700">Doubled</text>
+<rect x="12.0" y="311.0" width="25.0" height="24.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6" rx="3.0"/>
+<text x="24.5" y="329.0" text-anchor="middle" font-size="16" fill="white" font-weight="700">2×</text>
+<rect x="44.0" y="311.0" width="25.0" height="24.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6" rx="3.0"/>
+<text x="56.5" y="329.0" text-anchor="middle" font-size="16" fill="white" font-weight="700">2×</text>
+<rect x="76.0" y="311.0" width="25.0" height="24.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6" rx="3.0"/>
+<text x="88.5" y="329.0" text-anchor="middle" font-size="16" fill="white" font-weight="700">2×</text>
+<rect x="108.0" y="311.0" width="25.0" height="24.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6" rx="3.0"/>
+<text x="120.5" y="329.0" text-anchor="middle" font-size="16" fill="white" font-weight="700">2×</text>
+<line x1="165.0" y1="303.0" x2="198.0" y2="303.0" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="198.0" cy="303.0" r="3.4" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="198.0" y1="271.0" x2="198.0" y2="335.0" stroke="#1d4ed8" stroke-width="2.5"/>
+<line x1="198.0" y1="271.0" x2="230.0" y2="271.0" stroke="#1d4ed8" stroke-width="2.5"/>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="222.0,265.0 230.0,271.0 222.0,277.0"/>
+<line x1="198.0" y1="335.0" x2="230.0" y2="335.0" stroke="#1d4ed8" stroke-width="2.5"/>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="222.0,329.0 230.0,335.0 222.0,341.0"/>
+<text x="254.0" y="278.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Keep own outputs</text>
+<rect x="526.0" y="259.0" width="192.0" height="24.0" fill="#e8eff5"/>
+<rect x="526.0" y="259.0" width="181.6" height="24.0" fill="#10283f"/>
+<text x="801.0" y="278.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">+2.838</text>
+<text x="254.0" y="342.0" text-anchor="start" font-size="21" fill="#1d4ed8" font-weight="700">From unedited run</text>
+<rect x="526.0" y="323.0" width="192.0" height="24.0" fill="#e8eff5"/>
+<rect x="526.0" y="323.0" width="148.5" height="24.0" fill="#1d4ed8"/>
+<text x="801.0" y="342.0" text-anchor="end" font-size="21" fill="#1d4ed8" font-weight="700">+2.320</text>
+<polyline fill="none" stroke="#52677b" stroke-width="1.8" points="814.0,271.0 825.0,271.0 825.0,335.0 814.0,335.0"/>
+<text x="912.0" y="302.0" text-anchor="middle" font-size="28" fill="#a3480b" font-weight="700">−0.517</text>
+<text x="912.0" y="328.0" text-anchor="middle" font-size="18" fill="#334155">nats</text>
 </svg>

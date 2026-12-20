@@ -1,72 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 328" width="960" height="328" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
-<title id="title">Five leading films for cowboy, pixar, rescue</title>
-<desc id="desc">Toy Story moves from second to first, overtaking Titanic. Finding Nemo ranks fifth, then fourth.</desc>
-<rect width="960" height="328" fill="#ffffff"/>
-<text x="8.0" y="30.0" text-anchor="start" font-size="25" fill="#10283f" font-weight="700">Before</text>
-<line x1="8.0" y1="48.0" x2="381.0" y2="48.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<text x="8.0" y="89.0" text-anchor="start" font-size="19" fill="#334155">1</text>
-<text x="35.0" y="89.0" text-anchor="start" font-size="20" fill="#a3480b" font-weight="700">Titanic</text>
-<rect x="192.0" y="74.0" width="119.0" height="16.0" fill="#dbe4ed"/>
-<rect x="192.0" y="74.0" width="40.5" height="16.0" fill="#a3480b"/>
-<text x="381.0" y="89.0" text-anchor="end" font-size="19" fill="#a3480b" font-weight="700">34.1%</text>
-<text x="8.0" y="137.0" text-anchor="start" font-size="19" fill="#334155">2</text>
-<text x="35.0" y="137.0" text-anchor="start" font-size="20" fill="#1d4ed8" font-weight="700">Toy Story</text>
-<rect x="192.0" y="122.0" width="119.0" height="16.0" fill="#dbe4ed"/>
-<rect x="192.0" y="122.0" width="27.9" height="16.0" fill="#1d4ed8"/>
-<text x="381.0" y="137.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">23.4%</text>
-<text x="8.0" y="185.0" text-anchor="start" font-size="19" fill="#334155">3</text>
-<text x="35.0" y="185.0" text-anchor="start" font-size="20" fill="#52677b" font-weight="400">The Matrix</text>
-<rect x="192.0" y="170.0" width="119.0" height="16.0" fill="#dbe4ed"/>
-<rect x="192.0" y="170.0" width="13.0" height="16.0" fill="#52677b"/>
-<text x="381.0" y="185.0" text-anchor="end" font-size="19" fill="#52677b" font-weight="700">10.9%</text>
-<text x="8.0" y="233.0" text-anchor="start" font-size="19" fill="#334155">4</text>
-<text x="35.0" y="233.0" text-anchor="start" font-size="20" fill="#52677b" font-weight="400">Home Alone</text>
-<rect x="192.0" y="218.0" width="119.0" height="16.0" fill="#dbe4ed"/>
-<rect x="192.0" y="218.0" width="11.6" height="16.0" fill="#52677b"/>
-<text x="381.0" y="233.0" text-anchor="end" font-size="19" fill="#52677b" font-weight="700">9.8%</text>
-<text x="8.0" y="281.0" text-anchor="start" font-size="19" fill="#334155">5</text>
-<text x="35.0" y="281.0" text-anchor="start" font-size="20" fill="#007961" font-weight="700">Finding Nemo</text>
-<rect x="192.0" y="266.0" width="119.0" height="16.0" fill="#dbe4ed"/>
-<rect x="192.0" y="266.0" width="10.3" height="16.0" fill="#007961"/>
-<text x="381.0" y="281.0" text-anchor="end" font-size="19" fill="#007961" font-weight="700">8.6%</text>
-<text x="580.0" y="30.0" text-anchor="start" font-size="25" fill="#10283f" font-weight="700">Eight heads doubled</text>
-<line x1="580.0" y1="48.0" x2="953.0" y2="48.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<text x="580.0" y="89.0" text-anchor="start" font-size="19" fill="#334155">1</text>
-<text x="607.0" y="89.0" text-anchor="start" font-size="20" fill="#1d4ed8" font-weight="700">Toy Story</text>
-<rect x="764.0" y="74.0" width="119.0" height="16.0" fill="#dbe4ed"/>
-<rect x="764.0" y="74.0" width="89.5" height="16.0" fill="#1d4ed8"/>
-<text x="953.0" y="89.0" text-anchor="end" font-size="19" fill="#1d4ed8" font-weight="700">75.2%</text>
-<text x="580.0" y="137.0" text-anchor="start" font-size="19" fill="#334155">2</text>
-<text x="607.0" y="137.0" text-anchor="start" font-size="20" fill="#a3480b" font-weight="700">Titanic</text>
-<rect x="764.0" y="122.0" width="119.0" height="16.0" fill="#dbe4ed"/>
-<rect x="764.0" y="122.0" width="17.6" height="16.0" fill="#a3480b"/>
-<text x="953.0" y="137.0" text-anchor="end" font-size="19" fill="#a3480b" font-weight="700">14.8%</text>
-<text x="580.0" y="185.0" text-anchor="start" font-size="19" fill="#334155">3</text>
-<text x="607.0" y="185.0" text-anchor="start" font-size="20" fill="#52677b" font-weight="400">E.T.</text>
-<rect x="764.0" y="170.0" width="119.0" height="16.0" fill="#dbe4ed"/>
-<rect x="764.0" y="170.0" width="5.7" height="16.0" fill="#52677b"/>
-<text x="953.0" y="185.0" text-anchor="end" font-size="19" fill="#52677b" font-weight="700">4.8%</text>
-<text x="580.0" y="233.0" text-anchor="start" font-size="19" fill="#334155">4</text>
-<text x="607.0" y="233.0" text-anchor="start" font-size="20" fill="#007961" font-weight="700">Finding Nemo</text>
-<rect x="764.0" y="218.0" width="119.0" height="16.0" fill="#dbe4ed"/>
-<rect x="764.0" y="218.0" width="3.9" height="16.0" fill="#007961"/>
-<text x="953.0" y="233.0" text-anchor="end" font-size="19" fill="#007961" font-weight="700">3.3%</text>
-<text x="580.0" y="281.0" text-anchor="start" font-size="19" fill="#334155">5</text>
-<text x="607.0" y="281.0" text-anchor="start" font-size="20" fill="#52677b" font-weight="400">Home Alone</text>
-<rect x="764.0" y="266.0" width="119.0" height="16.0" fill="#dbe4ed"/>
-<rect x="764.0" y="266.0" width="1.1" height="16.0" fill="#52677b"/>
-<text x="953.0" y="281.0" text-anchor="end" font-size="19" fill="#52677b" font-weight="700">0.9%</text>
-<line x1="402.0" y1="130.0" x2="558.0" y2="82.0" stroke="white" stroke-width="8.0"/>
-<line x1="402.0" y1="130.0" x2="558.0" y2="82.0" stroke="#1d4ed8" stroke-width="3.5"/>
-<circle cx="402.0" cy="130.0" r="5.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.4"/>
-<rect x="553.0" y="77.0" width="10.0" height="10.0" fill="#1d4ed8"/>
-<line x1="402.0" y1="82.0" x2="558.0" y2="130.0" stroke="white" stroke-width="8.0"/>
-<line x1="402.0" y1="82.0" x2="558.0" y2="130.0" stroke="#a3480b" stroke-width="3.5"/>
-<circle cx="402.0" cy="82.0" r="5.0" fill="#a3480b" stroke="#a3480b" stroke-width="1.4"/>
-<rect x="553.0" y="125.0" width="10.0" height="10.0" fill="#a3480b"/>
-<line x1="402.0" y1="274.0" x2="558.0" y2="226.0" stroke="white" stroke-width="8.0"/>
-<line x1="402.0" y1="274.0" x2="558.0" y2="226.0" stroke="#007961" stroke-width="3.5" stroke-dasharray="9,6"/>
-<circle cx="402.0" cy="274.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
-<rect x="553.0" y="221.0" width="10.0" height="10.0" fill="#007961"/>
-<text x="8.0" y="320.0" text-anchor="start" font-size="18" fill="#334155">Share of probability across all 16 films. Each bar runs from 0 to 100%.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" width="1080" height="360" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<title id="title">Which film wins on cowboy, pixar, rescue?</title>
+<desc id="desc">On the sixteen-film grid, Toy Story rises from second to first, displacing Titanic. The paired rival, Finding Nemo, moves from fifth to fourth.</desc>
+<rect width="1080" height="360" fill="#ffffff"/>
+<text x="8.0" y="30.0" text-anchor="start" font-size="26" fill="#10283f" font-weight="700">The film board</text>
+<text x="1068.0" y="30.0" text-anchor="end" font-size="26" fill="#10283f" font-weight="700">Rank on the same three clues</text>
+<rect x="8.0" y="60.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="77.0" y="101.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Jurassic Park</text>
+<rect x="150.0" y="60.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="219.0" y="101.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Jaws</text>
+<rect x="292.0" y="60.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="361.0" y="90.5" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Raiders of</text>
+<text x="361.0" y="111.5" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">the Lost Ark</text>
+<rect x="434.0" y="60.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="503.0" y="101.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">The Avengers</text>
+<rect x="8.0" y="132.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="77.0" y="173.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Transformers</text>
+<rect x="150.0" y="132.0" width="138.0" height="68.0" fill="#e5eeff" stroke="#1d4ed8" stroke-width="2.0"/>
+<text x="219.0" y="173.0" text-anchor="middle" font-size="19" fill="#1d4ed8" font-weight="700">Toy Story</text>
+<rect x="292.0" y="132.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="361.0" y="173.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Home Alone</text>
+<rect x="434.0" y="132.0" width="138.0" height="68.0" fill="#fff1e5" stroke="#a3480b" stroke-width="2.0"/>
+<text x="503.0" y="173.0" text-anchor="middle" font-size="19" fill="#a3480b" font-weight="700">Titanic</text>
+<rect x="8.0" y="204.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="77.0" y="245.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">E.T.</text>
+<rect x="150.0" y="204.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="219.0" y="234.5" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">The Wizard</text>
+<text x="219.0" y="255.5" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">of Oz</text>
+<rect x="292.0" y="204.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="361.0" y="245.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">King Kong</text>
+<rect x="434.0" y="204.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="503.0" y="245.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">The Matrix</text>
+<rect x="8.0" y="276.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="77.0" y="317.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Shrek</text>
+<rect x="150.0" y="276.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="219.0" y="317.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">The Godfather</text>
+<rect x="292.0" y="276.0" width="138.0" height="68.0" fill="#e2f4ef" stroke="#007961" stroke-width="2.0"/>
+<text x="361.0" y="317.0" text-anchor="middle" font-size="19" fill="#007961" font-weight="700">Finding Nemo</text>
+<rect x="434.0" y="276.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
+<text x="503.0" y="317.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Avatar</text>
+<text x="600.0" y="76.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Before</text>
+<text x="1068.0" y="76.0" text-anchor="end" font-size="22" fill="#10283f" font-weight="700">After doubling</text>
+<line x1="600.0" y1="89.0" x2="1068.0" y2="89.0" stroke="#a9bdcc" stroke-width="1.6"/>
+<text x="600.0" y="122.0" text-anchor="start" font-size="19" fill="#52677b">1</text>
+<text x="624.0" y="122.0" text-anchor="start" font-size="20" fill="#a3480b" font-weight="700">Titanic</text>
+<text x="600.0" y="172.0" text-anchor="start" font-size="19" fill="#52677b">2</text>
+<text x="624.0" y="172.0" text-anchor="start" font-size="20" fill="#1d4ed8" font-weight="700">Toy Story</text>
+<text x="600.0" y="222.0" text-anchor="start" font-size="19" fill="#52677b">3</text>
+<text x="624.0" y="222.0" text-anchor="start" font-size="20" fill="#334155" font-weight="400">The Matrix</text>
+<text x="600.0" y="272.0" text-anchor="start" font-size="19" fill="#52677b">4</text>
+<text x="624.0" y="272.0" text-anchor="start" font-size="20" fill="#334155" font-weight="400">Home Alone</text>
+<text x="600.0" y="322.0" text-anchor="start" font-size="19" fill="#52677b">5</text>
+<text x="624.0" y="322.0" text-anchor="start" font-size="20" fill="#007961" font-weight="700">Finding Nemo</text>
+<text x="900.0" y="122.0" text-anchor="start" font-size="19" fill="#52677b">1</text>
+<text x="924.0" y="122.0" text-anchor="start" font-size="20" fill="#1d4ed8" font-weight="700">Toy Story</text>
+<text x="900.0" y="172.0" text-anchor="start" font-size="19" fill="#52677b">2</text>
+<text x="924.0" y="172.0" text-anchor="start" font-size="20" fill="#a3480b" font-weight="700">Titanic</text>
+<text x="900.0" y="222.0" text-anchor="start" font-size="19" fill="#52677b">3</text>
+<text x="924.0" y="222.0" text-anchor="start" font-size="20" fill="#334155" font-weight="400">E.T.</text>
+<text x="900.0" y="272.0" text-anchor="start" font-size="19" fill="#52677b">4</text>
+<text x="924.0" y="272.0" text-anchor="start" font-size="20" fill="#007961" font-weight="700">Finding Nemo</text>
+<text x="900.0" y="322.0" text-anchor="start" font-size="19" fill="#52677b">5</text>
+<text x="924.0" y="322.0" text-anchor="start" font-size="20" fill="#334155" font-weight="400">Home Alone</text>
+<line x1="772.0" y1="165.0" x2="882.0" y2="115.0" stroke="white" stroke-width="8.0"/>
+<line x1="772.0" y1="165.0" x2="882.0" y2="115.0" stroke="#1d4ed8" stroke-width="3.5"/>
+<circle cx="772.0" cy="165.0" r="5.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="877.0" y="110.0" width="10.0" height="10.0" fill="#1d4ed8"/>
+<line x1="772.0" y1="115.0" x2="882.0" y2="165.0" stroke="white" stroke-width="8.0"/>
+<line x1="772.0" y1="115.0" x2="882.0" y2="165.0" stroke="#a3480b" stroke-width="3.5"/>
+<circle cx="772.0" cy="115.0" r="5.0" fill="#a3480b" stroke="#a3480b" stroke-width="1.4"/>
+<rect x="877.0" y="160.0" width="10.0" height="10.0" fill="#a3480b"/>
+<line x1="772.0" y1="315.0" x2="882.0" y2="265.0" stroke="white" stroke-width="8.0"/>
+<line x1="772.0" y1="315.0" x2="882.0" y2="265.0" stroke="#007961" stroke-width="3.5" stroke-dasharray="9,6"/>
+<circle cx="772.0" cy="315.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
+<rect x="877.0" y="260.0" width="10.0" height="10.0" fill="#007961"/>
 </svg>

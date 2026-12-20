@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 240" width="1060" height="240" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<title id="title">How often did each model choose the distractor?</title>
+<desc id="desc">Zeroing head 32.0 in 4B removes Fish on Food and leaves Silver unchanged. The smaller model still chooses Bird 38 times after its own intervention.</desc>
+<rect width="1060" height="240" fill="#ffffff"/>
+<circle cx="15.0" cy="16.0" r="7.0" fill="white" stroke="#52677b" stroke-width="2.5"/>
+<text x="36.0" y="24.0" text-anchor="start" font-size="21" fill="#10283f">Unedited</text>
+<rect x="196.0" y="9.0" width="14.0" height="14.0" fill="#1d4ed8"/>
+<text x="223.0" y="24.0" text-anchor="start" font-size="21" fill="#10283f">Head zeroed</text>
+<text x="1050.0" y="24.0" text-anchor="end" font-size="21" fill="#334155">Distractor choices out of 48</text>
+<text x="207.0" y="64.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Qwen3-4B  ·  head 32.0</text>
+<line x1="207.0" y1="81.0" x2="207.0" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
+<text x="207.0" y="229.0" text-anchor="middle" font-size="17" fill="#334155">0</text>
+<line x1="271.8" y1="81.0" x2="271.8" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
+<text x="271.8" y="229.0" text-anchor="middle" font-size="17" fill="#334155">12</text>
+<line x1="336.6" y1="81.0" x2="336.6" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
+<text x="336.6" y="229.0" text-anchor="middle" font-size="17" fill="#334155">24</text>
+<line x1="401.4" y1="81.0" x2="401.4" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
+<text x="401.4" y="229.0" text-anchor="middle" font-size="17" fill="#334155">36</text>
+<line x1="466.2" y1="81.0" x2="466.2" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
+<text x="466.2" y="229.0" text-anchor="middle" font-size="17" fill="#334155">48</text>
+<text x="8.0" y="102.0" text-anchor="start" font-size="21" fill="#10283f">Fish</text>
+<line x1="342.0" y1="96.0" x2="207.0" y2="96.0" stroke="#52677b" stroke-width="2.4"/>
+<circle cx="342.0" cy="96.0" r="6.0" fill="white" stroke="#52677b" stroke-width="2.3"/>
+<rect x="201.0" y="90.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<text x="597.0" y="103.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">25 to 0</text>
+<text x="8.0" y="135.0" text-anchor="start" font-size="21" fill="#10283f">Bird</text>
+<line x1="207.0" y1="122.0" x2="207.0" y2="136.0" stroke="#52677b" stroke-width="2.4"/>
+<circle cx="207.0" cy="122.0" r="6.0" fill="white" stroke="#52677b" stroke-width="2.3"/>
+<rect x="201.0" y="130.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<text x="597.0" y="136.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">0 to 0</text>
+<text x="8.0" y="168.0" text-anchor="start" font-size="21" fill="#10283f">Brazil</text>
+<line x1="207.0" y1="155.0" x2="207.0" y2="169.0" stroke="#52677b" stroke-width="2.4"/>
+<circle cx="207.0" cy="155.0" r="6.0" fill="white" stroke="#52677b" stroke-width="2.3"/>
+<rect x="201.0" y="163.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<text x="597.0" y="169.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">0 to 0</text>
+<text x="8.0" y="201.0" text-anchor="start" font-size="21" fill="#10283f">Silver</text>
+<line x1="255.6" y1="188.0" x2="255.6" y2="202.0" stroke="#52677b" stroke-width="2.4"/>
+<circle cx="255.6" cy="188.0" r="6.0" fill="white" stroke="#52677b" stroke-width="2.3"/>
+<rect x="249.6" y="196.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<text x="597.0" y="202.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">9 to 9</text>
+<text x="647.0" y="64.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Qwen3-1.7B  ·  head 16.6</text>
+<line x1="647.0" y1="81.0" x2="647.0" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
+<text x="647.0" y="229.0" text-anchor="middle" font-size="17" fill="#334155">0</text>
+<line x1="711.8" y1="81.0" x2="711.8" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
+<text x="711.8" y="229.0" text-anchor="middle" font-size="17" fill="#334155">12</text>
+<line x1="776.6" y1="81.0" x2="776.6" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
+<text x="776.6" y="229.0" text-anchor="middle" font-size="17" fill="#334155">24</text>
+<line x1="841.4" y1="81.0" x2="841.4" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
+<text x="841.4" y="229.0" text-anchor="middle" font-size="17" fill="#334155">36</text>
+<line x1="906.2" y1="81.0" x2="906.2" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
+<text x="906.2" y="229.0" text-anchor="middle" font-size="17" fill="#334155">48</text>
+<line x1="647.0" y1="89.0" x2="647.0" y2="103.0" stroke="#52677b" stroke-width="2.4"/>
+<circle cx="647.0" cy="89.0" r="6.0" fill="white" stroke="#52677b" stroke-width="2.3"/>
+<rect x="641.0" y="97.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<text x="1037.0" y="103.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">0 to 0</text>
+<line x1="863.0" y1="122.0" x2="852.2" y2="136.0" stroke="#52677b" stroke-width="2.4"/>
+<circle cx="863.0" cy="122.0" r="6.0" fill="white" stroke="#52677b" stroke-width="2.3"/>
+<rect x="846.2" y="130.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<text x="1037.0" y="136.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">40 to 38</text>
+<line x1="647.0" y1="155.0" x2="647.0" y2="169.0" stroke="#52677b" stroke-width="2.4"/>
+<circle cx="647.0" cy="155.0" r="6.0" fill="white" stroke="#52677b" stroke-width="2.3"/>
+<rect x="641.0" y="163.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<text x="1037.0" y="169.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">0 to 0</text>
+<line x1="717.2" y1="188.0" x2="722.6" y2="202.0" stroke="#52677b" stroke-width="2.4"/>
+<circle cx="717.2" cy="188.0" r="6.0" fill="white" stroke="#52677b" stroke-width="2.3"/>
+<rect x="716.6" y="196.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<text x="1037.0" y="202.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">13 to 14</text>
+</svg>
