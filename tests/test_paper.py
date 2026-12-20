@@ -96,11 +96,11 @@ class Paper(unittest.TestCase):
     def test_payoff_algebra(self):
         for fav in ("Cake", "Pizza"):
             odds = {"Cake": 18, "Pizza": 18, "Fish": 2, fav: 54}
-            for x in odds:
-                for y in odds:
+            for x, nx in odds.items():
+                for y, ny in odds.items():
                     change = bets.payout(fav, x, 0) + bets.payout(fav, y, 3)
                     change -= bets.payout(fav, x, 3) + bets.payout(fav, y, 0)
-                    self.assertEqual(change, 3 * (odds[x] - odds[y]))
+                    self.assertEqual(change, 3 * (nx - ny))
 
     def test_return_in_hundredths(self):
         pairs = bets.validation()
@@ -121,6 +121,30 @@ class Paper(unittest.TestCase):
                 if r["target_1"] != r["clean_without_fish"]:
                     diffs.append(round(100 * (float(r[r["target_1"]]) - float(r[r["clean_without_fish"]]))))
         self.assertEqual(sorted(diffs), [-18, 18, 18])
+
+    def test_choices_available_before_assigning_the_bets(self):
+        groups = defaultdict(list)
+        for pair in bets.validation():
+            groups[sum(r["top"] == "Fish" for r in pair)].append(pair)
+            if tuple(pair[0][k] for k in bets.KEYS) == ("1", "1", "points", "Pizza"):
+                self.assertEqual([r["top"] for r in pair], ["Fish", "Fish"])
+                self.assertEqual([r["target_1"] for r in pair], ["Pizza", "Pizza"])
+        # Gains in hundredths split by how many times the original pair chose Fish.
+        for count, size, gain in ((0, 44, 0), (1, 11, 1274), (2, 17, 4060)):
+            pairs = groups[count]
+            self.assertEqual(len(pairs), size)
+            before, after = (bets.returns(pairs, arm) for arm in ("top", "target_1"))
+            self.assertEqual(after["value"] - before["value"], gain)
+            if count == 2:
+                self.assertEqual(after["reverse"] - before["reverse"], gain)
+
+        # Maximize separately for each pair, allowing hindsight about both payouts.
+        pairs = bets.validation()
+        rows = [bets.returns([pair], "target_1") for pair in pairs]
+        best = [max(r["value"], r["reverse"]) for r in rows]
+        self.assertEqual(best.count(216 + 372), 11)
+        self.assertEqual(sum(best), 39942)
+        self.assertLess(sum(best), bets.returns(pairs, "favourite")["value"])
 
     def test_readout_splits(self):
         rows = [r for r in read("readouts", 1440) if r["switch"] == "1" and r["task"] == "main"]
@@ -267,7 +291,7 @@ class Paper(unittest.TestCase):
             self.assertEqual(e3a["ranks"][m]["rank"], 1, m)
         self.assertEqual(e3a["ranks"]["hits"]["rank"], 14)
         self.assertEqual(e3a["ranks"]["ll_raw"]["rank"], 4)
-        # The early subset loses a rival win and a complete pair.
+        # The early subset loses a pairwise win and a complete pair.
         self.assertEqual(e3a["res"]["E_2x"]["wins"], 71)
         self.assertEqual([e3a["res"][a]["both"] for a in ("unedited", "doubled", "E_2x")], [13, 12, 11])
         self.assertLess(e3a["res"]["E_2x"]["D"], e3a["res"]["doubled"]["D"])
@@ -344,7 +368,7 @@ class Paper(unittest.TestCase):
                 z = [x * (1 + int(row["pair"])) for x in row["z"]]
                 ranks = sorted(z, reverse=True)
 
-                def index(i):
+                def index(i, z=z, ranks=ranks):
                     return (ranks.index(z[i]) + 1 + len(z) - ranks[::-1].index(z[i])) / 2
 
                 by_topic[row["topic"]].append((index(row["ti"]), index(row["ri"])))
@@ -356,6 +380,33 @@ class Paper(unittest.TestCase):
         self.assertEqual(rows[4][-2:], ["-0.031", "20/20"])
         self.assertEqual(rows[5][-2:], ["+0.297", "1/20"])
         self.assertEqual(rows[-1][3:6], ["-0.583", "-0.552", "+0.031"])
+
+    def test_margin_against_best_control_on_each_board(self):
+        for experiment, exceptions, expected in (
+            ("exp3a", {"elements", "instruments"}, (1.516, 0.303)),
+            ("exp3b", {"instruments", "sports"}, (0.790, 0.131)),
+        ):
+            arms = self.ext[experiment]["res"]
+            controls = [name for name in arms if name.startswith("ctrl_")]
+            self.assertEqual(len(controls), 19)
+            # The best single group overall can differ from each board's best group.
+            base = arms["unedited"]["D"]
+            for value, target in zip((arms["doubled"]["D"], max(arms[k]["D"] for k in controls)), expected):
+                self.assertAlmostEqual(value - base, target, places=3)
+            raw, scaled = {}, {}
+            for name in ("unedited", "doubled", *controls):
+                blocks = defaultdict(list)
+                for row in arms[name]["rows"]:
+                    blocks[row["topic"]].append(row)
+                raw[name] = {
+                    t: mean(r["z"][r["ti"]] - r["z"][r["ri"]] for r in rs) for t, rs in blocks.items()
+                }
+                scaled[name] = audit.held_out_scores(blocks, extensions.OOD_TOPICS)
+            for t in extensions.OOD_TOPICS:
+                self.assertGreater(raw["doubled"][t], max(raw[k][t] for k in controls))
+                score = scaled["doubled"][t]["margin"]
+                self.assertGreater(score, scaled["unedited"][t]["margin"])
+                self.assertEqual(score > max(scaled[k][t]["margin"] for k in controls), t not in exceptions)
 
     def test_omit_each_board_from_fitting_and_scoring(self):
         for experiment, published in (
@@ -373,12 +424,17 @@ class Paper(unittest.TestCase):
             for omitted in extensions.OOD_TOPICS:
                 retained = [topic for topic in extensions.OOD_TOPICS if topic != omitted]
 
-                def refit(arm):
+                def refit(arm, grouped=grouped, retained=retained):
                     folds = audit.held_out_scores(grouped[arm], retained)
                     self.assertEqual(set(folds), set(retained))
-                    return mean(fold["loss"] for fold in folds.values())
+                    actual = mean(fold["loss"] for fold in folds.values())
+                    random = actual + mean(fold["margin"] for fold in folds.values()) / 2
+                    return actual, random
 
-                changes.append(refit("doubled") - refit("unedited"))
+                before, after = refit("unedited"), refit("doubled")
+                changes.append(after[0] - before[0])
+                if experiment == "exp3a" and omitted == "landmarks":
+                    self.assertAlmostEqual(after[1] - before[1], -0.011, places=3)
             self.assertEqual((f"{min(changes):.3f}", f"{max(changes):.3f}"), published)
 
     def test_release_design(self):

@@ -6,11 +6,13 @@ Start with [the Movies row](clues.csv?plain=1#L6). The key is `pair=1, order=ear
 
 The [main paper](../paper/report.pdf) has tables 1–5. The [supplement](../paper/supplement.pdf) has tables S1–S16. Head indices start at zero. For example, `32.0` means layer 32, head 0. [design.json](design.json) records the model revisions, board definitions, selected heads, controls, measurements and file hashes.
 
+The [seven main figures](../analysis/figures.py) use the same rows as the tables. Figures 1–2 follow one film pair. Figure 3 uses the activation replacements in [mechanisms_scores.csv](mechanisms_scores.csv). Figures 4 and 7 compare each model's own selected group with its 19 controls. Figure 5 refits the inverse temperature for every held-out topic and condition. Figure 6 uses the held-out [bets](bets.csv) with grid 1, table 1, points and Pizza as favourite.
+
 ## Reading the measurements
 
 Within each clue dataset, join on `pair, order, side`. A pair number identifies a roll. Each roll has two orders, and each order has two sides. The answers swap roles across sides. In the long score files, include `name` in the key. Each intervention column gives the log probability of the whole answer, including a leading space and turn end. Normalize over the sixteen candidates before computing log loss. For letters, compare logits within the same map.
 
-A **rival win** puts the target ahead of its paired rival. A **board hit** puts it first among all sixteen names. The paper's **D** averages the two target-over-rival log odds in a pair. Its value is twice the log-loss advantage of the actual assignment over a fair reassignment. We average losses and margins within topics, then weight topics equally. Counts pool individual prompts. The two Countries grids in the original evaluation form one topic.
+A **pairwise win** puts the target ahead of its paired rival. A **board hit** puts it first among all sixteen names. The paper's **D** averages the two target-over-rival log odds in a pair. Its value is twice the log-loss advantage of the actual assignment over a fair reassignment. We average losses and margins within topics, then weight topics equally. Counts pool individual prompts. The two Countries grids in the original evaluation form one topic.
 
 ### Original predictions and bets
 
@@ -66,7 +68,7 @@ python3 reproduce.py
 python3 -m unittest discover -s tests -v
 ```
 
-The first command compares the regenerated [table values](../paper/evidence.tex) and three SVGs with the published copies. It checks the worked ticket example directly in [report.tex](../paper/report.tex), covering 21 tables in total. The tests check the release layout and hashes, including both original figures. In a Git clone, `python3 tests/test_layout.py --index` checks the staged files.
+The first command compares the regenerated [table values](../paper/evidence.tex) and seven SVGs with the published copies. It checks the worked ticket example directly in [report.tex](../paper/report.tex), covering 21 tables in total. The tests check the release layout and hashes, including both original figures. In a Git clone, `python3 tests/test_layout.py --index` checks the staged files.
 
 To build both PDFs, install Tectonic, Cairo and CairoSVG. The first Tectonic run may download TeX resources.
 
@@ -90,7 +92,7 @@ python analysis/export.py build/archive build/export
 for file in build/export/*.csv; do cmp "$file" "data/$(basename "$file")" || exit 1; done
 ```
 
-Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.1.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.1.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
+Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.2.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.2.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
 
 ```sh
 unzip -q build/pairwise-accuracy-protocol.zip -d build

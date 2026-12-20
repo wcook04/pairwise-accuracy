@@ -1,69 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 375" width="1120" height="375" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
-<title>Qwen3-4B clue interventions and betting distractor choices</title>
-<desc>A: Changes in cue sensitivity on 48 original prompts for seven head interventions. B: Counts of distractor choices out of 48 decisions per betting card, with unedited weights and after zeroing head 32.0 at the final prompt position.</desc>
-<rect width="1120" height="375" fill="#ffffff"/>
-<text x="15.0" y="32.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">A. Clue-head interventions</text>
-<text x="15.0" y="57.0" text-anchor="start" font-size="17" fill="#334155">48 original clue prompts</text>
-<text x="581.0" y="32.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">B. Betting distractor choices</text>
-<line x1="556.0" y1="12.0" x2="556.0" y2="351.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<line x1="263.0" y1="78.0" x2="263.0" y2="286.0" stroke="#617991" stroke-width="1.5"/>
-<text x="263.0" y="306.0" text-anchor="middle" font-size="16" fill="#334155">0</text>
-<line x1="332.8" y1="78.0" x2="332.8" y2="286.0" stroke="#dbe4ed" stroke-width="1.0"/>
-<text x="332.8" y="306.0" text-anchor="middle" font-size="16" fill="#334155">1</text>
-<line x1="402.7" y1="78.0" x2="402.7" y2="286.0" stroke="#dbe4ed" stroke-width="1.0"/>
-<text x="402.7" y="306.0" text-anchor="middle" font-size="16" fill="#334155">2</text>
-<line x1="472.5" y1="78.0" x2="472.5" y2="286.0" stroke="#dbe4ed" stroke-width="1.0"/>
-<text x="472.5" y="306.0" text-anchor="middle" font-size="16" fill="#334155">3</text>
-<text x="251.0" y="97.0" text-anchor="end" font-size="17" fill="#10283f">Early four doubled</text>
-<rect x="263.0" y="85.0" width="198.2" height="14.0" fill="#007961" rx="1.5"/>
-<text x="468.2" y="97.0" text-anchor="start" font-size="16" fill="#10283f" font-weight="700">+2.84</text>
-<text x="251.0" y="126.0" text-anchor="end" font-size="17" fill="#10283f">Late four doubled</text>
-<rect x="263.0" y="114.0" width="4.5" height="14.0" fill="#52677b" rx="1.5"/>
-<text x="274.5" y="126.0" text-anchor="start" font-size="16" fill="#10283f" font-weight="700">+0.06</text>
-<text x="251.0" y="155.0" text-anchor="end" font-size="17" fill="#10283f">All eight doubled</text>
-<rect x="263.0" y="143.0" width="214.3" height="14.0" fill="#1d4ed8" rx="1.5"/>
-<text x="484.3" y="155.0" text-anchor="start" font-size="16" fill="#10283f" font-weight="700">+3.07</text>
-<text x="251.0" y="184.0" text-anchor="end" font-size="17" fill="#10283f">Early doubled, late held fixed</text>
-<rect x="263.0" y="172.0" width="162.1" height="14.0" fill="#007961" rx="1.5"/>
-<text x="432.1" y="184.0" text-anchor="start" font-size="16" fill="#10283f" font-weight="700">+2.32</text>
-<text x="251.0" y="213.0" text-anchor="end" font-size="17" fill="#10283f">All doubled at fixed inputs</text>
-<rect x="263.0" y="201.0" width="101.3" height="14.0" fill="#52677b" rx="1.5"/>
-<text x="371.3" y="213.0" text-anchor="start" font-size="16" fill="#10283f" font-weight="700">+1.45</text>
-<text x="251.0" y="242.0" text-anchor="end" font-size="17" fill="#10283f">Add one unedited copy</text>
-<rect x="263.0" y="230.0" width="149.5" height="14.0" fill="#52677b" rx="1.5"/>
-<text x="419.5" y="242.0" text-anchor="start" font-size="16" fill="#10283f" font-weight="700">+2.14</text>
-<text x="251.0" y="271.0" text-anchor="end" font-size="17" fill="#10283f">Copy late outputs</text>
-<rect x="263.0" y="259.0" width="36.2" height="14.0" fill="#52677b" rx="1.5"/>
-<text x="306.2" y="271.0" text-anchor="start" font-size="16" fill="#10283f" font-weight="700">+0.52</text>
-<text x="376.5" y="329.0" text-anchor="middle" font-size="17" fill="#334155">Change in cue sensitivity ΔD (nats)</text>
-<text x="15.0" y="350.0" text-anchor="start" font-size="16" fill="#334155">Fixed inputs use unedited head outputs before projection.</text>
-<text x="15.0" y="369.0" text-anchor="start" font-size="16" fill="#334155">Copy takes late outputs from the early-only doubling run.</text>
-<rect x="582.0" y="46.0" width="15.0" height="11.0" fill="#a3480b" rx="1.5"/>
-<text x="605.0" y="57.0" text-anchor="start" font-size="17" fill="#334155">Unedited</text>
-<rect x="708.0" y="46.0" width="15.0" height="11.0" fill="#1d4ed8" rx="1.5"/>
-<text x="731.0" y="57.0" text-anchor="start" font-size="17" fill="#334155">Head 32.0 zeroed</text>
-<line x1="748.0" y1="78.0" x2="748.0" y2="286.0" stroke="#617991" stroke-width="1.5"/>
-<text x="748.0" y="306.0" text-anchor="middle" font-size="16" fill="#334155">0</text>
-<line x1="857.0" y1="78.0" x2="857.0" y2="286.0" stroke="#dbe4ed" stroke-width="1.0"/>
-<text x="857.0" y="306.0" text-anchor="middle" font-size="16" fill="#334155">10</text>
-<line x1="966.0" y1="78.0" x2="966.0" y2="286.0" stroke="#dbe4ed" stroke-width="1.0"/>
-<text x="966.0" y="306.0" text-anchor="middle" font-size="16" fill="#334155">20</text>
-<line x1="1075.0" y1="78.0" x2="1075.0" y2="286.0" stroke="#dbe4ed" stroke-width="1.0"/>
-<text x="1075.0" y="306.0" text-anchor="middle" font-size="16" fill="#334155">30</text>
-<text x="736.0" y="108.0" text-anchor="end" font-size="17" fill="#10283f">Food (Fish)</text>
-<rect x="748.0" y="88.0" width="272.5" height="12.0" fill="#a3480b" rx="1.5"/>
-<text x="1027.5" y="99.0" text-anchor="start" font-size="16" fill="#a3480b" font-weight="700">25</text>
-<text x="755.0" y="117.0" text-anchor="start" font-size="16" fill="#1d4ed8" font-weight="700">0</text>
-<text x="736.0" y="159.0" text-anchor="end" font-size="17" fill="#10283f">Animals (Bird)</text>
-<text x="755.0" y="150.0" text-anchor="start" font-size="16" fill="#a3480b" font-weight="700">0</text>
-<text x="755.0" y="168.0" text-anchor="start" font-size="16" fill="#1d4ed8" font-weight="700">0</text>
-<text x="736.0" y="210.0" text-anchor="end" font-size="17" fill="#10283f">Countries (Brazil)</text>
-<text x="755.0" y="201.0" text-anchor="start" font-size="16" fill="#a3480b" font-weight="700">0</text>
-<text x="755.0" y="219.0" text-anchor="start" font-size="16" fill="#1d4ed8" font-weight="700">0</text>
-<text x="736.0" y="261.0" text-anchor="end" font-size="17" fill="#10283f">Elements (Silver)</text>
-<rect x="748.0" y="241.0" width="98.1" height="12.0" fill="#a3480b" rx="1.5"/>
-<text x="853.1" y="252.0" text-anchor="start" font-size="16" fill="#a3480b" font-weight="700">9</text>
-<rect x="748.0" y="259.0" width="98.1" height="12.0" fill="#1d4ed8" rx="1.5"/>
-<text x="853.1" y="270.0" text-anchor="start" font-size="16" fill="#1d4ed8" font-weight="700">9</text>
-<text x="911.5" y="329.0" text-anchor="middle" font-size="17" fill="#334155">Distractor choices out of 48</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 366" width="960" height="366" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<title id="title">Patching four late heads in the same Qwen3-4B prompts</title>
+<desc id="desc">Hold the late gain at one. Patching late vectors from the early-doubled run into the clean run adds 0.519 nats. The reverse removes 0.517.</desc>
+<rect width="960" height="366" fill="#ffffff"/>
+<text x="10.0" y="27.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Donor gain</text>
+<text x="244.0" y="27.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Recipient gain</text>
+<text x="471.0" y="27.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Change in D  ·  nats</text>
+<line x1="8.0" y1="49.0" x2="952.0" y2="49.0" stroke="#a9bdcc" stroke-width="1.0"/>
+<line x1="85.0" y1="90.0" x2="232.0" y2="90.0" stroke="white" stroke-width="8.0"/>
+<line x1="85.0" y1="90.0" x2="232.0" y2="90.0" stroke="#52677b" stroke-width="3.5" stroke-dasharray="9,6"/>
+<circle cx="85.0" cy="90.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="227.0" y="85.0" width="10.0" height="10.0" fill="#52677b"/>
+<text x="52.0" y="98.0" text-anchor="end" font-size="24" fill="#52677b" font-weight="700">1×</text>
+<text x="256.0" y="98.0" text-anchor="start" font-size="24" fill="#52677b" font-weight="700">1×</text>
+<rect x="470.0" y="79.0" width="383.0" height="22.0" fill="#edf2f7"/>
+<rect x="470.0" y="79.0" width="0.0" height="22.0" fill="#10283f"/>
+<text x="940.0" y="98.0" text-anchor="end" font-size="22" fill="#10283f" font-weight="700">0.000</text>
+<line x1="85.0" y1="148.0" x2="232.0" y2="148.0" stroke="white" stroke-width="8.0"/>
+<line x1="85.0" y1="148.0" x2="232.0" y2="148.0" stroke="#007961" stroke-width="3.5"/>
+<circle cx="85.0" cy="148.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
+<rect x="227.0" y="143.0" width="10.0" height="10.0" fill="#007961"/>
+<text x="52.0" y="156.0" text-anchor="end" font-size="24" fill="#007961" font-weight="700">2×</text>
+<text x="256.0" y="156.0" text-anchor="start" font-size="24" fill="#007961" font-weight="700">2×</text>
+<rect x="470.0" y="137.0" width="383.0" height="22.0" fill="#edf2f7"/>
+<rect x="470.0" y="137.0" width="362.3" height="22.0" fill="#10283f"/>
+<text x="940.0" y="156.0" text-anchor="end" font-size="22" fill="#10283f" font-weight="700">+2.838</text>
+<text x="12.0" y="189.0" text-anchor="start" font-size="18" fill="#52677b">Keep each run’s own vectors</text>
+<line x1="8.0" y1="212.0" x2="952.0" y2="212.0" stroke="#a9bdcc" stroke-width="1.0"/>
+<line x1="85.0" y1="311.0" x2="232.0" y2="253.0" stroke="white" stroke-width="8.0"/>
+<line x1="85.0" y1="311.0" x2="232.0" y2="253.0" stroke="#007961" stroke-width="3.5"/>
+<circle cx="85.0" cy="311.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
+<rect x="227.0" y="248.0" width="10.0" height="10.0" fill="#007961"/>
+<text x="52.0" y="261.0" text-anchor="end" font-size="24" fill="#52677b" font-weight="700">1×</text>
+<text x="256.0" y="261.0" text-anchor="start" font-size="24" fill="#52677b" font-weight="700">1×</text>
+<rect x="470.0" y="242.0" width="383.0" height="22.0" fill="#edf2f7"/>
+<rect x="470.0" y="242.0" width="66.2" height="22.0" fill="#1d4ed8"/>
+<text x="940.0" y="261.0" text-anchor="end" font-size="22" fill="#10283f" font-weight="700">+0.519</text>
+<line x1="85.0" y1="253.0" x2="232.0" y2="311.0" stroke="white" stroke-width="8.0"/>
+<line x1="85.0" y1="253.0" x2="232.0" y2="311.0" stroke="#52677b" stroke-width="3.5" stroke-dasharray="9,6"/>
+<circle cx="85.0" cy="253.0" r="5.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="227.0" y="306.0" width="10.0" height="10.0" fill="#52677b"/>
+<text x="52.0" y="319.0" text-anchor="end" font-size="24" fill="#007961" font-weight="700">2×</text>
+<text x="256.0" y="319.0" text-anchor="start" font-size="24" fill="#007961" font-weight="700">2×</text>
+<rect x="470.0" y="300.0" width="383.0" height="22.0" fill="#edf2f7"/>
+<rect x="470.0" y="300.0" width="296.2" height="22.0" fill="#1d4ed8"/>
+<text x="940.0" y="319.0" text-anchor="end" font-size="22" fill="#10283f" font-weight="700">+2.320</text>
+<text x="12.0" y="352.0" text-anchor="start" font-size="18" fill="#52677b">Exchange late vectors</text>
 </svg>

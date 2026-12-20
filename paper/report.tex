@@ -30,60 +30,65 @@
 
 \setlength{\parindent}{1em}
 \setlength{\emergencystretch}{1.5em}
-\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.1.0/#1}{#2}}
+\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.2.0/#1}{#2}}
 \begin{document}
 \special{pdf:minorversion 7}
 \maketitle
 
 \begin{abstract}
-Doubling the outputs of eight attention heads in Qwen3-4B raised accuracy on a clue task from 33 to 38 correct answers out of 48. The target beat its designated rival on exactly the same 43 prompts before and after the edit. The same edit on 96 new prompts strengthened the model's response to the changed clue, yet cost two correct answers overall. In a betting task, zeroing a different head raised expected payout. Randomly reassigning the bets to the two payoff rules preserved 99.55\% of that gain. We show how to separate these effects by keeping both predictions fixed and scoring both possible assignments. Temperature scaling checks how much depends on confidence. Activation patching traces part of the clue response to interactions between early and late heads.
+Does a better answer mean a language model made better use of a clue? We change one clue, keep both predictions and score them again with the answers exchanged. Doubling eight attention heads in Qwen3-4B increased the mean log odds of the target over its paired rival on each of six new boards. Yet correct answers fell from 46 to 44 out of 96. In a betting task, zeroing another head improved the expected payout. Randomly reassigning the bets to the two payoff rules preserved 99.55\% of the gain. An edit can strengthen a response to a clue while costing correct answers, or improve a decision with little gain from matching it to the rule.
 \end{abstract}
 
-\section{The model prefers Toy Story to Finding Nemo. It answers Titanic.}
+\section{Why did the answer change?}
 
-Which film fits \emph{cowboy, pixar, rescue}? The intended answer is \emph{Toy Story}. Replace \emph{cowboy} with \emph{clownfish} and the answer becomes \emph{Finding Nemo}. This makes Nemo a natural rival for testing whether a change to the model helps it use the first clue.
+Which of sixteen films fits \emph{cowboy, pixar, rescue}? The intended answer is \emph{Toy Story}. Replace \emph{cowboy} with \emph{clownfish} and the answer becomes \emph{Finding Nemo}. A natural test asks whether the model prefers the right film to the other one. On the cowboy prompt, Qwen3-4B passes that test and answers \emph{Titanic}.
 
-On the cowboy prompt, Qwen3-4B already gives \emph{Toy Story} about 2.7 times the probability of \emph{Finding Nemo}. It gives \emph{Titanic} even more. Doubling the output of eight attention heads raises the log odds of \emph{Toy Story} over Nemo from 1.000 to 3.125 nats. Its margin over \emph{Titanic} crosses zero, from $-0.375$ to $+1.625$. Only the second comparison registers a change of winner.
+An attention head contributes a vector to the model's running representation at each token. We double eight such contributions and ask the same question again.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{runner-up.pdf}
-\caption{All seven prompts where the target started second on a board of sixteen names. Each line joins the target's margin before and after the edit. On the left the rival is the answer to the other prompt. On the right it is the strongest other name at each setting. All five corrections cross zero only on the right. China stays behind Japan in both clue orders.}
-\label{fig:second}
+\includegraphics[width=\linewidth]{movies.pdf}
+\caption{The five highest-scoring films on the cowboy prompt. Doubling the outputs of eight attention heads moves \emph{Toy Story} past \emph{Titanic}. It leads \emph{Finding Nemo} both times.}
 \end{figure}
 
-This problem extends beyond the film example. Makelov et al.\ found that on an indirect object identification task the correct name outranked the subject on about 99\% of GPT-2 Small prompts but led the vocabulary on 91\%~\cite{makelov}. The choice of metric can also change which components appear important~\cite{ioi,patching}. Here we can ask a further question. How much of an edit's gain depends on matching the prediction to the clue that produced it?
+Across our first 48 prompts, the model beats its designated rival on exactly the same 43 before and after the edit. Correct answers rise from 33 to 38. In \resource{paper/runner-up.svg}{all five corrections}, the right answer displaces a third candidate.
+
+\paragraph{What does this add?}
+A pairwise win can hide a wrong answer~\cite{makelov}. It can also hide the effect of an intervention. In \href{https://github.com/skydancerosel/spectral-probe-circuits/blob/a8c95b6d34a0b3f1c354eb3694e18dcd9d1d7444/cross_architecture/results/ioi/olmo_ioi.json\#L13-L33}{Xu's OLMo results}~\cite{xu}, removing nine heads left pairwise wins at 500/500 while the number of correct top-ranked tokens rose from 439 to 470.
+
+We build on our \studyfile{results/day_run/README.md}{original 48 prompts} and \studyfile{docs/last-word/stakes-pilot.md}{betting experiment} by testing what carries the effect and where it recurs. In Qwen3-4B, exchanging activations between runs traces part of the margin change through four late heads. On six new boards, the selected heads in each of two Qwen3 models beat all 19 comparison groups on the average log-odds margin after adjusting for confidence. In the betting task, even the best possible reassignment of the edited choices earns less than a simple rule that ignores the changing payout.
 
 \smallskip
-\noindent\small\resource{paper/supplement.pdf}{Methods and additional results}\quad
-\resource{README.md}{Code and measurements}\quad
-\studyfile{REPRODUCE.md}{Original experiment archive}\normalsize
+\noindent\small\resource{paper/supplement.pdf}{Methods and additional results}\qquad
+\resource{README.md}{Code and measurements}\qquad
+\studyfile{REPRODUCE.md}{Original experiments}\normalsize
 
 \clearpage
-\section{Score both assignments of the same predictions}
+\section{Score the same predictions twice}
 
-In \emph{The Chameleon}, players give clues to a secret item on a grid~\cite{rules}. We ask the uninformed fourth player to name it privately. On each of six grids, two rolls each yield two possible secrets $a,b$ under different code cards. We write histories $h_a,h_b$ that differ in one clue and repeat each pair in reverse clue order. This gives 12 rolls, 24 pairs and 48 prompts. The two Countries grids count as one topic.
+In \emph{The Chameleon}, a roll of the dice and a hidden card pick one item on a grid of sixteen~\cite{rules}. The model plays the fourth player. It sees the grid and three clues, but no card, and guesses privately. For each roll we pick two cards with different secrets, change one clue to fit each secret and repeat in reverse clue order. Twelve rolls give 24 pairs and 48 prompts.
 
-\paragraph{Intervention.}
-An earlier word-to-letter task identified eight heads by replacing individual outputs with those from the other prompt and ranking gains in the donor letter's margin. Here we double or zero their contributions to the residual stream at every position in Qwen3-4B~\cite{qwen}. For each candidate we sum log probabilities from the leading space through the end of the turn, then normalize over all sixteen names. The highest-scoring name agrees with greedy decoding on all 48 prompts at both ordinary and double gain.
+We sum log probabilities for the full name from leading space to turn end. Normalizing over the sixteen names gives $p_x(h)$ for name $x$ given clues $h$. A \emph{hit} puts the target first. A \emph{pairwise win} only requires it to beat the other secret. The top name agrees with greedy decoding on all 48 prompts before and after doubling.
 
-\paragraph{Hold predictions fixed.}
-A rival win means the target outranks the other secret. A board hit puts it first overall. Counting pairs with both answers right follows contrast-set evaluation~\cite{gardner}.
+Keep both predictions fixed. First score the cowboy prediction on \emph{Toy Story} and the clownfish prediction on \emph{Finding Nemo}. Then score each against the other film.
 
-Let $p_x(h)$ be the normalized probability of name $x$ given clues $h$. The change in mean log loss when we exchange the two targets is
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{assignments.pdf}
+\caption{Each cell is the unedited loss $-\log p$ in nats. Lower is better. Moving from the highlighted cells in A to those in B costs 1.56 nats per prompt. We round after averaging.}
+\end{figure}
+
+Call this extra loss $D$. For secrets $a,b$ and prompts $h_a,h_b$, it is also the mean of the two target-versus-rival log odds,
 \begin{equation}
- D=\tfrac12\left[\log\frac{p_a(h_a)}{p_b(h_a)}
-                  -\log\frac{p_a(h_b)}{p_b(h_b)}\right].
+ D=L_{\rm exchanged}-L_{\rm actual}
+ =\tfrac12\left[\log\frac{p_a(h_a)}{p_b(h_a)}
+                  +\log\frac{p_b(h_b)}{p_a(h_b)}\right].
 \label{eq:d}
 \end{equation}
-On the clownfish prompt Nemo wins before and after the edit. The target margins on the two prompts are $1.000$ and $2.125$ before doubling, then $3.125$ and $3.125$. Their average $D$ rises from $1.563$ to $3.125$ nats. A fixed bias for either film cancels.
+A bias that adds the same log odds for $a$ over $b$ on both prompts cancels. In Figure~2 the two margins are 1.000 and 2.125 nats. Doubling raises both to 3.125.
 
-A fair coin keeps or exchanges the assignments. Its expected log loss is $L_{\rm random}=L_{\rm actual}+D/2$. We average the two assignments exactly. Writing $\Delta$ for edited minus unedited, the reduction in actual loss splits into
-\[
-\underbrace{-\Delta L_{\rm actual}}_{\text{gain on the true assignment}}
-=\underbrace{-\Delta L_{\rm random}}_{\text{gain after reassignment}}
-+\underbrace{\Delta D/2}_{\text{change in the value of matching}}.
-\]
+Let a fair coin choose A or B. We average the two losses exactly, so $L_{\rm random}=L_{\rm actual}+D/2$. Matching predictions to their own prompts saves $D/2$ nats.
+
 \begin{table}[H]\centering\small
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lrrrrrrrrr@{}}
@@ -95,28 +100,84 @@ Eight heads & $D$ & Wins & Both & Hits & Both & One & Neither & Actual & Random 
 \DayScores
 \bottomrule
 \end{tabular}
-\caption{Original Qwen3-4B results. Both, one and neither count pairs. Hits pool prompts. We average $D$ and target loss $-\log p_t$ in nats within each of five topics, then weight topics equally. Random is the expected loss after a fair reassignment within each pair.}
+\caption{Original 4B prompts. Wins and hits count prompts. Both, one and neither count pairs. Margins and losses weight five topics equally, combining two Countries grids.}
 \label{tab:direct}
 \end{table}
+Doubling saves 0.913 nats on the actual answers. Under random assignment it costs 0.623 nats. The benefit of matching therefore rises by $0.913+0.623=1.536$ nats.
 
-With the predictions assigned by coin toss, doubling raises loss by 0.623 nats. With the original assignment it saves 0.913 nats. The value of matching therefore rises by 1.536 nats.
-
-\paragraph{Precedents.}
-CausalGym uses the same four-term log-odds form across activation settings~\cite{causalgym}. Here the cue changes at fixed gain. GroupMatch credits the correct assignment when $D>0$, and Test-Time Matching uses the unsigned gap $2|D|$~\cite{zhu}. We retain the sign and compare gains. The coin implements conditional switched loss for a balanced pair~\cite{fisher}.
+\paragraph{Where the measure comes from.}
+CausalGym contrasts log odds before and after activation patching~\cite{causalgym}. We vary the clue at fixed weights. The same four-cell contrast appears in image--text matching~\cite{anudeep}. The coin gives the balanced two-clue case of conditional switching~\cite{fisher}.
 
 \clearpage
-\section{What survives a change in confidence?}
+\section{How does the change reach the answer?}
 
-Simply multiply every unedited log score by a positive constant $\alpha$ before normalizing. Every answer rank stays fixed, yet $D$ becomes $\alpha D$. On the 48 prompts, moving from $\alpha=0.15$ to $0.35$ changes actual loss by $\CounterDeltaAct$ nats and random-assignment loss by $\CounterDeltaRnd$. Even the two opposite signs on the previous page can arise from a change in confidence alone.
+An \studyfile{scripts/run_head_circuit_parameters.py}{earlier experiment} asked Qwen3-4B~\cite{qwen} to translate the secret word into a letter. On two other grids, Drinks and Furniture, we took the output of one attention head from one prompt and inserted it into the other at the last prompt token. Across six eligible swaps, we tested 42 shortlisted heads and kept the eight that most increased the score of the donor's letter relative to its rival (Supplement S1).
+
+For the name task, we multiply each selected head's contribution to the residual stream at every token by a \emph{gain}. A gain of one leaves it alone, two doubles it and zero removes it. Following the \studyfile{docs/last-word/head-interactions.md}{original split}, we group the eight into four earlier heads in layers 21--24 and four later heads in layers 29--35. We re-scored the same 48 prompts for this experiment, using a common runtime for the edits and baseline (S1).
+
+\paragraph{Doubling one group at a time.}
+Doubling all eight raises $D$ by 3.068 nats. The early four alone give 2.838 nats, or \EarlyShareD{} of that increase. The late four alone give just 0.065. But by the time a later head runs, it has already received the effects of earlier changes. Would the early gain survive if the late heads supplied their original outputs?
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{mechanisms.pdf}
+\caption{Follow the lines from left to right. Both gain labels refer to the \emph{early} heads. The lines carry the four \emph{late} heads' vectors just before output projection. Above, each run keeps its own vectors. Below, the runs exchange them on the same prompt. Bars show the recipient's change from the unedited model. Late gain stays at one.}
+\end{figure}
+
+\paragraph{Exchanging activations.}
+We replace the four late vectors together at every position, including the candidate continuations. Restoring the original vectors removes 0.517 nats of the early gain. Putting the changed vectors into the unedited run adds 0.519. Part of the effect on $D$ therefore passes through these four outputs~\cite{ioi,patching}. This leaves the intervening routes and individual contributions unresolved.
+
+\paragraph{Why the donor matters.}
+We repeated the exchange with late gain doubled in both runs. Using the late-only run as donor removed 0.794 nats from the all-doubled run. The reverse swap added 0.826 nats to the late-only run. The size of the effect depends on which comparison we make~\cite{vaidyanathan}. Section S7 shows how two opposing effects leave a small net interaction of 0.166 nats.
+
+\paragraph{Can we tell by looking at a head's output?}
+Head 35.25 (layer 35, head 25) makes the strongest direct contribution to the target's first token relative to the rival's. Yet doubling it alone loses a hit and lowers $D$ by 0.02 nats. Head 21.19 barely favours the target directly. Doubling it raises $D$ by 1.45 nats (S8).
+
+\clearpage
+\section{Does the effect survive a change of board?}
+
+We kept the eight 4B heads fixed and wrote 96 prompts for six more boards. For example, \emph{rings, gas, giant} points to Saturn and \emph{storm, gas, giant} to Jupiter. Each board has four rolls, two clue orders and two possible secrets. No candidate name or complete clue sequence repeats from the first 48 prompts.
+
+We also tested Qwen3-1.7B. We used the first 48 prompts to shortlist 32 heads by how the target--rival logit difference at the first differing token responds to a small gain change. We doubled them individually and kept the best eight on the 24 prompts with the changed clue first. We evaluated both selections on the same 96 new prompts. For each we doubled 19 other groups of eight, matching the number of heads per layer. The groups exclude the selected heads but can overlap each other.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{boards.pdf}
+\caption{Read horizontally. On every board the selected eight increase the raw margin $D$ more than any comparison group. The lead ranges from 0.008 nats on Animals (1.7B) to 2.43 on Sports (4B). The last column for each model counts the change in correct answers for the selected group.}
+\end{figure}
+
+The average increase in $D$ was 1.516 nats for 4B and 0.790 for 1.7B. The best single control groups gained 0.303 and 0.131 respectively. Yet 4B lost hits on three boards. Its 72 pairwise wins conceal three gains and three losses. For 1.7B the four extra hits on Sports account for the entire net improvement.
+
+Table~2 also tests doubling just the first four heads in layer and head order, an exploratory split. In its last row the model gives a letter A--P under four assignments of letters to cells. This changes the response format and tokenization~\cite{token,zheng}.
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+&&& \multicolumn{2}{c}{Pairwise wins} & \multicolumn{2}{c}{Board hits} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Prompt set & Change & $n$ & Total & Gains/losses & Total & Gains/losses \\
+\midrule
+\Transitions
+\bottomrule
+\end{tabular}
+\caption{Gains and losses count prompts changing status. Eight to early four compares the two edits directly. A hit puts the target first among all sixteen choices.}
+\end{table}
+Could greater confidence alone increase $D$ while leaving the ranking unchanged?
+
+\clearpage
+\section{Could confidence alone explain the larger margins?}
+
+Take the unedited scores on the first 48 prompts. Multiply every log score by the same positive number $\alpha$ before normalizing. This preserves every answer rank, yet it multiplies $D$ by $\alpha$. Moving from $\alpha=0.15$ to $0.35$ lowers actual loss and raises random-assignment loss, just as doubling the eight heads did in Table~1.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{calibration.pdf}
-\caption{Panel A rescales one set of predictions. In panel B each row compares an edit with the unedited model. Open circles use raw scores. Filled circles use a temperature fitted without the topic being scored. Left of zero means lower loss after editing.}
+\caption{A. Sharpening the same scores preserves ranks and moves the two losses in opposite directions. B. Each row compares a head edit with the unedited model. The open circle shows the raw change in actual loss. The filled circle shows what remains after rescaling. Left of zero favours the edit.}
 \end{figure}
 
-\paragraph{A check on scale.}
-For each held-out topic we fit a separate inverse temperature for each model and intervention, minimizing mean log loss on the matched prompts from the other topics~\cite{guo,gneiting}. We use that value for both assignments on the held-out topic. This removes a constant positive rescaling when the optimum stays inside the fitting bounds. We call this leave-one-topic-out scaling. A lower held-out loss alone cannot establish that the probabilities are well calibrated.
+\paragraph{Test on a topic left out of the fit.}
+For each model and edit, including the unedited baseline, we fit one inverse temperature $\alpha$ to minimize actual log loss, weighting the other topics equally~\cite{guo,gneiting}. We use that same $\alpha$ for both assignments on the held-out topic. This absorbs a uniform rescaling when the rescaled optimum stays inside the fitting range. Internal changes can also affect confidence in more complicated ways~\cite{stolfo}.
 
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}lrrrr@{}}
@@ -126,75 +187,40 @@ Compared with unedited & $\Delta D$ & $\Delta L_{\rm actual}$ & $\Delta L_{\rm r
 \CrossFit
 \bottomrule
 \end{tabular}
-\caption{Changes in nats after leave-one-topic-out temperature scaling. Rank compares scaled $D$ with 19 groups matched by layer to the eight selected heads. Early four means the first four selected heads in layer and head order. We compare them to the same eight-head controls. Re-scored uses the same prompts with the newer scoring code. Transfer uses six new boards (Section 4).}
+\caption{Changes from the unedited model in nats after leave-one-topic-out scaling. Rank compares each edit with the 19 eight-head controls on mean scaled $D$. A dash denotes missing full-board controls for that run. Archived and re-scored use different runtimes (S1).}
 \label{tab:scaled}
 \end{table}
+On the new boards, doubling eight heads \emph{raises} raw loss by 0.011 nats for 4B and 1.449 for 1.7B. After scaling, both edits lower held-out loss. The increase in $D$ remains positive on all six boards in both models. It exceeds all 19 controls on four of six boards per model, down from six before scaling.
 
-With letters A through P assigned to grid cells, correct choices rise from 34 to 58 out of 192 while raw loss rises by 0.556 nats. The extra loss comes from the 134 answers that stay wrong. After rescaling, actual loss falls by 0.182 nats and random-assignment loss barely changes. The improvement depends on keeping each prediction with its own clue. The change from names to letters also changes tokenization and the response format~\cite{token,zheng}.
-
-\clearpage
-\section{On six new boards the same edit costs two answers}
-
-We kept the 4B selection fixed and wrote 96 prompts on Animals, Astronomy, Elements, Instruments, Landmarks and Sports. For example, \emph{rings, gas, giant} points to Saturn and \emph{storm, gas, giant} to Jupiter. We tested Qwen3-1.7B on the same prompts after selecting its own eight heads on the original 48. For each model we also doubled 19 groups with the same numbers of heads per layer. The groups exclude the selected heads but may overlap each other.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{controls_ood.pdf}
-\caption{Changes from each model's unedited scores. Blue squares mark the selected group. Each grey dot represents one control. The raw log-odds contrast $D$ in Eq.~\eqref{eq:d} can rise while hits fall.}
-\end{figure}
-
-\begin{table}[H]\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-&&& \multicolumn{2}{c}{Rival wins} & \multicolumn{2}{c}{Board hits} \\
-\cmidrule(lr){4-5}\cmidrule(l){6-7}
-Prompt set & Change & $n$ & Total & Gains/losses & Total & Gains/losses \\
-\midrule
-\Transitions
-\bottomrule
-\end{tabular}
-\caption{Counts on the same prompts before and after each change. Clean means unedited. Eight to early four returns the later four heads to ordinary gain. Letters use four maps per prompt.}
-\end{table}
-
-\paragraph{The same total can hide different changes.}
-Three gains and three losses leave 4B at 72 rival wins. Five corrections and seven regressions lower hits from 46 to 44, even as $D$ rises on all six boards. Sports supplies the net gain of four hits for 1.7B. Gains on two other boards cancel losses on two more. Raw loss rises in both models (4B, 2.205 to 2.216 nats, and 1.7B, 5.971 to 7.420). After held-out scaling, both groups beat their 19 controls on $D$ and loss.
-
-\paragraph{How far does the result carry?}
-With 4B, reassignment turns a 0.146-nat held-out loss reduction into a 0.017-nat increase. With 1.7B, 0.040 of the 0.095-nat gain survives. Both edits raise the value of matching. Only 1.7B also improves when the match is broken.
-
-\paragraph{Using only ranks.}
-How much higher does the correct name rank with its own clue than under random assignment? For 4B the edit increases this benefit by 0.052 places, ranking ninth among 20 groups. For 1.7B the gain is 0.297 places, ranking first. Only 1.7B leads on both measures (\resource{paper/supplement.pdf}{Table~S6}).
+\paragraph{What remains uncertain.}
+For 4B the change in scaled random-assignment loss is $+0.017$ nats. Omitting Landmarks and refitting gives $-0.011$. In contrast, the decrease in actual loss survives every single-board omission in both models (S6). Lower held-out loss alone cannot establish that the probabilities are well calibrated.
 
 \clearpage
-\section{A better bet can have little to do with the payoff rule}
+\section{A better bet under either rule}
 
-Pizza has 54 tickets in a draw of 100, Cake has 18 and fourteen other foods have two each. A hit pays 7 for Cake and 4 for any other food. A miss pays $w$ regardless of the bet. For ticket fraction $t_a$ and prize $c_a$, expected payout is $Q_w(a)=t_a c_a+(1-t_a)w$.
+Can an edit raise payout under both rules while repeating the same bet? Draw one of 100 tickets at random. In this example Pizza has 54, Cake has 18 and fourteen other foods have two each. A hit pays 7 for Cake and 4 otherwise. A miss pays $w$. If a bet has ticket fraction $t$ and prize $c$, it earns $tc+(1-t)w$ in expectation.
 
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Wrong payout & Pizza & Cake & Fish & Best guess \\
+Miss pays & Pizza & Cake & Fish & Best bet \\
 \midrule
 3 & 3.54 & 3.72 & 3.02 & Cake \\
 0 & 2.16 & 1.26 & 0.08 & Pizza \\
 \bottomrule
 \end{tabular}
-\caption{Expected total for each guess. With $w=3$, Cake earns $0.18(7)+0.82(3)=3.72$. Removing the payment for a miss makes Pizza the better bet. Always choosing Pizza gets one of the two right.}
+\caption{Expected payout for three of the sixteen bets. The best bet changes with the payment for a miss. Choosing Pizza twice gets one answer right.}
 \label{tab:ticket}
 \end{table}
+We varied the grid, table order and reward wording and interchanged Pizza and Cake, including their tickets and prizes. We screened 224 Qwen3-4B heads by zeroing each at the last prompt token on 144 decisions. Head 0 in layer 32 gave the largest increase in first-token log odds of the best bet against the other leading food and Fish combined. We tested it on three reserved grid orders, 72 pairs of bets.
 
-\paragraph{Reassign the bets.}
-Keep the choices $a_0,a_3$ fixed and exchange their rules. The advantage of the original assignment over its reverse is
-\[
- A=\tfrac12[Q_0(a_0)+Q_3(a_3)-Q_0(a_3)-Q_3(a_0)]
-   =\tfrac32(t_{a_0}-t_{a_3}).
-\]
-Fair reassignment gives the original payout minus $A/2$ per bet. In the example, Pizza then Cake earns $2.94$, the reverse earns $2.40$, and fair reassignment earns $2.67$. Repeating Pizza earns $2.85$ either way.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{betting.pdf}
+\caption{One held-out pair. Bet 1 comes from the prompt where a miss pays 0, bet 2 from the prompt where it pays 3. Blue cells score the actual choices. The other diagonal exchanges the rules. Switching from Fish twice to Pizza twice earns 1.30 more per bet on either diagonal.}
+\end{figure}
 
-We permuted the three named foods independently on the grid and in the payout table, exchanged the roles of Pizza and Cake and described rewards as tournament points or future research batches. On three grid orders we screened 224 heads by zeroing each at the final prompt token. We ranked them by the rise in first-token log odds of the best bet against the other plausible bet and Fish combined. We evaluated the leading head, layer 32 head 0, on the other three orders.
-
-Here and below, deleting a head means zeroing its output at that position. We also tested the top three heads together and three controls from the same layers. For transfer, we substituted their outputs from a prompt with the Pizza and Cake payout rows exchanged. Ticket counts, prizes and the optimal answer stayed fixed.
+For bets $a_0,a_3$ chosen when a miss pays 0 or 3, subtracting exchanged from actual payout cancels the prizes. The difference per bet is $A=\tfrac32(t_{a_0}-t_{a_3})$. As in Figure~2, matching is worth half the difference. A fair assignment pays the actual mean minus $A/2$.
 
 \begin{table}[H]\centering\small
 \setlength{\tabcolsep}{5pt}
@@ -205,77 +231,87 @@ Setting & Hits & Both & Neither & Fish & Payout & Random & $A$ \\
 \FoodEdits
 \bottomrule
 \end{tabular}
-\caption{Held-out Food bets, 72 pairs. A hit selects the highest expected payout. Both and neither count pairs. The optimum is $2.94$ per bet. Negative $A$ favours reversing the bets. The last two rows apply decision rules to the original scores or tickets.}
+\caption{Held-out Food bets. Hits count optimal choices out of 144. Both and neither count pairs. Fish counts bets on Fish. Selected and control are the top three and three layer-matched heads. Transfer copies their outputs after exchanging the Pizza and Cake rows in the table (S9).}
 \label{tab:bets}
 \end{table}
-
-Zeroing head 32.0 raised hits from 41 to 63 and payout by $0.37042$ per bet. Under random assignment it still rose by $0.36875$ ($99.55\%$ of the gain). After zeroing, the model repeated its choice on 61 pairs, switched correctly on one and switched backwards on ten. It stopped choosing Fish on all 45 former Fish errors, correcting 22. Elsewhere one correction and one regression canceled. Simply removing Fish from the original ranking reproduced 141 of 144 edited choices and came within $0.00125$ per bet. Always taking the most tickets still earned more.
+Zeroing head 32.0 raises payout by $0.37042$ per bet. After fair reassignment the gain is $0.36875$, or $99.55\%$ of the original. The model repeats its bet on 61 pairs, switches correctly on one and switches backwards on ten. Always choosing the food with the most tickets earns more.
 
 \clearpage
-\section{Which parts of the intervention matter?}
+\section{Which edit would you choose?}
 
-To separate head interactions from the effect of scaling an output, we re-scored the original prompts in the same runtime as the new boards. We split the eight heads into four in layers 21--24 and four in layers 29--35. The early group alone produced \EarlyShareD{} of the joint increase in $D$. The late group alone added $0.065$ nats. We tested how this group responds when earlier heads change.
+Could the model catch up just by assigning its bets correctly? Take the better of the two assignments on every pair, with hindsight. The edited model would earn 2.774 per bet, still below the 2.850 from always choosing the food with the most tickets. Only 11 of its 72 pairs contain both optimal choices.
+
+\paragraph{Where the gain came from.}
+The 17 pairs that began with two Fish bets contribute 40.60 of the 53.34 gained on the original assignment. Their contribution is unchanged when we exchange the rules. Removing Fish from the original ranking reproduces 141 of 144 edited choices. On a second set of Food prompts the edit eliminates all 25 Fish bets. On a board of chemical elements it leaves all nine Silver errors (Table S14). The evidence points to a specific distractor effect.
+
+\paragraph{Does the clue move the answer up the ranking?}
+Return to the clue task. Give ties their average rank. Subtract the actual rank from the expected rank under fair reassignment. A larger difference means we gain more places by knowing which clue went with which prediction.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{mechanisms.pdf}
-\caption{Qwen3-4B interventions. In A, the clean run supplies the unedited vectors entering each head's output projection. In B, each card has 48 decisions. The nine Silver choices on Elements are the same nine before and after zeroing head 32.0.}
+\includegraphics[width=\linewidth]{controls_ood.pdf}
+\caption{Each model's selected eight compete with its 19 controls across the six new boards. Farther right is better. In 4B the selected eight lead on temperature-scaled $D$, place ninth out of twenty on the extra rank benefit of matching, and lose two hits. In 1.7B they lead on all three measures, by one hit in the last panel.}
 \end{figure}
 
-\paragraph{Patching the later heads.}
-With the early four doubled, replacing the late heads' vectors before output projection with their unedited values reduces the gain in $D$ from 2.838 to 2.320 nats. The reverse swap adds 0.519 nats to the unedited run. Part of the effect therefore passes through the later heads. These swaps leave the path between the two groups open.
+\paragraph{Maximizing correct answers.}
+For 4B the early four give 47 hits, against 46 unedited and 44 for all eight. Yet relative to the unedited model, they reduce the benefit of matching by 0.031 places and get both answers right on 11 pairs, down from 13. For 1.7B the smaller edit costs a hit relative to all eight.
 
-\paragraph{Choosing an edit.}
-On the new boards the early four alone give 47 hits against 44 for all eight and lower held-out loss from 1.378 to 1.342. They also lose one rival win, reduce raw $D$ from 5.59 to 5.50 and complete 11 pairs instead of 12. On 1.7B, using only the earlier four loses a hit and raises held-out loss. The four-head results are exploratory. Relative to unedited 4B, the early four improve mean rank by 0.146 places and reduce the benefit of matching by 0.031 places. The betting edit removes Fish on another Food panel, yet leaves all nine Silver errors in place.
+\paragraph{How far does this generalize?}
+Sobotka et al.\ steer hidden states towards another secret in \emph{The Chameleon} and measure how actions change~\cite{sobotka}. Here we change the clue and test which heads affect the model's response. Related studies intervene on distractor tokens~\cite{niu} and rescore negotiations under changed preferences~\cite{behling}. Our two models share one family and six authored test boards. Private guesses cannot establish how often a player wins a game~\cite{karabag}.
 
-\paragraph{What to measure.}
-Record the full candidate scores and which answers change. Compare predictions on both assignments, check their scale on held-out topics and test the hypothesized mechanism by intervention. On the clue task the model becomes more sensitive to the changed word even where fewer answers are right. On Food bets it earns more largely by avoiding a bad choice.
-
-\paragraph{Scope.}
-Earlier work evaluates voting and secret guesses in full rounds~\cite{magic}, studies concealment~\cite{karabag} and tests steering toward an alternative secret~\cite{sobotka}. Our two models come from one family. We score private guesses and choices under specified payoffs on authored prompts. These results do not estimate a team's chances in free play.
+\paragraph{Practical implication.}
+Save all candidate scores. Check which answer each correction displaced. Then score the decisions under both assignments and check whether the result survives rescaling. Checking the winner catches \emph{Toy Story}'s move past \emph{Titanic}. Reassigning the bets shows how little of the payout gain depends on matching them to the rules.
 
 \smallskip
-\noindent\small The \resource{paper/supplement.pdf}{supplement} gives the selection protocols, per-topic effects, speaker tests and decision-theoretic comparison. \resource{reproduce.py}{Offline code} reproduces the tables and three figures. AI tools assisted with design, experiments, analysis, literature review, code and writing.\normalsize
+\noindent\small\resource{paper/supplement.pdf}{Supplementary methods and results}\qquad
+\resource{reproduce.py}{Offline reproduction code}\\
+AI tools assisted with design, experiments, analysis, literature review, code and writing.\normalsize
 
 \clearpage
 \begingroup
 \small
 \begin{thebibliography}{99}
-\setlength{\itemsep}{3pt}
+\setlength{\itemsep}{2pt}
 \setlength{\parskip}{0pt}
 \bibitem{makelov}
 Aleksandar Makelov, Georg Lange and Neel Nanda. \href{https://proceedings.iclr.cc/paper_files/paper/2025/file/53356aebeea8ffd40a8ac3bb66243162-Paper-Conference.pdf\#page=20}{Towards Principled Evaluations of Sparse Autoencoders for Interpretability and Control}. ICLR, 2025.
+\bibitem{xu}
+Yongzhong Xu. \href{https://arxiv.org/html/2606.05378v1\#S4.SS3}{Pattern Selectivity is Not Task-Causal Structure: A Cross-Architecture Mechanistic Study of Composed-Task Circuits in 1B-Class Language Models}. Preprint, 2026. Sect.~4.3 and accompanying data.
+\bibitem{rules}
+Big Potato Games. \href{https://www.bsbwlibrary.org/wp-content/uploads/2025/02/The-Chameleon.pdf\#page=2}{The Chameleon rulebook}.
+\bibitem{causalgym}
+Aryaman Arora, Dan Jurafsky and Christopher Potts. \href{https://aclanthology.org/2024.acl-long.785/}{CausalGym: Benchmarking Causal Interpretability Methods on Linguistic Tasks}. ACL, 2024. Eq.~9.
+\bibitem{anudeep}
+Chimata Anudeep and Harsh Vardhan Poddar. \href{https://arxiv.org/html/2611.30538v1\#A9}{Where Compositionality Hides: Shared-Content Interference in Vision-Language Retrieval}. Preprint, 2026. Appendices I--J.
+\bibitem{fisher}
+Aaron Fisher, Cynthia Rudin and Francesca Dominici. \href{https://www.jmlr.org/papers/v20/18-760.html}{All Models Are Wrong, but Many Are Useful: Learning a Variable’s Importance by Studying an Entire Class of Prediction Models Simultaneously}. JMLR, 2019. Sect.~8.2.
+\bibitem{qwen}
+An Yang et al. \href{https://arxiv.org/abs/2505.09388}{Qwen3 Technical Report}. 2025.
 \bibitem{ioi}
 Kevin Wang et al. \href{https://arxiv.org/abs/2211.00593}{Interpretability in the Wild: A Circuit for Indirect Object Identification in GPT-2 small}. ICLR, 2023.
 \bibitem{patching}
 Fred Zhang and Neel Nanda.
 \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/06a52a54c8ee03cd86771136bc91eb1f-Abstract-Conference.html}{Towards Best Practices of Activation Patching in Language Models: Metrics and Methods}. ICLR, 2024.
-\bibitem{rules}
-Big Potato Games. \href{https://www.bsbwlibrary.org/wp-content/uploads/2025/02/The-Chameleon.pdf\#page=2}{The Chameleon rulebook}.
-\bibitem{qwen}
-An Yang et al. \href{https://arxiv.org/abs/2505.09388}{Qwen3 Technical Report}. 2025.
-\bibitem{gardner}
-Matt Gardner et al. \href{https://aclanthology.org/2020.findings-emnlp.117/}{Evaluating Models' Local Decision Boundaries via Contrast Sets}. Findings of EMNLP, 2020.
-\bibitem{causalgym}
-Aryaman Arora, Dan Jurafsky and Christopher Potts. \href{https://aclanthology.org/2024.acl-long.785/}{CausalGym: Benchmarking Causal Interpretability Methods on Linguistic Tasks}. ACL, 2024. Eq.~9.
-\bibitem{zhu}
-Yinglun Zhu, Jiancheng Zhang and Fuzhi Tang. \href{https://proceedings.iclr.cc/paper_files/paper/2026/hash/1314de02ac3a56579e479737773931d6-Abstract-Conference.html}{Test-Time Matching: Unlocking Compositional Reasoning in Multimodal Models}. ICLR, 2026. Sects.~3.1--3.2.
-\bibitem{fisher}
-Aaron Fisher, Cynthia Rudin and Francesca Dominici. \href{https://www.jmlr.org/papers/v20/18-760.html}{All Models Are Wrong, but Many Are Useful: Learning a Variable’s Importance by Studying an Entire Class of Prediction Models Simultaneously}. JMLR, 2019. Sect.~8.2.
-\bibitem{guo}
-Chuan Guo et al. \href{https://proceedings.mlr.press/v70/guo17a.html}{On Calibration of Modern Neural Networks}. ICML, 2017. Eq.~9.
-\bibitem{gneiting}
-Tilmann Gneiting and Adrian E. Raftery. \href{https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf}{Strictly Proper Scoring Rules, Prediction, and Estimation}. JASA, 2007.
+\bibitem{vaidyanathan}
+Sankaran Vaidyanathan et al. \href{https://arxiv.org/html/2606.27510v2\#S4}{The Curse of Multiple Mediators: Hidden Interaction Effects in Activation Patching}. Preprint, 2026. Theorem~4.1 and Sect.~5.3.
 \bibitem{token}
 Mario Sanz-Guerrero, Minh Duc Bui and Katharina von der Wense. \href{https://aclanthology.org/2025.emnlp-main.988/}{Mind the Gap: A Closer Look at Tokenization for Multiple-Choice Question Answering with LLMs}. EMNLP, 2025.
 \bibitem{zheng}
 Chujie Zheng et al. \href{https://arxiv.org/abs/2309.03882}{Large Language Models Are Not Robust Multiple Choice Selectors}. ICLR, 2024.
-\bibitem{magic}
-Lin Xu et al. \href{https://aclanthology.org/2024.emnlp-main.416/}{MAgIC: Investigation of Large Language Model Powered Multi-Agent in Cognition, Adaptability, Rationality and Collaboration}. EMNLP, 2024.
-\bibitem{karabag}
-Mustafa O. Karabag, Jan Sobotka and Ufuk Topcu. \href{https://arxiv.org/abs/2501.19398}{Do LLMs Strategically Reveal, Conceal, and Infer Information? A Theoretical and Empirical Analysis in The Chameleon Game}. AAMAS, 2026.
+\bibitem{guo}
+Chuan Guo et al. \href{https://proceedings.mlr.press/v70/guo17a.html}{On Calibration of Modern Neural Networks}. ICML, 2017. Eq.~9.
+\bibitem{gneiting}
+Tilmann Gneiting and Adrian E. Raftery. \href{https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf}{Strictly Proper Scoring Rules, Prediction, and Estimation}. JASA, 2007.
+\bibitem{stolfo}
+Andreas Stolfo et al. \href{https://arxiv.org/html/2406.16254v1\#S3.SS2}{Confidence Regulation Neurons in Language Models}. NeurIPS, 2024.
 \bibitem{sobotka}
 Jan Sobotka, Mustafa O. Karabag and Ufuk Topcu. \href{https://arxiv.org/abs/2605.00226}{Why Do LLMs Struggle in Strategic Play? Broken Links Between Observations, Beliefs, and Actions}. Preprint, 2026. Sects.~3.5--3.6.
+\bibitem{niu}
+Jingcheng Niu et al. \href{https://aclanthology.org/2025.acl-long.791.pdf\#page=8}{Llama See, Llama Do: A Mechanistic Perspective on Contextual Entrainment and Distraction in LLMs}. ACL, 2025. Sect.~4.2.
+\bibitem{behling}
+Dominic Behling. \href{https://aitj.org/index.php/journal/article/download/20/31}{Counterfactual Preference Perturbation Localises Objective Misalignment in Multi-Agent LLM Negotiation}. AI Transparency Journal 1(1), 2026.
+\bibitem{karabag}
+Mustafa O. Karabag, Jan Sobotka and Ufuk Topcu. \href{https://arxiv.org/abs/2501.19398}{Do LLMs Strategically Reveal, Conceal, and Infer Information? A Theoretical and Empirical Analysis in The Chameleon Game}. AAMAS, 2026.
 \end{thebibliography}
 \endgroup
 \end{document}

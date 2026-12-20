@@ -1,4 +1,4 @@
-"""Tables 7–10. Rescore fixed choices under both rules, in hundredths of a unit."""
+"""Rescore fixed choices under both rules, in hundredths of a unit."""
 
 from . import paired, read, table
 

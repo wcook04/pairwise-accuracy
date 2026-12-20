@@ -798,10 +798,10 @@ def clue_comparisons(data):
         ("4B archived names (48), all eight", archive["names"], "doubled"),
         ("4B archived letters (192), all eight", archive["letters"], "doubled"),
         ("4B re-scored names (48), all eight", data["exp1"]["res"], "doubled"),
-        ("4B transfer (96), all eight", transfer4, "doubled"),
-        ("4B transfer (96), early four", transfer4, "E_2x"),
-        ("1.7B transfer (96), all eight", transfer17, "doubled"),
-        ("1.7B transfer (96), early four", transfer17, "E_2x"),
+        ("4B new boards (96), all eight", transfer4, "doubled"),
+        ("4B new boards (96), early four", transfer4, "E_2x"),
+        ("1.7B new boards (96), all eight", transfer17, "doubled"),
+        ("1.7B new boards (96), early four", transfer17, "E_2x"),
     )
 
 
@@ -906,13 +906,13 @@ def transition_counts(summary):
     four = summary["exp3a"]["res"]
     small = summary["exp3b"]["res"]
     specs = [
-        ("Original 4B names", "Clean to eight", orig["unedited"], orig["doubled"]),
+        ("Original 4B names", "Unedited to eight", orig["unedited"], orig["doubled"]),
         ("4B re-scored names", "Eight to early four", mps["doubled"], mechanics["10_E_2x"]),
-        ("4B new boards", "Clean to eight", four["unedited"], four["doubled"]),
+        ("4B new boards", "Unedited to eight", four["unedited"], four["doubled"]),
         ("4B new boards", "Eight to early four", four["doubled"], four["E_2x"]),
-        ("1.7B new boards", "Clean to eight", small["unedited"], small["doubled"]),
+        ("1.7B new boards", "Unedited to eight", small["unedited"], small["doubled"]),
         ("1.7B new boards", "Eight to early four", small["doubled"], small["E_2x"]),
-        ("Original 4B letters", "Clean to eight", letters["unedited"], letters["doubled"]),
+        ("Original 4B letters", "Unedited to eight", letters["unedited"], letters["doubled"]),
     ]
     return [(label, comparison, transitions(before, after)) for label, comparison, before, after in specs]
 

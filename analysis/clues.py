@@ -1,4 +1,4 @@
-"""Tables 1–6. A matched pair holds the roll, clue order and optional label map fixed."""
+"""Score the original name and letter tasks. Each pair fixes the roll, clue order and optional letter map."""
 
 from collections import Counter, defaultdict
 from itertools import combinations

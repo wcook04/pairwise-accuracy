@@ -3,8 +3,9 @@ Copyright 2026 Will Cook
 
 This publication contains the short paper, figures and selected measurements
 from Chameleon Active Design, copyright 2026 Will Cook, Apache License 2.0.
-The analysis and build code are adapted from that study. The data guide
-describes the retained columns and links to the original measurements.
+The analysis, build code and two-by-two score diagrams are adapted from that
+study, including its task example in src/chameleon_active_design/figures.py.
+The data guide describes the retained columns and links to the original measurements.
 https://github.com/wcook04/chameleon-active-design/tree/v0.1.1
 
 The hidden-word game The Chameleon was designed by Rikki Tahta and published
@@ -15,8 +16,10 @@ Qwen3-4B and Qwen3-1.7B are models by the Qwen team. No weights are distributed 
 https://huggingface.co/Qwen/Qwen3-4B
 https://huggingface.co/Qwen/Qwen3-1.7B
 
-The LaTeX presentation and the practice of following one prediction through
-the data come from Will Cook's Naming Monday, Looking Up Thursday.
+The LaTeX presentation, the lines connecting answers across rankings and
+the practice of following one prediction through the data are adapted from
+Will Cook's Naming Monday, Looking Up Thursday, Apache License 2.0,
+including paper/figures/diagrams.tex.
 https://github.com/wcook04/month-swap-study/tree/v0.1.16
 
 The separation of analysis from game runs follows the example of Mustafa O.

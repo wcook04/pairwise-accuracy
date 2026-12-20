@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 405" width="1070" height="405" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
-<title>Log loss before and after temperature scaling</title>
-<desc>At left, multiplying the unedited Qwen3-4B clue scores by 0.35 instead of 0.15 lowers matched loss and raises shuffled loss without changing any rank. At right, changes from each unedited model are compared at raw scores and after fitting temperature on the other topics. Values are in nats per scored prompt.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 405" width="1070" height="405" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<title id="title">Log loss before and after temperature scaling</title>
+<desc id="desc">At left, multiplying the unedited Qwen3-4B clue scores by 0.35 instead of 0.15 lowers matched loss and raises shuffled loss without changing any rank. At right, changes from each unedited model are compared at raw scores and after fitting temperature on the other topics. Values are in nats per scored prompt.</desc>
 <rect width="1070" height="405" fill="#ffffff"/>
 <text x="14.0" y="28.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">A. Rescaling with fixed ranks</text>
 <text x="14.0" y="52.0" text-anchor="start" font-size="16" fill="#334155">Unedited Qwen3-4B · 48 original clue prompts</text>
@@ -75,20 +75,20 @@
 <circle cx="791.9" cy="177.5" r="5.1" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.4"/>
 <text x="898.6" y="182.5" text-anchor="start" font-size="14" fill="#52677b">+0.556</text>
 <text x="781.9" y="182.5" text-anchor="end" font-size="14" fill="#1d4ed8">−0.182</text>
-<text x="497.0" y="223.5" text-anchor="start" font-size="15" fill="#10283f">4B new · 8 heads</text>
+<text x="497.0" y="223.5" text-anchor="start" font-size="15" fill="#10283f">4B new · eight</text>
 <line x1="817.2" y1="218.5" x2="796.6" y2="218.5" stroke="#a9bdcc" stroke-width="2.0"/>
 <circle cx="817.2" cy="218.5" r="5.1" fill="#ffffff" stroke="#52677b" stroke-width="2.0"/>
 <circle cx="796.6" cy="218.5" r="5.1" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.4"/>
 <text x="827.2" y="223.5" text-anchor="start" font-size="14" fill="#52677b">+0.011</text>
 <text x="786.6" y="223.5" text-anchor="end" font-size="14" fill="#1d4ed8">−0.146</text>
-<text x="497.0" y="264.5" text-anchor="start" font-size="15" fill="#10283f">4B new · early 4</text>
+<text x="497.0" y="264.5" text-anchor="start" font-size="15" fill="#10283f">4B new · four</text>
 <line x1="802.8" y1="259.5" x2="791.8" y2="259.5" stroke="#a9bdcc" stroke-width="2.0"/>
 <circle cx="802.8" cy="259.5" r="5.1" fill="#ffffff" stroke="#52677b" stroke-width="2.0"/>
 <circle cx="791.8" cy="259.5" r="5.1" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.4"/>
 <rect x="810.8" y="250.5" width="50.0" height="17.0" fill="#ffffff"/>
 <text x="812.8" y="264.5" text-anchor="start" font-size="14" fill="#52677b">−0.099</text>
 <text x="781.8" y="264.5" text-anchor="end" font-size="14" fill="#1d4ed8">−0.183</text>
-<text x="497.0" y="305.5" text-anchor="start" font-size="15" fill="#10283f">1.7B new · 8 heads</text>
+<text x="497.0" y="305.5" text-anchor="start" font-size="15" fill="#10283f">1.7B new · eight</text>
 <line x1="1005.7" y1="300.5" x2="803.4" y2="300.5" stroke="#a9bdcc" stroke-width="2.0"/>
 <circle cx="1005.7" cy="300.5" r="5.1" fill="#ffffff" stroke="#52677b" stroke-width="2.0"/>
 <circle cx="803.4" cy="300.5" r="5.1" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.4"/>

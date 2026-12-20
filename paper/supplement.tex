@@ -30,7 +30,7 @@
 
 \setlength{\parindent}{1em}
 \setlength{\emergencystretch}{1.5em}
-\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.1.0/#1}{#2}}
+\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.2.0/#1}{#2}}
 \begin{document}
 \special{pdf:minorversion 7}
 \maketitle
@@ -46,7 +46,7 @@
 \label{app:selection}
 
 \paragraph{Qwen3-4B clues.}
-The earlier task used clues to identify words and two code cards that
+The Qwen3-4B selection task used clues to identify words and two code cards that
 mapped those words to opposite letters. A swap was eligible when both
 histories answered the word and both card questions correctly. Six directed
 swaps qualified in the seven-family discovery split. For each head, we
@@ -160,7 +160,7 @@ Arm (48 prompts) & Wins & Hits & Both & $D$ & Raw & Fitted & LOTO & Net \\
 \label{tab:controls16}
 \end{table}
 
-Among the 19 controls, \OppSignControls{} moved rival wins and board hits in opposite directions. The three extra zeroing experiments use groups selected for the earlier card-to-letter operation (XOR), for naming, or at random. Zeroing the random group improves hits by four while losing one rival win. We treat these as additional comparisons, separate from the 19 doubling controls. The \studyfile{results/day_run/rivals.csv}{rival analysis} and \studyfile{results/day_run/README.md}{original run} give the individual decisions.
+Among the 19 controls, \OppSignControls{} moved pairwise wins and board hits in opposite directions. The three extra zeroing experiments use groups selected for the earlier card-to-letter operation (XOR), for naming, or at random. Zeroing the random group improves hits by four while losing one pairwise win. We treat these as additional comparisons, separate from the 19 doubling controls. The \studyfile{results/day_run/rivals.csv}{rival analysis} and \studyfile{results/day_run/README.md}{original run} give the individual decisions.
 
 \clearpage
 \section{Letter answers and raw log loss}
@@ -213,7 +213,7 @@ Let $s_{ij}$ score prediction $i$ under target or rule $j$, with larger scores p
 \[
  \Delta M=\Delta R+\tfrac12\Delta(M-C).
 \]
-For log scores $M-C=D$, and for the payout of the chosen bets $M-C=A$. This compares the same two cached predictions under either assignment. For the sign of the two-way matching gap see Zhu et al.~\cite{zhu}, and for conditional switching see Fisher et al.~\cite{fisher}.
+For log scores $M-C=D$. For payouts $M-C=A$. See the matching contrasts in~\cite{zhu,anudeep} and conditional switching in~\cite{fisher}.
 
 \paragraph{Target probability.}
 If $s_{ij}$ is the probability assigned to the intended name, $R$ is half the mean probability mass on the two intended names. Moving mass from a third answer to the current target raises $R$ by half as much as $M$. Moving mass from the rival to the target leaves $R$ unchanged. A common increase in both assignments raises $R$ by the whole gain. Mixtures, regressions and payouts need not give fractions between zero and one. For the original names the mean target probability increased by $0.107$, of which $0.049$ remained under reassignment.
@@ -231,7 +231,7 @@ It penalizes a confident preference even when the preference points the right wa
 The second derivative averages the score variances under the fitted distributions. An interior optimum is unique if at least one weighted row has unequal scores. The search allows $10^{-4}\le\alpha\le64$ and returns an endpoint when necessary. Multiplying all scores of one condition by $c>0$ then divides an interior optimum by $c$ when it stays feasible. This argument does not cover different factors on different prompts.
 
 \paragraph{One topic at a time.}
-Each held-out topic is scored with its own fit from the remaining topics. We multiply each margin by that fold's inverse temperature before averaging $D$. All four letter maps for one prompt stay in the same fold. For letters, held-out random-assignment loss rises from 2.724 to 2.729 nats. For Food we have one topic, so we report a descriptive in-sample fit only. Zeroing 32.0 reduces fitted loss by $0.322$ and reassigned loss by $0.331$. This does not estimate out-of-topic performance.
+We rescale each held-out margin before averaging $D$. All four letter maps stay in one fold per prompt. For letters, reassigned loss rises from 2.724 to 2.729 nats. Food has one topic. Its in-sample fit gives reductions of $0.322$ for actual and $0.331$ for reassigned loss.
 
 \paragraph{Ranks alone.}
 Write $r$ for a target's position, averaging places tied on the exact score. The fraction of the other fifteen names it beats, with half credit for ties, is $(16-r)/15$, the area under the ROC curve for that prompt~\cite{pepe}. Any strictly increasing transformation of each prompt's scores preserves this measure.
@@ -282,7 +282,7 @@ Topic & $D$ & Loss & Hits & $D$ & Loss & Hits & $D$ & Loss & Hits & $D$ & Loss &
 \end{table}
 
 \paragraph{Sensitivity to repeated questions.}
-The 4B gain in $D$ occurs on 21 of 24 rolls. Flipping signs by roll as in Section S2 gives 106 patterns out of $2^{24}$ at least as large as observed for 4B and 52 for 1.7B. In both models $D$ rises on all six topics. Flipping signs by topic gives one of 64 for either model. The models share the same prompts.
+The 4B gain in $D$ occurs on 21 of 24 rolls. Flipping signs by roll as in Section S2 gives 106 patterns out of $2^{24}$ at least as large as observed for 4B and 52 for 1.7B. In both models $D$ rises on all six topics. Flipping signs by topic gives one of 64 for either model. The models share the same prompts. After fitting a temperature on the other five topics, the selected group still beats every control on four boards per model. The exceptions are Elements and Instruments for 4B, Instruments and Sports for 1.7B.
 
 We also removed one board at a time from scoring and fitting. Among the remaining five, each topic used temperatures fitted on the other four. The eight-head change in held-out loss ranged from $-0.198$ to $-0.114$ nats for 4B and $-0.107$ to $-0.071$ for 1.7B.
 
@@ -432,6 +432,9 @@ Block & Head & Mean (nats) & Positive /144 & Block & Head\\
 Validation scored all sixteen completed names on three other grid orders. Transfer took the three head outputs from a prompt with the Pizza and Cake payout rows exchanged, preserving the optimum. The donor was fixed independently of its prediction. Selected-head transfer raised hits from 41 to 55 of 144 with zero complete pairs. Control transfer gave 41 hits and one complete pair. Clean replay and 24 self-transfers matched exactly. These interventions test one card and one token position.
 
 % Requires the paper preamble and the generated evidence.tex.
+\paragraph{Best possible assignment of the edited bets.}
+Of 72 pairs, 61 repeat a bet and one already has both bets correct. Reversing the other ten gains $1.5(0.54-0.18)=0.54$ per bet on those pairs. The highest achievable mean with the choices held fixed is therefore $2.69875+10(0.54)/72=2.77375$. Always backing the food with 54 tickets earns $(2.16+3.54)/2=2.85$.
+
 \clearpage
 \section{Betting across four boards}
 \label{sec:multiboard}
@@ -499,7 +502,7 @@ with clean as in Table~\ref{tab:multiboard}.}
 \section{Directed deficiency of the paired output channels}
 \label{sec:binary-deficiency-supplement}
 
-For a fixed pair of prompts, let $P=(p_0,p_1)$ and $Q=(q_0,q_1)$ be the edited and baseline channels. The state $h\in\{0,1\}$ selects the prompt. The observation is one answer symbol drawn from the sixteen-way distribution obtained by normalizing the archived scores at inverse temperature $1$. For prior $a=\Pr(h=0)$, the optimal probability of decoding the state from $P$ is $B_P(a)=\sum_j\max\{a p_0(j),(1-a)p_1(j)\}$. The finite binary case of Le Cam's randomization criterion gives
+For a fixed pair of prompts, let $P=(p_0,p_1)$ and $Q=(q_0,q_1)$ be the edited and baseline channels. The state $h\in\{0,1\}$ selects the prompt. The observation is one answer symbol drawn from the sixteen-way distribution obtained by normalizing the archived scores at inverse temperature $1$. For prior $a=\Pr(h=0)$, the optimal probability of decoding the state from $P$ is $B_P(a)=\sum_j\max\{a p_0(j),(1-a)p_1(j)\}$. For two states the classical comparison theorem~\cite{lecam,torgersen} gives, in total variation units,
 \begin{equation}
  d(P\Vert Q)
  = \min_{M\ \mathrm{row\mbox{-}stochastic}} \max_{h\in\{0,1\}}
@@ -538,7 +541,7 @@ TV tolerance & Clue names ($24$ pairs) & Food bets ($72$ pairs) \\
 \begingroup
 \small
 \begin{thebibliography}{99}
-\setlength{\itemsep}{3pt}
+\setlength{\itemsep}{2pt}
 \setlength{\parskip}{0pt}
 \bibitem{atp}
 J\'anos Kram\'ar et al. \href{https://arxiv.org/abs/2403.00745}{AtP*: An Efficient and Scalable Method for Localizing LLM Behaviour to Components}. 2024.
@@ -552,6 +555,8 @@ Xinpeng Wang et al. \href{https://arxiv.org/abs/2404.08382}{Look at the Text: In
 Mario Sanz-Guerrero, Minh Duc Bui and Katharina von der Wense. \href{https://aclanthology.org/2025.emnlp-main.988/}{Mind the Gap: A Closer Look at Tokenization for Multiple-Choice Question Answering with LLMs}. EMNLP, 2025.
 \bibitem{zhu}
 Yinglun Zhu, Jiancheng Zhang and Fuzhi Tang. \href{https://proceedings.iclr.cc/paper_files/paper/2026/hash/1314de02ac3a56579e479737773931d6-Abstract-Conference.html}{Test-Time Matching: Unlocking Compositional Reasoning in Multimodal Models}. ICLR, 2026. Sects.~3.1--3.2.
+\bibitem{anudeep}
+Chimata Anudeep and Harsh Vardhan Poddar. \href{https://arxiv.org/html/2611.30538v1\#A9}{Where Compositionality Hides: Shared-Content Interference in Vision-Language Retrieval}. Preprint, 2026. Appendices I--J.
 \bibitem{fisher}
 Aaron Fisher, Cynthia Rudin and Francesca Dominici. \href{https://www.jmlr.org/papers/v20/18-760.html}{All Models Are Wrong, but Many Are Useful: Learning a Variable’s Importance by Studying an Entire Class of Prediction Models Simultaneously}. JMLR, 2019. Sect.~8.2.
 \bibitem{guo}
@@ -568,12 +573,14 @@ Pouya Pezeshkpour and Estevam Hruschka. \href{https://aclanthology.org/2024.find
 John Hewitt and Percy Liang. \href{https://aclanthology.org/D19-1275/}{Designing and Interpreting Probes with Control Tasks}. EMNLP-IJCNLP, 2019.
 \bibitem{belrose}
 Nora Belrose et al. \href{https://arxiv.org/abs/2303.08112}{Eliciting Latent Predictions from Transformers with the Tuned Lens}. 2023.
-\bibitem{blackwell}
-David Blackwell. \href{https://doi.org/10.1214/aoms/1177729032}{Equivalent Comparisons of Experiments}. \emph{Annals of Mathematical Statistics} 24(2), 265--272, 1953.
 \bibitem{lecam}
 Lucien Le Cam. \href{https://doi.org/10.1214/aoms/1177700372}{Sufficiency and Approximate Sufficiency}. \emph{Annals of Mathematical Statistics} 35(4), 1419--1455, 1964.
+\bibitem{torgersen}
+Erik N. Torgersen. \href{https://link.springer.com/content/pdf/10.1007/BF00534598.pdf\#page=14}{Comparison of Experiments when the Parameter Space is Finite}. Z. Wahrscheinlichkeitstheorie verw. Geb. 16, 219--249, 1970. Sect.~3, Theorems~10 and~15.
+\bibitem{blackwell}
+David Blackwell. \href{https://doi.org/10.1214/aoms/1177729032}{Equivalent Comparisons of Experiments}. \emph{Annals of Mathematical Statistics} 24(2), 265--272, 1953.
 \bibitem{bertschinger}
-Nils Bertschinger and Johannes Rauh. \href{https://doi.org/10.1109/ISIT.2014.6875280}{The Blackwell relation defines no lattice}. IEEE ISIT, 2479--2483, 2014. \href{https://arxiv.org/pdf/1401.3146\#page=7}{Expanded version, Proposition 15}.
+Nils Bertschinger and Johannes Rauh. \href{https://arxiv.org/abs/1401.3146}{The Blackwell relation defines no lattice}. IEEE ISIT, 2479--2483, 2014. \href{https://arxiv.org/pdf/1401.3146\#page=7}{Expanded version, Proposition 15}.
 \bibitem{reidwilliamson}
 Mark D. Reid and Robert C. Williamson. \href{https://jmlr.org/papers/v12/reid11a.html}{Information, Divergence and Risk for Binary Experiments}. \emph{Journal of Machine Learning Research} 12(22), 731--817, 2011.
 \end{thebibliography}

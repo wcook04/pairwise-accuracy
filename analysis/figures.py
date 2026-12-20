@@ -1,8 +1,9 @@
 """Deterministic pure-stdlib SVG figure generators matching the paper's visual style."""
 
 from html import escape
+from statistics import mean
 
-from . import ROOT, audit, clues, extensions
+from . import ROOT, audit, bets, clues, extensions, read
 
 FONT = "-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"
 INK = "#10283f"
@@ -18,10 +19,12 @@ RUST = "#a3480b"
 
 def _svg_open(w, h, title, desc):
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
-        f'style="background:#ffffff;font-family:{FONT};">',
-        f"<title>{escape(title)}</title>",
-        f"<desc>{escape(desc)}</desc>",
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+            f'role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:{FONT};">'
+        ),
+        f'<title id="title">{escape(title)}</title>',
+        f'<desc id="desc">{escape(desc)}</desc>',
         f'<rect width="{w}" height="{h}" fill="#ffffff"/>',
     ]
 
@@ -139,9 +142,9 @@ def calibration_svg(data):
     regimes = (
         ("4B original names", archive["names"], "doubled"),
         ("4B original letters", archive["letters"], "doubled"),
-        ("4B new · 8 heads", data["exp3a"]["res"], "doubled"),
-        ("4B new · early 4", data["exp3a"]["res"], "E_2x"),
-        ("1.7B new · 8 heads", data["exp3b"]["res"], "doubled"),
+        ("4B new · eight", data["exp3a"]["res"], "doubled"),
+        ("4B new · four", data["exp3a"]["res"], "E_2x"),
+        ("1.7B new · eight", data["exp3b"]["res"], "doubled"),
     )
 
     def rx(delta):
@@ -186,15 +189,14 @@ def controls_ood_svg(data):
     el = _svg_open(
         width,
         height,
-        "Doubling selected attention heads on the six new boards",
+        "How do the selected heads compare with other groups?",
         "Two rows show Qwen3-4B and Qwen3-1.7B on the same 96 unseen prompts. "
         "Squares show the edit to the eight selected heads. Dots show edits "
         "to nineteen layer-matched groups per model. Changes relative to each "
-        "unedited model are +1.52 and +0.79 nats in cue sensitivity, "
-        "−2 and +4 top-1 hits, and −0.146 and −0.095 nats in "
-        "leave-one-topic-out log loss, respectively.",
+        "unedited model show the two selected groups lead on scaled margin, "
+        "only 1.7B leads on rank benefit and the 4B group loses two correct answers.",
     )
-    el.append(_text(16, 32, "Doubling selected attention heads on the six new boards", 27, INK, weight=700))
+    el.append(_text(16, 32, "How do the selected heads compare with other groups?", 27, INK, weight=700))
     el.append(_text(16, 57, "Change from each unedited model on the same 96 prompts", 18, MUTED))
     el.append(_rect(508, 44, 12, 12, BLUE))
     el.append(_text(528, 57, "Selected eight heads", 17, INK))
@@ -205,38 +207,28 @@ def controls_ood_svg(data):
 
     panels = (
         (
-            "D",
-            "Raw cue sensitivity (ΔD)",
-            "Nats · larger response",
+            "loto_D",
+            "Scaled cue margin",
+            "Change in D · nats",
             23,
             323,
-            -0.75,
-            1.75,
-            (-0.5, 0, 0.5, 1, 1.5),
-            2,
+            -0.4,
+            0.4,
+            (-0.4, -0.2, 0, 0.2, 0.4),
+            3,
         ),
         (
-            "hits",
-            "Top-1 hits",
-            "Change in correct answers out of 96",
+            "rank_benefit",
+            "Benefit of matching",
+            "Extra places gained",
             387,
             687,
-            -6,
-            5.5,
-            (-6, -4, -2, 0, 2, 4),
-            0,
-        ),
-        (
-            "loto_ll",
-            "Leave-one-topic-out log loss",
-            "Nats · lower is better",
-            751,
-            1045,
-            -0.20,
-            0.31,
+            -0.24,
+            0.36,
             (-0.2, -0.1, 0, 0.1, 0.2, 0.3),
             3,
         ),
+        ("hits", "Correct answers", "Change in hits out of 96", 751, 1045, -6, 5.5, (-6, -4, -2, 0, 2, 4), 0),
     )
 
     def draw_strip(x0, x1, y_top, lo, hi, ticks, ctrl_vals, target_val, precision):
@@ -294,9 +286,15 @@ def controls_ood_svg(data):
         el.append(_text(23, y, model, 18, INK, weight=700))
         arms = data[data_key]["res"]
         for metric, _, _, x0, x1, lo, hi, ticks, precision in panels:
-            baseline = arms["unedited"][metric]
-            controls = [arms[seed][metric] - baseline for seed in seeds]
-            selected = arms["doubled"][metric] - baseline
+
+            def measure(row, metric=metric):
+                if metric == "rank_benefit":
+                    return row["random_rank"] - row["rank"]
+                return row[metric]
+
+            baseline = measure(arms["unedited"])
+            controls = [measure(arms[seed]) - baseline for seed in seeds]
+            selected = measure(arms["doubled"]) - baseline
             if not all(lo <= value <= hi for value in (*controls, selected)):
                 raise ValueError(f"{model} {metric} falls outside the axis")
             draw_strip(x0, x1, y + 8, lo, hi, ticks, controls, selected, precision)
@@ -305,104 +303,309 @@ def controls_ood_svg(data):
     return "\n".join(el) + "\n"
 
 
-def mechanisms_svg(data):
-    """Measured Qwen3-4B clue intervention effects and betting distractor choices."""
-    width, height = 1120, 375
-    el = _svg_open(
-        width,
-        height,
-        "Qwen3-4B clue interventions and betting distractor choices",
-        "A: Changes in cue sensitivity on 48 original prompts for seven head interventions. "
-        "B: Counts of distractor choices out of 48 decisions per betting card, "
-        "with unedited weights and after zeroing head 32.0 at the final prompt position.",
-    )
-    el.append(_text(15, 32, "A. Clue-head interventions", 23, INK, weight=700))
-    el.append(_text(15, 57, "48 original clue prompts", 17, MUTED))
-    el.append(_text(581, 32, "B. Betting distractor choices", 23, INK, weight=700))
-    el.append(_line(556, 12, 556, 351, RULE))
+def _finish(elements):
+    return "\n".join([*elements, "</svg>", ""])
 
-    # Adapt the original horizontal ΔD bars and retain all seven conditions.
-    res = data["exp2a"]["res"]
-    baseline = res["00_clean"]["D"]
-    bars = [
-        ("Early four doubled", "10_E_2x", TEAL),
-        ("Late four doubled", "01_L_2x", SLATE),
-        ("All eight doubled", "11_EL_2x", BLUE),
-        ("Early doubled, late held fixed", "10_clamp_L_to_00", TEAL),
-        ("All doubled at fixed inputs", "11_frozen_2x", SLATE),
-        ("Add one unedited copy", "11_add_clean_copy", SLATE),
-        ("Copy late outputs", "00_clamp_L_to_10", SLATE),
+
+def _number(x, decimals=2):
+    return f"{x:+.{decimals}f}".replace("-", "−") if x else "0"
+
+
+def _answer_line(el, left, right, start, end, ink, dashed=False):
+    """Connect named endpoints as in the month-swap study's answerLine."""
+    el += [
+        _line(left, start, right, end, "white", 8),
+        _line(left, start, right, end, ink, 3.5, "9,6" if dashed else None),
+        _circle(left, start, 5, ink),
+        _rect(right - 5, end - 5, 10, 10, ink),
     ]
-    lx0, lx1 = 263.0, 490.0
 
-    def bx(value):
-        return lx0 + value / 3.25 * (lx1 - lx0)
 
-    for tick in (0, 1, 2, 3):
-        x = bx(tick)
-        el.append(_line(x, 78, x, 286, ZERO if tick == 0 else GRID, 1.5 if tick == 0 else 1.0))
-        el.append(_text(x, 306, str(tick), 16, MUTED, "middle"))
-    for i, (label, arm, color) in enumerate(bars):
-        y = 92 + i * 29
-        value = res[arm]["D"] - baseline
-        x_end = bx(value)
-        el.append(_text(lx0 - 12, y + 5, label, 17, INK, "end"))
-        el.append(_rect(lx0, y - 7, x_end - lx0, 14, color, rx=1.5))
-        el.append(_text(x_end + 7, y + 5, f"{value:+.2f}", 16, INK, weight=700))
-    el.append(_text((lx0 + lx1) / 2, 329, "Change in cue sensitivity ΔD (nats)", 17, MUTED, "middle"))
-    el.append(_text(15, 350, "Fixed inputs use unedited head outputs before projection.", 16, MUTED))
-    el.append(_text(15, 369, "Copy takes late outputs from the early-only doubling run.", 16, MUTED))
-
-    # Keep the original grouped clean/ablated bars and label true zero counts.
-    mb = data["multiboard_bets"]["qwen3-4b"]["full"]
-    cards = (
-        ("Food (Fish)", "food"),
-        ("Animals (Bird)", "animals"),
-        ("Countries (Brazil)", "countries"),
-        ("Elements (Silver)", "elements"),
+def movies_svg(data):
+    """Adapt the paired answer-line plot, with bars for the normalized probabilities."""
+    el = _svg_open(
+        960,
+        328,
+        "Five leading films for cowboy, pixar, rescue",
+        "Toy Story moves from second to first, overtaking Titanic. Finding Nemo ranks fifth, then fourth.",
     )
-    arms = (("clean", RUST), ("delete_L32H0", BLUE))
-    rx0, rx1 = 748.0, 1075.0
+    cells = {r["cell"]: r["name"] for r in read("scores", 768) if clues.key(r) == ("1", "early", "0")}
+    names = [cells[c] for c in clues.CELLS]
+    colors = {"Toy Story": BLUE, "Titanic": RUST, "Finding Nemo": TEAL}
+    ranks = []
+    for offset, (label, arm) in zip(
+        (0, 572), (("Before", "unedited"), ("Eight heads doubled", "doubled")), strict=True
+    ):
+        row = next(r for r in data["archived"]["names"][arm]["rows"] if clues.key(r) == ("1", "early", "0"))
+        ranked = sorted(zip(names, row["p"], strict=True), key=lambda p: -p[1])[:5]
+        assert ranked[0][0] == row["top"]
+        el += [
+            _text(offset + 8, 30, label, 25, INK, weight=700),
+            _line(offset + 8, 48, offset + 381, 48, RULE),
+        ]
+        ranks.append({})
+        for i, (name, p) in enumerate(ranked):
+            y = 82 + 48 * i
+            ink = colors.get(name, SLATE)
+            ranks[-1][name] = y
+            el += [
+                _text(offset + 8, y + 7, str(i + 1), 19, MUTED),
+                _text(offset + 35, y + 7, name, 20, ink, weight=700 if name in colors else 400),
+                _rect(offset + 192, y - 8, 119, 16, GRID),
+                _rect(offset + 192, y - 8, 119 * p, 16, ink),
+                _text(offset + 381, y + 7, f"{p:.1%}", 19, ink, "end", 700),
+            ]
+    for name, ink in colors.items():
+        _answer_line(el, 402, 558, ranks[0][name], ranks[1][name], ink, name == "Finding Nemo")
+    el.append(
+        _text(8, 320, "Share of probability across all 16 films. Each bar runs from 0 to 100%.", 18, MUTED)
+    )
+    return _finish(el)
 
-    def dx(count):
-        return rx0 + count / 30 * (rx1 - rx0)
 
-    el.append(_rect(582, 46, 15, 11, RUST, rx=1.5))
-    el.append(_text(605, 57, "Unedited", 17, MUTED))
-    el.append(_rect(708, 46, 15, 11, BLUE, rx=1.5))
-    el.append(_text(731, 57, "Head 32.0 zeroed", 17, MUTED))
-    for tick in (0, 10, 20, 30):
-        x = dx(tick)
-        el.append(_line(x, 78, x, 286, ZERO if tick == 0 else GRID, 1.5 if tick == 0 else 1.0))
-        el.append(_text(x, 306, str(tick), 16, MUTED, "middle"))
-    for i, (label, slug) in enumerate(cards):
-        y = 103 + i * 51
-        el.append(_text(rx0 - 12, y + 5, label, 17, INK, "end"))
-        for (arm, color), offset in zip(arms, (-9, 9)):
-            count = mb[slug][arm]["dist"]
-            x_end = dx(count)
-            if count:
-                el.append(_rect(rx0, y + offset - 6, x_end - rx0, 12, color, rx=1.5))
-            el.append(_text(x_end + 7, y + offset + 5, str(count), 16, color, weight=700))
-    el.append(_text((rx0 + rx1) / 2, 329, "Distractor choices out of 48", 17, MUTED, "middle"))
+def _matrix(el, x, y, heading, columns, rowlabels, values, fmt, highlight):
+    """Adapt Chameleon Active Design's two-by-two task example to a score matrix."""
+    cell_w, cell_h = 153, 53
+    el += [
+        _text(x - 147, y - 60, heading, 23, INK, weight=700),
+        _rect(x, y, 2 * cell_w, 2 * cell_h, "#f6f9fc", RULE),
+        _line(x, y + cell_h, x + 2 * cell_w, y + cell_h, RULE),
+        _line(x + cell_w, y, x + cell_w, y + 2 * cell_h, RULE),
+    ]
+    for col, name in enumerate(columns):
+        el.append(_text(x + (col + 0.5) * cell_w, y - 15, name, 19, INK, "middle", 700))
+    for i, label in enumerate(rowlabels):
+        top = y + i * cell_h
+        el.append(_text(x - 14, top + 34, label, 20, INK, "end"))
+        for j, v in enumerate(values[i]):
+            left = x + j * cell_w
+            active = highlight(i, j)
+            if active:
+                el.append(_rect(left + 3, top + 3, cell_w - 6, cell_h - 6, "#e9f0ff", BLUE, 2))
+            el.append(
+                _text(
+                    left + cell_w / 2,
+                    top + 35,
+                    fmt(v),
+                    22,
+                    BLUE if active else SLATE,
+                    "middle",
+                    700 if active else 400,
+                )
+            )
 
-    el.append("</svg>")
-    return "\n".join(el) + "\n"
+
+def assignments_svg(data):
+    el = _svg_open(
+        960,
+        272,
+        "Read either diagonal of the same prediction matrix",
+        "Rows are predictions on cowboy and clownfish. The target diagonal has lower log loss than the swapped diagonal.",
+    )
+    rows = extensions.keyed(data["archived"]["names"]["unedited"]["rows"])
+    pair = [rows["1", "early", s] for s in ("0", "1")]
+    values = [[-audit.log_softmax_at(r["z"], r[k]) for k in ("ti", "ri")] for r in pair]
+    values[1].reverse()
+    for i, (x, title) in enumerate(((156, "A    Intended answers"), (650, "B    Exchanged answers"))):
+        _matrix(
+            el,
+            x,
+            94,
+            title,
+            [r["target"] for r in pair],
+            ("cowboy", "clownfish"),
+            values,
+            lambda v: f"{v:.3f}",
+            lambda row, col, offset=i: abs(col - row) == offset,
+        )
+        chosen = [values[0][i], values[1][1 - i]]
+        el.append(
+            _text(
+                x + 75,
+                244,
+                f"({chosen[0]:.3f} + {chosen[1]:.3f}) / 2  ≈  {mean(chosen):.3f} nats",
+                20,
+                INK,
+                "middle",
+                700,
+            )
+        )
+    el.append(_line(481, 12, 481, 257, GRID, 2))
+    return _finish(el)
+
+
+def mechanisms_svg(data):
+    """Read the same two runs by row before exchanging the late vectors."""
+    el = _svg_open(
+        960,
+        366,
+        "Patching four late heads in the same Qwen3-4B prompts",
+        "Hold the late gain at one. Patching late vectors from the early-doubled run into the clean run adds 0.519 nats. The reverse removes 0.517.",
+    )
+    scores = data["exp2a"]["res"]
+    base = scores["00_clean"]["D"]
+    for x, title in ((10, "Donor gain"), (244, "Recipient gain"), (471, "Change in D  ·  nats")):
+        el.append(_text(x, 27, title, 21, INK, weight=700))
+    conditions = [("00_clean", "10_E_2x"), ("00_clamp_L_to_10", "10_clamp_L_to_00")]
+    # Same endpoints as the answer-line comparison. The crossed lines are donor assignments.
+    for group, y0 in enumerate((90, 253)):
+        el.append(_line(8, y0 - 41, 952, y0 - 41, RULE))
+        for idx in (0, 1):
+            key = conditions[group][idx]
+            early = f"{idx + 1}×"
+            y = y0 + idx * 58
+            ink = TEAL if idx else SLATE
+            source_ink = TEAL if idx ^ group else SLATE
+            _answer_line(el, 85, 232, y0 + 58 * (idx ^ group), y, source_ink, source_ink == SLATE)
+            el.extend(
+                [
+                    _text(52, y + 8, f"{idx + 1}×", 24, ink, "end", 700),
+                    _text(256, y + 8, early, 24, ink, weight=700),
+                ]
+            )
+            value = scores[key]["D"] - base
+            el += [
+                _rect(470, y - 11, 383, 22, "#edf2f7"),
+                _rect(470, y - 11, 383 * value / 3, 22, BLUE if group else INK),
+                _text(940, y + 8, _number(value, 3) if value else "0.000", 22, INK, "end", 700),
+            ]
+        el.append(
+            _text(12, y0 + 99, "Exchange late vectors" if group else "Keep each run’s own vectors", 18, SLATE)
+        )
+    return _finish(el)
+
+
+def topic_effects(arms):
+    """Compute within-board contrasts using each board's own unedited baseline."""
+    controls = [k for k in arms if k.startswith("ctrl_")]
+    if len(controls) != 19:
+        raise ValueError("Expected nineteen comparison groups")
+    for topic in extensions.OOD_TOPICS:
+        rows = {key: [r for r in arm["rows"] if r["topic"] == topic] for key, arm in arms.items()}
+        if any(len(rs) != 16 for rs in rows.values()):
+            raise ValueError(f"Missing observations on {topic}")
+        margin = {key: mean(r["margin"] for r in rs) for key, rs in rows.items()}
+        baseline = margin["unedited"]
+        hits = sum(int(r["hit"]) for r in rows["doubled"]) - sum(int(r["hit"]) for r in rows["unedited"])
+        yield topic, margin["doubled"] - baseline, [margin[k] - baseline for k in controls], hits
+
+
+def boards_svg(data):
+    """Use the controls strip's zero lines and marks for six board-level comparisons."""
+    el = _svg_open(
+        1024,
+        431,
+        "Changes in raw cue margin and correct answers, board by board",
+        "On every board in both models the selected group's raw margin change exceeds the best control. Correct answers can rise or fall.",
+    )
+    el += [
+        _rect(16, 14, 13, 13, BLUE),
+        _text(39, 28, "Selected eight", 19, INK),
+        _circle(201, 21, 6, SLATE),
+        _text(216, 28, "Best of 19 controls on this board", 19, INK),
+        _line(539, 20, 575, 20, SLATE, 2, "5,4"),
+        _text(587, 28, "No change", 19, INK),
+        _text(1009, 28, "16 prompts per board", 19, INK, "end"),
+    ]
+    for x, model, key in ((152, "Qwen3-4B", "exp3a"), (601, "Qwen3-1.7B", "exp3b")):
+        el += [
+            _text(x, 73, model, 24, INK, weight=700),
+            _text(x + 293, 73, "ΔD", 19, SLATE, "end"),
+            _text(x + 395, 73, "Δ hits", 19, SLATE, "end"),
+            _line(x - 12, 85, x + 408, 85, RULE),
+        ]
+
+        def sx(v, origin=x):
+            if not 0 <= v <= 4:
+                raise ValueError(f"Displayed margin {v} outside [0,4]")
+            return origin + v * 58
+
+        for tick in range(5):
+            xx = sx(tick)
+            el += [
+                _line(xx, 92, xx, 375, SLATE if tick == 0 else GRID, 1.5, "6,5" if not tick else None),
+                _text(xx, 407, str(tick), 18, MUTED, "middle"),
+            ]
+        el.append(_text(x + 260, 407, "nats", 18, MUTED))
+        for idx, (topic, change, comparisons, hits) in enumerate(topic_effects(data[key]["res"])):
+            y = 115 + 47 * idx
+            if key == "exp3a":
+                el.append(_text(6, y + 7, topic.title(), 19, INK))
+            # Offset the two markers vertically, so the two smallest gaps remain visible.
+            xx, xc = sx(change), sx(max(comparisons))
+            el.extend(
+                [
+                    _line(xc, y + 6, xx, y - 6, RULE, 2.5),
+                    _circle(xc, y + 6, 5, SLATE),
+                    _rect(xx - 6, y - 12, 12, 12, BLUE),
+                    _text(x + 308, y + 7, _number(change), 19, BLUE, "end", 700),
+                    _text(
+                        x + 383,
+                        y + 7,
+                        _number(hits, 0),
+                        21,
+                        RUST if hits < 0 else TEAL if hits else MUTED,
+                        "end",
+                        700,
+                    ),
+                ]
+            )
+    return _finish(el)
+
+
+def betting_svg(data):
+    """Show the same held-out Food pair in the two conditions."""
+    pairs = bets.validation()
+    a, b = next((a, b) for a, b in pairs if tuple(a[k] for k in bets.KEYS) == ("1", "1", "points", "Pizza"))
+    el = _svg_open(
+        960,
+        266,
+        "One Food pair before and after deleting head 32.0",
+        "Fish twice becomes Pizza twice. With either mapping of choices to rules, mean payout rises from 1.55 to 2.85.",
+    )
+    for x, arm, title in ((156, "top", "A    Unedited"), (650, "target_1", "B    Head 32.0 zeroed")):
+        labels = [a[arm], b[arm]]
+        values = [[bets.payout(a["favourite"], name, w) / 100 for w in (0, 3)] for name in labels]
+        _matrix(
+            el,
+            x,
+            94,
+            title,
+            ("Miss pays 0", "Miss pays 3"),
+            [f"Bet {i + 1}   {name}" for i, name in enumerate(labels)],
+            values,
+            lambda v: f"{v:.2f}",
+            lambda row, col: col == row,
+        )
+        payoff = mean([values[0][0], values[1][1]])
+        if payoff != mean([values[1][0], values[0][1]]):
+            raise ValueError("Example no longer has equal payoffs under both assignments")
+        el.append(_text(x + 75, 241, f"Either assignment pays {payoff:.2f} per bet", 20, INK, "middle", 700))
+    el.append(_line(481, 12, 481, 257, GRID, 2))
+    return _finish(el)
+
+
+RENDERERS = {
+    "movies": movies_svg,
+    "assignments": assignments_svg,
+    "mechanisms": mechanisms_svg,
+    "boards": boards_svg,
+    "calibration": calibration_svg,
+    "betting": betting_svg,
+    "controls_ood": controls_ood_svg,
+}
+
+
+def render(data):
+    return {f"{name}.svg": draw(data) for name, draw in RENDERERS.items()}
 
 
 def generate_all(data=None):
-    d = extensions.summary_data() if data is None else data
-    out = {
-        "calibration.svg": calibration_svg(d),
-        "controls_ood.svg": controls_ood_svg(d),
-        "mechanisms.svg": mechanisms_svg(d),
-    }
-    paper = ROOT / "paper"
+    out = render(extensions.summary_data() if data is None else data)
     for name, content in out.items():
-        (paper / name).write_text(content, encoding="utf-8")
+        (ROOT / "paper" / name).write_text(content, encoding="utf-8")
     return out
 
 
 if __name__ == "__main__":
-    generate_all()
-    print("Generated paper/calibration.svg, paper/controls_ood.svg, paper/mechanisms.svg")
+    print("Generated", ", ".join(generate_all()))

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 266" width="960" height="266" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<title id="title">One Food pair before and after deleting head 32.0</title>
+<desc id="desc">Fish twice becomes Pizza twice. With either mapping of choices to rules, mean payout rises from 1.55 to 2.85.</desc>
+<rect width="960" height="266" fill="#ffffff"/>
+<text x="9.0" y="34.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">A    Unedited</text>
+<rect x="156.0" y="94.0" width="306.0" height="106.0" fill="#f6f9fc" stroke="#a9bdcc" stroke-width="1.0"/>
+<line x1="156.0" y1="147.0" x2="462.0" y2="147.0" stroke="#a9bdcc" stroke-width="1.0"/>
+<line x1="309.0" y1="94.0" x2="309.0" y2="200.0" stroke="#a9bdcc" stroke-width="1.0"/>
+<text x="232.5" y="79.0" text-anchor="middle" font-size="19" fill="#10283f" font-weight="700">Miss pays 0</text>
+<text x="385.5" y="79.0" text-anchor="middle" font-size="19" fill="#10283f" font-weight="700">Miss pays 3</text>
+<text x="142.0" y="128.0" text-anchor="end" font-size="20" fill="#10283f">Bet 1   Fish</text>
+<rect x="159.0" y="97.0" width="147.0" height="47.0" fill="#e9f0ff" stroke="#1d4ed8" stroke-width="2.0"/>
+<text x="232.5" y="129.0" text-anchor="middle" font-size="22" fill="#1d4ed8" font-weight="700">0.08</text>
+<text x="385.5" y="129.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">3.02</text>
+<text x="142.0" y="181.0" text-anchor="end" font-size="20" fill="#10283f">Bet 2   Fish</text>
+<text x="232.5" y="182.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0.08</text>
+<rect x="312.0" y="150.0" width="147.0" height="47.0" fill="#e9f0ff" stroke="#1d4ed8" stroke-width="2.0"/>
+<text x="385.5" y="182.0" text-anchor="middle" font-size="22" fill="#1d4ed8" font-weight="700">3.02</text>
+<text x="231.0" y="241.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">Either assignment pays 1.55 per bet</text>
+<text x="503.0" y="34.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">B    Head 32.0 zeroed</text>
+<rect x="650.0" y="94.0" width="306.0" height="106.0" fill="#f6f9fc" stroke="#a9bdcc" stroke-width="1.0"/>
+<line x1="650.0" y1="147.0" x2="956.0" y2="147.0" stroke="#a9bdcc" stroke-width="1.0"/>
+<line x1="803.0" y1="94.0" x2="803.0" y2="200.0" stroke="#a9bdcc" stroke-width="1.0"/>
+<text x="726.5" y="79.0" text-anchor="middle" font-size="19" fill="#10283f" font-weight="700">Miss pays 0</text>
+<text x="879.5" y="79.0" text-anchor="middle" font-size="19" fill="#10283f" font-weight="700">Miss pays 3</text>
+<text x="636.0" y="128.0" text-anchor="end" font-size="20" fill="#10283f">Bet 1   Pizza</text>
+<rect x="653.0" y="97.0" width="147.0" height="47.0" fill="#e9f0ff" stroke="#1d4ed8" stroke-width="2.0"/>
+<text x="726.5" y="129.0" text-anchor="middle" font-size="22" fill="#1d4ed8" font-weight="700">2.16</text>
+<text x="879.5" y="129.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">3.54</text>
+<text x="636.0" y="181.0" text-anchor="end" font-size="20" fill="#10283f">Bet 2   Pizza</text>
+<text x="726.5" y="182.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">2.16</text>
+<rect x="806.0" y="150.0" width="147.0" height="47.0" fill="#e9f0ff" stroke="#1d4ed8" stroke-width="2.0"/>
+<text x="879.5" y="182.0" text-anchor="middle" font-size="22" fill="#1d4ed8" font-weight="700">3.54</text>
+<text x="725.0" y="241.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">Either assignment pays 2.85 per bet</text>
+<line x1="481.0" y1="12.0" x2="481.0" y2="257.0" stroke="#dbe4ed" stroke-width="2.0"/>
+</svg>
