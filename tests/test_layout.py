@@ -11,18 +11,33 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = False
 FROZEN = {
+    "data/bet_scores.csv": "7c7b8322f1f4247d5778315d5155db583924082343102b6c32b382d6dc7022cb",
     "data/bets.csv": "b4de1c0e1aefc995574b8f56c25ae731c6a36b91e97d2e45e275ae7b9bdb0fff",
     "data/clues.csv": "7252a3727f7764c52bb3dc54d019d4935a53ce2450ae839fc1f1888529b20315",
     "data/controls.csv": "c64f1ff0b77ada131b5455751fdf681cdca94fd238f9b7ccbfec1071137007a2",
+    "data/controls_16way.csv": "02d5a1e71cee46ec8ec7f5201fc73a6eee2e2b41ae3cec66b478f745810f1e32",
+    "data/design.json": "85ffb0a860129124fcccb7a6da5caca14763878227f03a67d6cc2facf1625776",
+    "data/head_anatomy.csv": "8860d9cee16771494cd43208189abdf0e2b380f5c4f26e5dcff8ce56082146c7",
     "data/letters.csv": "05c49344e824b69ce586aad4c4a07d24236655835e4cea52ee922b057e8a5cd8",
+    "data/mechanisms_scores.csv": "2f0993556fd5f912c3c232837612c72a4afa335bd7ad726ab6c0e50d810c77d4",
+    "data/multiboard_bets.csv": "45ce45ba0fb688203a28e33fe96d2a7fa6e4efa6accdccca59297dc46b7c47a7",
+    "data/ood_clues.csv": "5801b6d41b50f6599958b128e0e34e59498e6d1a516dad1200413522458a6e2e",
+    "data/ood_scores_17b.csv": "c7bb73f25b6263526d0136b82e9ae5b2f76d5ef9481547e525328e5f2327c126",
+    "data/ood_scores_4b.csv": "cd9e0891629b445b207a7bab641bfdcb0257d936e7884a20083c1aa86c832727",
+    "data/qwen17b_discovery.csv": "c11d9d25e8c8afdb3c576c528c9dbdac8521105042a37f499d9fa4ab2b291a8f",
     "data/readouts.csv": "009daddce8bbe9add6089711e775236fbec89403e1e4d3e2c423461a90ad92fa",
     "data/scores.csv": "00e779118f222cc1ef89ea0ee43cf984b036ec57f432d59057575850230827e9",
     "data/screen.csv": "4beadf59f6fcccbc5dcf34dd340ba58cb7fb4cf8d4e779ac414527062ea723ba",
     "data/speaker.csv": "7bb8b66a975c0ee22ee297b07b31c297baf9028515b98b2593c1316e3303536b",
+    "paper/calibration.svg": "608ce600b564118a3cbd78f537bb2fca4b4726e26cc13f713968ed9b7e906ab3",
+    "paper/controls_ood.svg": "54a63147e706dc498db1fedd175438fb20ab89f01b3e5367fe4fa4cd39645c79",
     "paper/gain.svg": "b2c568256330818b5f0d39e5e2fb51f7f79135bd63d4757c4db7774c920a1db3",
-    "paper/report.pdf": "c75d73f625ae81d4d1df0a9643d3bc78660cad9026b19cc01c6272419927739d",
-    "paper/report.tex": "1d9c5f35cbfbc97db7ee96670e6f12835378b917493d96306d3d7b62d7dbffa1",
+    "paper/mechanisms.svg": "29439caec1fcbe6786c5f4f0b824020d5ce008e53b63c41b798dd492452c60d4",
+    "paper/report.pdf": "7d82fe1011511339929b3d216b10960923ea9c2bc72cf184c21577f1fa61157e",
+    "paper/report.tex": "f58840ef985a47a53730d59a7a40717c005683e70468ef9ec1a142e7edc644e6",
     "paper/runner-up.svg": "9cc0ba5f606d7a053cdf2723b50475a4c7bde3cad43d5d9c6b4046a5bfdcde09",
+    "paper/supplement.pdf": "df7b806960a46baceb93c07dd1d2316576dca5e37fda0a298c51971573a6e9b6",
+    "paper/supplement.tex": "3b0d7e266de40c65553aab32abca8f10d362b3c75e689050ff918918bd7c91fb",
 }
 REQUIRED = set(FROZEN) | {
     ".github/dependabot.yml",
@@ -39,8 +54,11 @@ REQUIRED = set(FROZEN) | {
     "tests/test_layout.py",
     "tests/test_paper.py",
     "analysis/__init__.py",
+    "analysis/audit.py",
     "analysis/clues.py",
     "analysis/bets.py",
+    "analysis/extensions.py",
+    "analysis/figures.py",
     "analysis/export.py",
 }
 

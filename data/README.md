@@ -4,41 +4,71 @@
 
 Start with [the Movies row](clues.csv?plain=1#L6). The key is `pair=1, order=early, side=0`. In [the sixteen scores](scores.csv?plain=1#L66-L81), subtract Finding Nemo's score from each film's. Toy Story leads Nemo by 1.000 nat before the edit and 3.125 after. Titanic leads Nemo by 1.375 and 1.500. Toy Story overtakes Titanic.
 
-## What the files contain
+The [main paper](../paper/report.pdf) has tables 1–5. The [supplement](../paper/supplement.pdf) has tables S1–S16. Head indices start at zero. For example, `32.0` means layer 32, head 0. [design.json](design.json) records the model revisions, board definitions, selected heads, controls, measurements and file hashes.
 
-| Paper | File | Unit of observation |
+## Reading the measurements
+
+Within each clue dataset, join on `pair, order, side`. A pair number identifies a roll. Each roll has two orders, and each order has two sides. The answers swap roles across sides. In the long score files, include `name` in the key. Each intervention column gives the log probability of the whole answer, including a leading space and turn end. Normalize over the sixteen candidates before computing log loss. For letters, compare logits within the same map.
+
+A **rival win** puts the target ahead of its paired rival. A **board hit** puts it first among all sixteen names. The paper's **D** averages the two target-over-rival log odds in a pair. Its value is twice the log-loss advantage of the actual assignment over a fair reassignment. We average losses and margins within topics, then weight topics equally. Counts pool individual prompts. The two Countries grids in the original evaluation form one topic.
+
+### Original predictions and bets
+
+The first eight CSVs are unchanged from [v1.0.0](https://github.com/wcook04/pairwise-accuracy/tree/v1.0.0/data). The ninth adds the sixteen bare-name scores for five conditions on the 144 held-out Food decisions from the same [experiment archive](https://github.com/wcook04/chameleon-active-design/tree/v0.1.1).
+
+| File | Each row contains | Tables |
 | --- | --- | --- |
-| Tables 1–3, Figure 1 | [clues.csv](clues.csv) | One prompt per row. The three name columns are greedy replies. The word columns are separate public clue requests, greedy and two fixed seeds. |
-| Tables 1–3, 5, Figures 1–2 | [scores.csv](scores.csv) | One of sixteen candidate names per prompt. Each score is a natural log probability of the whole name with leading space and turn end. |
-| Table 2, Figure 2 | [controls.csv](controls.csv) | One matched group of eight heads per row. Each roll column gives cue sensitivity averaged over its two orders. Head indices are written as block.head. |
-| Tables 4–5 | [letters.csv](letters.csv) | One assignment of letters to cells for a prompt and setting. The sixteen logits are already mapped back into grid order. |
-| Table 6 | [speaker.csv](speaker.csv) | One informed speaker draw. Includes blocked proposals, the first ruling and the word shown to players. Blank retries were unused. |
-| Tables 7, 10 | [bets.csv](bets.csv) | One decision per row. Two rows share a grid order, table order, reward frame and favourite. Only held-out rows have intervention results. Table 7 works through one example using the stated ticket counts. |
-| Table 8 | [readouts.csv](readouts.csv) | One prompt with predictions at five depths. Reader columns apply to switch pairs. The three-name output projection applies to the main prompts. The shown prompts include expected totals. |
-| Table 9 | [screen.csv](screen.csv) | One of 224 heads. Mean first-token log odds change and positive count over 144 screening decisions, plus control indices for the three selected heads. |
+| [clues.csv](clues.csv) | One of 48 clue histories, greedy private answers and separate public clue requests under greedy decoding and two seeds | 1–3, S1–S2 |
+| [scores.csv](scores.csv) | One candidate per history, scored with the selected heads unchanged, doubled or zeroed | 1–3, S1–S2, S5–S6, S16 |
+| [controls.csv](controls.csv) | One of 19 matched head groups and its two-name margin per roll, averaged over orders | S1 |
+| [letters.csv](letters.csv) | One history, setting and letter assignment. Logits are mapped back to grid cells | 2–3, S4–S6 |
+| [speaker.csv](speaker.csv) | An informed speaker's proposals, ruling and final clue. Unused retries are blank | S11 |
+| [bets.csv](bets.csv) | One Food decision, payoffs and choices. Intervention columns are populated for the 144 validation decisions | 4–5 |
+| [readouts.csv](readouts.csv) | A Food prompt and readouts from five layers. The linear reader and output projection use different subsets | S12 |
+| [screen.csv](screen.csv) | One of 224 heads screened on 144 discovery decisions, with matched indices for the selected three | S13 |
+| [bet_scores.csv](bet_scores.csv) | One validation decision and intervention, with scores for all sixteen bare names | S6, S16 |
 
-### Clues
+For the Food example, group the validation rows by `grid, table, frame, favourite`. The two values of `wrong_pay` are 0 and 3. Compare the unedited choice (`top`) with `target_1` (zero head 32.0), `control_1` (zero 32.22) or `clean_without_fish` (remove Fish from the ranking). The [payout calculation](../analysis/bets.py) works in hundredths.
 
-Join on `pair, order, side`. The two sides exchange the target and rival. Early and late tell you where the changing clue appeared. Counts pool prompts. Averages give each of five topics equal weight. The two Countries boards share a topic. A tie for a letter goes to the first cell in grid order for the hit count, or receives fractional credit for the split score. One zeroed greedy reply differs from the highest-scoring name. Both answers are wrong.
+### Additional experiments
 
-The selected heads in block.head notation are `23.26 35.25 21.19 29.6 22.11 29.11 30.5 24.29`. Control groups were scored only on the designated names. The original collection stopped during a separate knockout after all primary settings and controls had been saved. Its final restoration log is missing. [Coverage and exclusions](https://github.com/wcook04/chameleon-active-design/blob/v0.1.1/results/day_run/README.md#what-survived).
+The original runs used PyTorch 2.15. The additional experiments used PyTorch 2.8.0 and Transformers 4.57.6 with bfloat16 on Apple MPS. Compare each change with the unedited scores from the same run. The 4B repeat of the original prompts in `controls_16way.csv` supplies that baseline for the activation experiments.
 
-### Bets
+| File | Each row contains | Tables |
+| --- | --- | --- |
+| [controls_16way.csv](controls_16way.csv) | One of sixteen names per original prompt, scored under the selected group, 19 matched groups and additional controls | 2–3, S3, S6, S9–S10 |
+| [mechanisms_scores.csv](mechanisms_scores.csv) | One candidate per original prompt across single-head edits, early and late groups, addition and replacement of activations | 3, S9–S10 |
+| [head_anatomy.csv](head_anatomy.csv) | Head readouts, speaker probabilities or a betting probe, as defined below | S10, S14 |
+| [ood_clues.csv](ood_clues.csv) | One of 96 prompts on six new boards. The file names use `ood` for this evaluation | 2–3, S6–S8 |
+| [ood_scores_4b.csv](ood_scores_4b.csv) | A candidate on one new prompt across the 4B conditions | 2–3, S6–S8 |
+| [ood_scores_17b.csv](ood_scores_17b.csv) | The corresponding candidate and prompt for 1.7B, with that model's own heads and controls | 2–3, S6–S8 |
+| [qwen17b_discovery.csv](qwen17b_discovery.csv) | A selected clue head and change in D, the selected betting head and screening margin change, or first-token projections for three names | Section S1, Table S15 |
+| [multiboard_bets.csv](multiboard_bets.csv) | One model, format, card, layout, favourite, rule and intervention. Scores start with `s_A, s_D, s_B` (D is the distractor), then the other names in board order. The three-option format leaves those thirteen cells blank | S14–S15 |
 
-Use `split=validation` for the intervention results. Compare `top` with `target_1` (delete block 32 head 0), `control_1` (delete head 22 in that block) and `clean_without_fish` (ignore Fish in the original ranking). Joint edits use all three heads. Transfers take their outputs from the same decision with Pizza and Cake rows exchanged. A miss pays either zero or three. The 54-ticket favourite earns four on a hit, the 18-ticket alternative seven, and each of fourteen two-ticket items four. All payouts are expectations per bet.
+The two betting score files use natural log probabilities of complete names without a leading space, including turn end. In `multiboard_bets.csv` group by `model, mode, card, grid, table, favourite, arm` to compare the two values of `wrong_pay`.
+
+In `head_anatomy.csv`, the meaning of each column depends on `kind`. Direct logit attribution (DLA) projects a head's contribution onto a token while holding the final normalization scale fixed. It differs from the effect of deleting the head.
+
+| Kind | Values in column order | Attention columns |
+| --- | --- | --- |
+| `clue_head` | Mean first-token DLA for target, rival, target minus rival and the highest-scoring other name across 48 histories. The speaker columns give secret-token DLA and attention over 12 contexts | Target, rival, changed clue, fixed clues, all grid items |
+| `speaker_arm` | Mean probability of a secret's initial token across variants, mean log probability of the first token of the space-prefixed secret and count of top tokens matching a secret word | Unused |
+| `bet_L32H0` | DLA for A, D and B on one layout at zero miss payout. For example, D gets +7.248 on Food and +0.046 on Elements in `ADB_ADB` | D on the grid and in the payout table. The note lists the three most attended tokens |
+
+**Two corrections before release.** The preliminary 4B attribution calculation used the residual after final normalization to set its scale. We reran 92 probe prompts using the residual entering that normalization. The preliminary `11_clamp_L_to_01` column also used a fully unedited donor. We replaced all 768 scores using a donor with ordinary early gain and doubled late gain, capturing the late vectors before their local gain. The recipient doubles both groups. The measurements download includes `corrections.json` with hashes, checks and the fields replaced.
 
 ## Verification
 
-From the repository root, run
+Run these commands at the repository root with Python 3.11 or later. They require only the standard library.
 
 ```sh
 python3 reproduce.py
 python3 -m unittest discover -s tests -v
 ```
 
-The first command recalculates nine sets of table rows and compares them with [the published values](../paper/evidence.tex). It checks the worked payout table directly in the [LaTeX source](../paper/report.tex). It reads saved predictions and head summaries. Training the readers, rescoring the model and regenerating the SVGs use the [experiment archive](https://github.com/wcook04/chameleon-active-design/blob/v0.1.1/REPRODUCE.md).
+The first command compares the regenerated [table values](../paper/evidence.tex) and three SVGs with the published copies. It checks the worked ticket example directly in [report.tex](../paper/report.tex), covering 21 tables in total. The tests check the release layout and hashes, including both original figures. In a Git clone, `python3 tests/test_layout.py --index` checks the staged files.
 
-To typeset a local copy, install Tectonic and the system Cairo library, then run
+To build both PDFs, install Tectonic, Cairo and CairoSVG. The first Tectonic run may download TeX resources.
 
 ```sh
 python3 -m venv .venv
@@ -47,19 +77,28 @@ python -m pip install CairoSVG==2.9.0
 python reproduce.py --pdf
 ```
 
-This writes `build/report.pdf` and leaves the published copy intact. Tectonic can fetch TeX resources on first use. With Homebrew Cairo on macOS, set `export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib"` if loading Cairo fails.
+This writes `build/report.pdf` and `build/supplement.pdf`. On macOS, if Cairo is installed by Homebrew and Python cannot find it, run `export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib"` first.
 
-## Source of the measurements
+## Regenerating the CSVs
 
-The inputs come from [the original release at 09961dc](https://github.com/wcook04/chameleon-active-design/tree/09961dcfd4f6ff22b923e0aefd3ebdb2766787aa). The short paper, its LaTeX source and both SVGs are unchanged. [Clue records](https://github.com/wcook04/chameleon-active-design/tree/v0.1.1/results/day_run/records/part_a) supply the first four CSVs. [Speaker and betting records](https://github.com/wcook04/chameleon-active-design/tree/v0.1.1/results/data) supply the other four. The betting decision CSV is copied verbatim. The remaining files retain the columns used here.
-
-To check the extraction itself, run the following in a virtual environment from the repository root. The first command downloads the source archive into a new directory under `build/`. This route needs NumPy and Git.
+Start with a fresh `build/archive` and export directories. In a Python 3.12 virtual environment, clone the pinned original experiments and recreate the first nine files.
 
 ```sh
 git clone --depth 1 --branch v0.1.1 https://github.com/wcook04/chameleon-active-design.git build/archive
 python -m pip install ./build/archive
-python3 analysis/export.py build/archive build/export
-for file in data/*.csv; do cmp "$file" "build/export/${file##*/}" || exit 1; done
+python analysis/export.py build/archive build/export
+for file in build/export/*.csv; do cmp "$file" "data/$(basename "$file")" || exit 1; done
 ```
 
-The export runs the archive's own Python analysis. The normal reproduction command has no dependency on the archive.
+Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.1.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.1.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
+
+```sh
+unzip -q build/pairwise-accuracy-protocol.zip -d build
+unzip -q build/pairwise-accuracy-measurements.zip -d build
+cmp data/design.json build/pairwise-accuracy-protocol/design.json
+python build/pairwise-accuracy-protocol/run.py --archive build/archive export \
+  --results build/measurements --archived-bets data/bets.csv --output build/extension
+for file in build/extension/*.csv; do cmp "$file" "data/$(basename "$file")" || exit 1; done
+```
+
+For new inference, use the README inside the protocol ZIP and its pinned environment. The runner requires Apple Silicon with MPS. Different hardware and library versions can change individual scores. The [earlier study](https://github.com/wcook04/chameleon-active-design/blob/v0.1.1/REPRODUCE.md) documents the original runs separately.

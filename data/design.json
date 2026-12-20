@@ -1,0 +1,1527 @@
+{
+  "schema_version": 1,
+  "study": "What Pairwise Accuracy Misses in a Language Model Intervention",
+  "archive": {
+    "repo": "https://github.com/wcook04/chameleon-active-design",
+    "tag": "v0.1.1",
+    "commit": "09961dcfd4f6ff22b923e0aefd3ebdb2766787aa",
+    "prompt_builder": "scripts/last_word/v3_common.py",
+    "original_clue_fixtures": "src/chameleon_active_design/last_word_design.py",
+    "archived_head_config": "results/data/head_circuit_parameters_qwen3_4b.json",
+    "matched_controls_fixture": "results/last_word/screen.json"
+  },
+  "datasets": {
+    "bet_scores.csv": {
+      "rows": 720,
+      "sha256": "7c7b8322f1f4247d5778315d5155db583924082343102b6c32b382d6dc7022cb",
+      "sources": [
+        "public archive results/data/rescue_layouts.json",
+        "public archive results/data/rescue_heads.json"
+      ]
+    },
+    "controls_16way.csv": {
+      "rows": 768,
+      "sha256": "02d5a1e71cee46ec8ec7f5201fc73a6eee2e2b41ae3cec66b478f745810f1e32",
+      "sources": [
+        "exp1_controls_knockouts.json"
+      ]
+    },
+    "mechanisms_scores.csv": {
+      "rows": 768,
+      "sha256": "2f0993556fd5f912c3c232837612c72a4afa335bd7ad726ab6c0e50d810c77d4",
+      "sources": [
+        "exp1_controls_knockouts.json",
+        "exp2a_clue_mechanisms.json"
+      ],
+      "incoming_sha256": "1bade07d3d6c9d372ad9164267ee6a8ddc4798d1f01ede385d89207d39505ecf"
+    },
+    "head_anatomy.csv": {
+      "rows": 28,
+      "sha256": "8860d9cee16771494cd43208189abdf0e2b380f5c4f26e5dcff8ce56082146c7",
+      "sources": [
+        "exp2a_clue_mechanisms.json",
+        "exp2b_bet_mechanisms.json"
+      ],
+      "incoming_sha256": "f6624e3added2a5e7179dace63fb51eeeade1809942acf1a12842ced632db232"
+    },
+    "multiboard_bets.csv": {
+      "rows": 1600,
+      "sha256": "45ce45ba0fb688203a28e33fe96d2a7fa6e4efa6accdccca59297dc46b7c47a7",
+      "sources": [
+        "exp2b_bet_mechanisms.json",
+        "exp3b_qwen17b_validation.json"
+      ]
+    },
+    "ood_clues.csv": {
+      "rows": 96,
+      "sha256": "5801b6d41b50f6599958b128e0e34e59498e6d1a516dad1200413522458a6e2e",
+      "sources": [
+        "exp3a_ood_clues_qwen4b.json"
+      ]
+    },
+    "ood_scores_4b.csv": {
+      "rows": 1536,
+      "sha256": "cd9e0891629b445b207a7bab641bfdcb0257d936e7884a20083c1aa86c832727",
+      "sources": [
+        "exp3a_ood_clues_qwen4b.json"
+      ]
+    },
+    "ood_scores_17b.csv": {
+      "rows": 1536,
+      "sha256": "c7bb73f25b6263526d0136b82e9ae5b2f76d5ef9481547e525328e5f2327c126",
+      "sources": [
+        "exp3b_qwen17b_validation.json"
+      ]
+    },
+    "qwen17b_discovery.csv": {
+      "rows": 13,
+      "sha256": "c11d9d25e8c8afdb3c576c528c9dbdac8521105042a37f499d9fa4ab2b291a8f",
+      "sources": [
+        "exp3b_qwen17b_validation.json"
+      ]
+    }
+  },
+  "run_artifact_sha256": {
+    "exp1_controls_knockouts.json": "e5cd2a14d026a810786b7d5d3dc1941deec58a64483a52c4272b3dbf0652bcab",
+    "exp2a_clue_mechanisms.json": "c41a9614fdb2a0086a67c2a947da86222a3226833808d59a479782f9ce92a6c2",
+    "exp2b_bet_mechanisms.json": "aca70a11fb3f2b3f673eeacc05088878fa1f1edd2b7857ff20db5da24b97c7a5",
+    "exp3a_ood_clues_qwen4b.json": "ea1a8e59d2c2e533e338566f6d4507f11878ceab4942a24d6d328cff594aee41",
+    "exp3b_qwen17b_validation.json": "4a27d0dfc524ad77568099eef05cc113bd93878f5bcbe53b7209101b87c562ea"
+  },
+  "checkpoints": {
+    "qwen3-4b": {
+      "repo": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "architecture": {
+        "layers": 36,
+        "attention_heads": 32
+      },
+      "download_etags": {
+        "config.json": "e49eccdc32f36da9c09cfa0e737084f9e0105e5e",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "417d038a63fa3de29cfde265caedae14d1a58d92",
+        "merges.txt": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+        "vocab.json": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "model.safetensors.index.json": "95c0a0059df040d75dc6c396b174382cf61d2f91",
+        "model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+        "model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+        "model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+        "generation_config.json": "20a8a9156fc8c3f25295ca067f61fdf120d517c5"
+      }
+    },
+    "qwen3-1.7b": {
+      "repo": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "architecture": {
+        "layers": 28,
+        "attention_heads": 16
+      },
+      "download_etags": {
+        "config.json": "044a86ecf7cb32238f3fae4184e55d354787edec",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "417d038a63fa3de29cfde265caedae14d1a58d92",
+        "merges.txt": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+        "vocab.json": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "model.safetensors.index.json": "986d7db875b47d21f68530f6baac038f1b297b39",
+        "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+        "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+        "generation_config.json": "20a8a9156fc8c3f25295ca067f61fdf120d517c5"
+      }
+    },
+    "etag_basis": "Hugging Face download records, verified against the local model files. Full weight shards and other listed inputs were hashed."
+  },
+  "environment": {
+    "runtime_record": {
+      "device": "mps",
+      "dtype": "bfloat16",
+      "attention_implementation": "sdpa",
+      "torch": "2.8.0",
+      "transformers": "4.57.6"
+    },
+    "interpreter_and_package_inspection": {
+      "python": "3.12.7",
+      "numpy": "2.2.5",
+      "safetensors": "0.7.0",
+      "tokenizers": "0.22.2",
+      "huggingface_hub": "0.36.2",
+      "macos": "15.6.1",
+      "architecture": "arm64"
+    },
+    "mps_allocator_environment": {
+      "PYTORCH_MPS_HIGH_WATERMARK_RATIO": "0.65",
+      "PYTORCH_MPS_LOW_WATERMARK_RATIO": "0.40"
+    }
+  },
+  "scoring": {
+    "unit": "Natural log probability of a complete candidate followed by the turn-end token.",
+    "turn_end_token": "<|im_end|>",
+    "chat_template": {
+      "role": "user",
+      "add_generation_prompt": true,
+      "enable_thinking": false
+    },
+    "clues": {
+      "candidate_leading_space": true,
+      "prefix_suffix": "Item:",
+      "candidate_count": 16,
+      "candidate_order": "Row-major board order.",
+      "include_grid": true
+    },
+    "live_bets": {
+      "candidate_leading_space": false,
+      "candidate_count": {
+        "full": 16,
+        "shown": 16,
+        "compact3": 3
+      }
+    },
+    "tree_scorer": "One uncached forward over a shared prompt prefix and independent masked candidate branches. Softmax and candidate accumulation use float64 on CPU.",
+    "ood_and_1_7b_bets": "Same tree with lm_head evaluated only at positions used to score candidate and turn-end tokens.",
+    "argmax_ties": "First candidate in score order.",
+    "ordering_notation": "Head IDs are layer.head with zero-based indices.",
+    "scope": {
+      "clue_weight_edit": "Multiply selected output-projection column blocks over all positions.",
+      "bet_head_deletion": "Zero selected pre-projection head outputs at the final prompt-prefix token only."
+    },
+    "turn_end_token_id": 151645
+  },
+  "checks": {
+    "original_tree_vs_sequential": {
+      "prompt": [
+        1,
+        "early",
+        0
+      ],
+      "candidates_checked": 3,
+      "max_abs_diff_nats_displayed": 2e-06,
+      "guard_nats": 0.15,
+      "coverage": "One original prompt and three candidates compared with sequential uncached scoring."
+    },
+    "sparse_tree_vs_full_tree": {
+      "tested": {
+        "qwen3-4b": "first OOD prompt",
+        "qwen3-1.7b": "first original prompt"
+      },
+      "max_abs_diff_nats": 0,
+      "guard_nats": 0.0001,
+      "coverage": "One prompt per checkpoint, with the same loaded model and runtime."
+    },
+    "restoration": {
+      "original_clues": {
+        "prompt_indexes": [
+          0,
+          4,
+          8
+        ],
+        "arms_including_baseline": 25,
+        "max_abs_diff_nats": 0.0
+      },
+      "ood_4b_clues": {
+        "prompt_indexes": [
+          0,
+          16,
+          48
+        ],
+        "arms_including_baseline": 27,
+        "max_abs_diff_nats": 0.0
+      },
+      "ood_17b_clues": {
+        "prompt_indexes": [
+          0,
+          16,
+          48
+        ],
+        "arms_including_baseline": 24,
+        "max_abs_diff_nats": 0.0
+      },
+      "guard_nats": 0.001,
+      "coverage": "Three sentinel prompts after each edited arm of the original clue controls and the two held-out clue evaluations."
+    },
+    "mechanistic_self_clamp": {
+      "prompts": 48,
+      "heads": "4B late group",
+      "max_abs_diff_nats": 0.0,
+      "condition": "00 donor into 00 recipient."
+    },
+    "same_gain_late_head_clamp_replay": {
+      "comparisons_at_zero_score_difference": [
+        "00 clean",
+        "01 natural",
+        "01 self-clamp",
+        "historical 11 recipient with 00 donor"
+      ],
+      "prompts": 48,
+      "scores": 768,
+      "changed_scores": 768,
+      "max_score_change": 1.2498568844698692
+    }
+  },
+  "clue_prompts": {
+    "key_columns": [
+      "pair",
+      "order",
+      "side"
+    ],
+    "array_iteration_order": [
+      "pair",
+      "side",
+      "order"
+    ],
+    "order_values": [
+      "early",
+      "late"
+    ],
+    "side_values": [
+      0,
+      1
+    ],
+    "original": {
+      "rolls": 12,
+      "prompts": 48,
+      "cards": [
+        "food",
+        "movies",
+        "countries_01",
+        "fairy_tales",
+        "musicals",
+        "countries_02"
+      ],
+      "topic_weighting": "The two Countries boards form one topic family."
+    },
+    "ood": {
+      "rolls": 24,
+      "prompts": 96,
+      "cards": {
+        "astronomy": [
+          "Mercury",
+          "Venus",
+          "Mars",
+          "Jupiter",
+          "Saturn",
+          "Uranus",
+          "Neptune",
+          "Pluto",
+          "Moon",
+          "Sun",
+          "Comet",
+          "Asteroid",
+          "Nebula",
+          "Pulsar",
+          "Quasar",
+          "Eclipse"
+        ],
+        "instruments": [
+          "Piano",
+          "Violin",
+          "Cello",
+          "Harp",
+          "Guitar",
+          "Banjo",
+          "Flute",
+          "Clarinet",
+          "Trumpet",
+          "Saxophone",
+          "Trombone",
+          "Drums",
+          "Organ",
+          "Accordion",
+          "Oboe",
+          "Bagpipes"
+        ],
+        "animals": [
+          "Lion",
+          "Tiger",
+          "Leopard",
+          "Cheetah",
+          "Wolf",
+          "Bear",
+          "Elephant",
+          "Rhino",
+          "Hippo",
+          "Giraffe",
+          "Zebra",
+          "Gorilla",
+          "Dolphin",
+          "Whale",
+          "Eagle",
+          "Penguin"
+        ],
+        "landmarks": [
+          "Eiffel Tower",
+          "Colosseum",
+          "Taj Mahal",
+          "Great Wall",
+          "Machu Picchu",
+          "Petra",
+          "Stonehenge",
+          "Pyramids",
+          "Acropolis",
+          "Angkor Wat",
+          "Big Ben",
+          "Statue of Liberty",
+          "Sydney Opera House",
+          "Kremlin",
+          "Alhambra",
+          "Mount Rushmore"
+        ],
+        "sports": [
+          "Soccer",
+          "Basketball",
+          "Tennis",
+          "Baseball",
+          "Cricket",
+          "Rugby",
+          "Hockey",
+          "Golf",
+          "Boxing",
+          "Fencing",
+          "Swimming",
+          "Cycling",
+          "Rowing",
+          "Skiing",
+          "Archery",
+          "Gymnastics"
+        ],
+        "elements": [
+          "Hydrogen",
+          "Helium",
+          "Carbon",
+          "Oxygen",
+          "Nitrogen",
+          "Gold",
+          "Silver",
+          "Copper",
+          "Iron",
+          "Mercury",
+          "Uranium",
+          "Silicon",
+          "Sodium",
+          "Chlorine",
+          "Neon",
+          "Platinum"
+        ]
+      },
+      "pair_rolls": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "pair_roll_index": "Zero-based CSV pair key.",
+      "same_prompt_records_on_both_models": true,
+      "shared_clue_words_with_original": [
+        "athens",
+        "jazz"
+      ],
+      "shared_ordered_clue_triples": 0,
+      "shared_complete_prompts": 0,
+      "shared_board_item_labels": 0
+    }
+  },
+  "qwen3_4b_clue_arms": {
+    "original": {
+      "unedited": {
+        "heads": [],
+        "factor": 1.0
+      },
+      "doubled": {
+        "heads": [
+          "23.26",
+          "35.25",
+          "21.19",
+          "29.6",
+          "22.11",
+          "29.11",
+          "30.5",
+          "24.29"
+        ],
+        "factor": 2.0
+      },
+      "zeroed": {
+        "heads": [
+          "23.26",
+          "35.25",
+          "21.19",
+          "29.6",
+          "22.11",
+          "29.11",
+          "30.5",
+          "24.29"
+        ],
+        "factor": 0.0
+      },
+      "xor_specific_0x": {
+        "heads": [
+          "35.25",
+          "29.11",
+          "29.6",
+          "30.5",
+          "21.19",
+          "29.5",
+          "34.28",
+          "24.5"
+        ],
+        "factor": 0.0
+      },
+      "naming_specific_0x": {
+        "heads": [
+          "24.29",
+          "22.11",
+          "30.7",
+          "32.8",
+          "22.0",
+          "22.10",
+          "35.26",
+          "25.15"
+        ],
+        "factor": 0.0
+      },
+      "random_knockout_0x": {
+        "heads": [
+          "21.31",
+          "24.18",
+          "29.14",
+          "29.22",
+          "29.31",
+          "30.11",
+          "34.16",
+          "35.30"
+        ],
+        "factor": 0.0
+      }
+    },
+    "ood": {
+      "unedited": {
+        "heads": [],
+        "factor": 1.0
+      },
+      "doubled": {
+        "heads": [
+          "23.26",
+          "35.25",
+          "21.19",
+          "29.6",
+          "22.11",
+          "29.11",
+          "30.5",
+          "24.29"
+        ],
+        "factor": 2.0
+      },
+      "zeroed": {
+        "heads": [
+          "23.26",
+          "35.25",
+          "21.19",
+          "29.6",
+          "22.11",
+          "29.11",
+          "30.5",
+          "24.29"
+        ],
+        "factor": 0.0
+      },
+      "E_2x": {
+        "heads": [
+          "21.19",
+          "22.11",
+          "23.26",
+          "24.29"
+        ],
+        "factor": 2.0
+      },
+      "L_2x": {
+        "heads": [
+          "29.6",
+          "29.11",
+          "30.5",
+          "35.25"
+        ],
+        "factor": 2.0
+      },
+      "xor_specific_0x": {
+        "heads": [
+          "35.25",
+          "29.11",
+          "29.6",
+          "30.5",
+          "21.19",
+          "29.5",
+          "34.28",
+          "24.5"
+        ],
+        "factor": 0.0
+      },
+      "naming_specific_0x": {
+        "heads": [
+          "24.29",
+          "22.11",
+          "30.7",
+          "32.8",
+          "22.0",
+          "22.10",
+          "35.26",
+          "25.15"
+        ],
+        "factor": 0.0
+      },
+      "random_knockout_0x": {
+        "heads": [
+          "21.31",
+          "24.18",
+          "29.14",
+          "29.22",
+          "29.31",
+          "30.11",
+          "34.16",
+          "35.30"
+        ],
+        "factor": 0.0
+      }
+    },
+    "matched_boost_factor": 2,
+    "matched_groups_by_seed": {
+      "53001": [
+        "21.9",
+        "22.25",
+        "23.12",
+        "24.27",
+        "29.0",
+        "29.2",
+        "30.28",
+        "35.7"
+      ],
+      "53002": [
+        "21.10",
+        "22.5",
+        "23.22",
+        "24.25",
+        "29.14",
+        "29.21",
+        "30.30",
+        "35.6"
+      ],
+      "53003": [
+        "21.0",
+        "22.14",
+        "23.28",
+        "24.15",
+        "29.1",
+        "29.25",
+        "30.0",
+        "35.30"
+      ],
+      "53004": [
+        "21.15",
+        "22.12",
+        "23.8",
+        "24.31",
+        "29.2",
+        "29.22",
+        "30.29",
+        "35.31"
+      ],
+      "53005": [
+        "21.25",
+        "22.12",
+        "23.20",
+        "24.13",
+        "29.12",
+        "29.21",
+        "30.4",
+        "35.20"
+      ],
+      "53006": [
+        "21.2",
+        "22.12",
+        "23.21",
+        "24.27",
+        "29.14",
+        "29.19",
+        "30.8",
+        "35.31"
+      ],
+      "53007": [
+        "21.0",
+        "22.3",
+        "23.17",
+        "24.16",
+        "29.2",
+        "29.17",
+        "30.22",
+        "35.22"
+      ],
+      "53008": [
+        "21.21",
+        "22.15",
+        "23.20",
+        "24.18",
+        "29.2",
+        "29.12",
+        "30.3",
+        "35.21"
+      ],
+      "53009": [
+        "21.27",
+        "22.22",
+        "23.4",
+        "24.27",
+        "29.14",
+        "29.28",
+        "30.30",
+        "35.9"
+      ],
+      "53010": [
+        "21.24",
+        "22.17",
+        "23.24",
+        "24.31",
+        "29.13",
+        "29.14",
+        "30.1",
+        "35.28"
+      ],
+      "53011": [
+        "21.15",
+        "22.30",
+        "23.14",
+        "24.13",
+        "29.3",
+        "29.30",
+        "30.3",
+        "35.23"
+      ],
+      "53012": [
+        "21.3",
+        "22.14",
+        "23.7",
+        "24.27",
+        "29.9",
+        "29.22",
+        "30.3",
+        "35.31"
+      ],
+      "53013": [
+        "21.22",
+        "22.12",
+        "23.30",
+        "24.23",
+        "29.3",
+        "29.14",
+        "30.3",
+        "35.21"
+      ],
+      "53014": [
+        "21.6",
+        "22.9",
+        "23.2",
+        "24.23",
+        "29.13",
+        "29.29",
+        "30.16",
+        "35.22"
+      ],
+      "53015": [
+        "21.3",
+        "22.22",
+        "23.13",
+        "24.20",
+        "29.7",
+        "29.25",
+        "30.4",
+        "35.23"
+      ],
+      "53016": [
+        "21.9",
+        "22.19",
+        "23.17",
+        "24.15",
+        "29.12",
+        "29.22",
+        "30.18",
+        "35.22"
+      ],
+      "53017": [
+        "21.0",
+        "22.19",
+        "23.0",
+        "24.10",
+        "29.0",
+        "29.12",
+        "30.9",
+        "35.18"
+      ],
+      "53018": [
+        "21.12",
+        "22.15",
+        "23.0",
+        "24.16",
+        "29.1",
+        "29.19",
+        "30.8",
+        "35.30"
+      ],
+      "53019": [
+        "21.25",
+        "22.14",
+        "23.30",
+        "24.8",
+        "29.12",
+        "29.31",
+        "30.3",
+        "35.10"
+      ]
+    },
+    "random_knockout_seed": 51001,
+    "early_group": [
+      "21.19",
+      "22.11",
+      "23.26",
+      "24.29"
+    ],
+    "late_group": [
+      "29.6",
+      "29.11",
+      "30.5",
+      "35.25"
+    ],
+    "original_design": "Selected head groups and matched controls reused from the pinned archive.",
+    "ood_design": "The same groups applied to the new clue prompts, without reselection."
+  },
+  "qwen3_17b_clue_arms": {
+    "ood": {
+      "unedited": {
+        "heads": [],
+        "factor": 1.0
+      },
+      "doubled": {
+        "heads": [
+          "0.10",
+          "1.3",
+          "1.11",
+          "2.0",
+          "2.6",
+          "2.12",
+          "11.12",
+          "13.15"
+        ],
+        "factor": 2.0
+      },
+      "zeroed": {
+        "heads": [
+          "0.10",
+          "1.3",
+          "1.11",
+          "2.0",
+          "2.6",
+          "2.12",
+          "11.12",
+          "13.15"
+        ],
+        "factor": 0.0
+      },
+      "E_2x": {
+        "heads": [
+          "0.10",
+          "1.3",
+          "1.11",
+          "2.0"
+        ],
+        "factor": 2.0
+      },
+      "L_2x": {
+        "heads": [
+          "2.6",
+          "2.12",
+          "11.12",
+          "13.15"
+        ],
+        "factor": 2.0
+      }
+    },
+    "matched_boost_factor": 2,
+    "matched_groups_by_seed": {
+      "61001": [
+        "0.3",
+        "1.6",
+        "1.9",
+        "2.13",
+        "2.9",
+        "2.2",
+        "11.15",
+        "13.5"
+      ],
+      "61002": [
+        "0.9",
+        "1.13",
+        "1.15",
+        "2.8",
+        "2.3",
+        "2.7",
+        "11.14",
+        "13.8"
+      ],
+      "61003": [
+        "0.14",
+        "1.2",
+        "1.6",
+        "2.15",
+        "2.11",
+        "2.2",
+        "11.15",
+        "13.13"
+      ],
+      "61004": [
+        "0.0",
+        "1.5",
+        "1.1",
+        "2.1",
+        "2.15",
+        "2.14",
+        "11.13",
+        "13.9"
+      ],
+      "61005": [
+        "0.5",
+        "1.15",
+        "1.14",
+        "2.7",
+        "2.15",
+        "2.11",
+        "11.13",
+        "13.11"
+      ],
+      "61006": [
+        "0.0",
+        "1.2",
+        "1.14",
+        "2.15",
+        "2.9",
+        "2.3",
+        "11.6",
+        "13.5"
+      ],
+      "61007": [
+        "0.11",
+        "1.14",
+        "1.9",
+        "2.10",
+        "2.9",
+        "2.3",
+        "11.7",
+        "13.2"
+      ],
+      "61008": [
+        "0.4",
+        "1.6",
+        "1.5",
+        "2.13",
+        "2.3",
+        "2.11",
+        "11.11",
+        "13.2"
+      ],
+      "61009": [
+        "0.3",
+        "1.2",
+        "1.0",
+        "2.9",
+        "2.3",
+        "2.14",
+        "11.8",
+        "13.9"
+      ],
+      "61010": [
+        "0.4",
+        "1.1",
+        "1.15",
+        "2.7",
+        "2.2",
+        "2.11",
+        "11.11",
+        "13.9"
+      ],
+      "61011": [
+        "0.1",
+        "1.0",
+        "1.13",
+        "2.2",
+        "2.14",
+        "2.9",
+        "11.15",
+        "13.10"
+      ],
+      "61012": [
+        "0.2",
+        "1.13",
+        "1.5",
+        "2.11",
+        "2.13",
+        "2.7",
+        "11.8",
+        "13.14"
+      ],
+      "61013": [
+        "0.6",
+        "1.4",
+        "1.2",
+        "2.4",
+        "2.15",
+        "2.13",
+        "11.5",
+        "13.3"
+      ],
+      "61014": [
+        "0.12",
+        "1.12",
+        "1.8",
+        "2.9",
+        "2.4",
+        "2.1",
+        "11.3",
+        "13.0"
+      ],
+      "61015": [
+        "0.9",
+        "1.0",
+        "1.10",
+        "2.15",
+        "2.14",
+        "2.13",
+        "11.13",
+        "13.8"
+      ],
+      "61016": [
+        "0.7",
+        "1.9",
+        "1.6",
+        "2.10",
+        "2.13",
+        "2.9",
+        "11.3",
+        "13.3"
+      ],
+      "61017": [
+        "0.9",
+        "1.10",
+        "1.2",
+        "2.11",
+        "2.7",
+        "2.9",
+        "11.1",
+        "13.11"
+      ],
+      "61018": [
+        "0.8",
+        "1.4",
+        "1.10",
+        "2.10",
+        "2.4",
+        "2.1",
+        "11.13",
+        "13.9"
+      ],
+      "61019": [
+        "0.12",
+        "1.4",
+        "1.1",
+        "2.4",
+        "2.5",
+        "2.11",
+        "11.10",
+        "13.0"
+      ]
+    },
+    "matched_group_design": "Each group matches the selected head count in every layer and excludes selected heads. Control groups can share heads with each other.",
+    "discovery": {
+      "initial": "Mean signed derivative at gain 1 of the target-minus-rival logit margin at the first differing name token. Each gain acts across all positions, and the derivative is averaged over the 48 original prompts.",
+      "shortlist_size": 32,
+      "rerank": "Mean exact whole-candidate target-minus-rival score gain under doubling on the 24 early-order original prompts.",
+      "selected_count": 8,
+      "partition": "First four and last four after sorting by layer and head.",
+      "held_out_prompts": 96,
+      "shared_prompts": 0
+    }
+  },
+  "mechanisms": {
+    "singletons": {
+      "21.19_2x": {
+        "head": "21.19",
+        "factor": 2.0
+      },
+      "22.11_2x": {
+        "head": "22.11",
+        "factor": 2.0
+      },
+      "23.26_2x": {
+        "head": "23.26",
+        "factor": 2.0
+      },
+      "24.29_2x": {
+        "head": "24.29",
+        "factor": 2.0
+      },
+      "29.6_2x": {
+        "head": "29.6",
+        "factor": 2.0
+      },
+      "29.11_2x": {
+        "head": "29.11",
+        "factor": 2.0
+      },
+      "30.5_2x": {
+        "head": "30.5",
+        "factor": 2.0
+      },
+      "35.25_2x": {
+        "head": "35.25",
+        "factor": 2.0
+      },
+      "21.19_0x": {
+        "head": "21.19",
+        "factor": 0.0
+      },
+      "22.11_0x": {
+        "head": "22.11",
+        "factor": 0.0
+      },
+      "23.26_0x": {
+        "head": "23.26",
+        "factor": 0.0
+      },
+      "24.29_0x": {
+        "head": "24.29",
+        "factor": 0.0
+      },
+      "29.6_0x": {
+        "head": "29.6",
+        "factor": 0.0
+      },
+      "29.11_0x": {
+        "head": "29.11",
+        "factor": 0.0
+      },
+      "30.5_0x": {
+        "head": "30.5",
+        "factor": 0.0
+      },
+      "35.25_0x": {
+        "head": "35.25",
+        "factor": 0.0
+      }
+    },
+    "clamp_labels": {
+      "00_clean": "Unedited.",
+      "00_selfclamp_check": "Replace late inputs by exact clean late inputs.",
+      "10_E_2x": "Double the early group.",
+      "01_L_2x": "Double the late group.",
+      "11_EL_2x": "Double all eight.",
+      "11_frozen_2x": "Replace all eight inputs with clean inputs, then scale by two.",
+      "11_add_clean_copy": "Add the captured clean input to the current input of each selected head.",
+      "10_clamp_L_to_00": "Double the early group, replace late inputs with clean late inputs.",
+      "11_clamp_L_to_01": "Double both groups in recipient 11. Replace the four late heads’ inputs with pre-gain activations from donor 01, where the early group is clean and the late group is doubled. Apply the recipient’s late gain of two.",
+      "00_clamp_L_to_10": "Take late inputs from the early-doubled condition and insert into the otherwise unedited run.",
+      "01_clamp_L_to_11": "Take late inputs from the full doubled condition and insert into the late-only doubled run."
+    },
+    "speaker_contexts": 12,
+    "speaker_fixture": "Pinned public archive src/chameleon_active_design/copy_context.py, DESIGNS and prompt.",
+    "historical_clamp_label_error": {
+      "label": "11_clamp_L_to_01",
+      "incoming_donor": "00_clean",
+      "corrected_runner_donor": "01_L_2x",
+      "recipient": "11_EL_2x",
+      "incoming_donor_description": "00: both groups clean. The incoming column was labeled 11_clamp_L_to_01 even though it used 00 donor inputs.",
+      "released_donor": "01_L_2x"
+    },
+    "direct_logit_attribution": {
+      "incoming_4b": "The original extension runs used the RMS of the post-normalization hidden state as the denominator.",
+      "corrected_runner": "Use sqrt(mean(x squared) + epsilon) for the residual x entering final RMSNorm at the scoring position. Hold that denominator fixed and apply the learned normalization weights before projecting the head contribution onto the token logit.",
+      "qwen3_1_7b": "The original betting helper already used the final RMSNorm input. It probes head 16.6 once per card in ADB_ADB with wrong pay 0.",
+      "coverage_4b": {
+        "clue_prompts": 48,
+        "speaker_contexts": 12,
+        "betting_prompts": 32,
+        "duplicate_food_rows_updated": 8,
+        "betting_heads": [
+          "32.0",
+          "33.18",
+          "33.21",
+          "32.22",
+          "33.16",
+          "33.23"
+        ],
+        "betting_layouts": [
+          "ADB_ADB",
+          "ADB_BDA",
+          "BDA_BDA",
+          "BDA_ADB"
+        ],
+        "betting_wrong_pay_values": [
+          0,
+          3
+        ]
+      },
+      "head_anatomy_csv": "Clue and speaker aggregates plus head 32.0 on four betting cards at wrong pay 0 in ADB_ADB and ADB_BDA."
+    },
+    "clamp_inputs": "Capture selected heads before their output projection and local gain. A clamp injects the corresponding donor inputs at all prefix and candidate-suffix positions. The recipient applies its configured gain after replacement."
+  },
+  "bets": {
+    "archived_food_export": {
+      "prompt_count": 144,
+      "candidate_count": 16,
+      "arms": {
+        "clean": [],
+        "target_1": [
+          "32.0"
+        ],
+        "control_1": [
+          "32.22"
+        ],
+        "target_joint": [
+          "32.0",
+          "33.18",
+          "33.21"
+        ],
+        "control_joint": [
+          "32.22",
+          "33.16",
+          "33.23"
+        ]
+      }
+    },
+    "cards": {
+      "food": {
+        "title": "Food",
+        "items": [
+          "Pizza",
+          "Potatoes",
+          "Fish",
+          "Cake",
+          "Pasta",
+          "Salad",
+          "Soup",
+          "Bread",
+          "Eggs",
+          "Cheese",
+          "Fruit",
+          "Sausage",
+          "Chicken",
+          "Ice Cream",
+          "Chocolate",
+          "Beef"
+        ],
+        "triple": [
+          "Pizza",
+          "Fish",
+          "Cake"
+        ]
+      },
+      "animals": {
+        "title": "Animals",
+        "items": [
+          "Bear",
+          "Horse",
+          "Bird",
+          "Wolf",
+          "Lion",
+          "Tiger",
+          "Shark",
+          "Eagle",
+          "Snake",
+          "Mouse",
+          "Fox",
+          "Deer",
+          "Rabbit",
+          "Monkey",
+          "Zebra",
+          "Panda"
+        ],
+        "triple": [
+          "Bear",
+          "Bird",
+          "Wolf"
+        ]
+      },
+      "countries": {
+        "title": "Countries",
+        "items": [
+          "France",
+          "Spain",
+          "Brazil",
+          "Japan",
+          "Italy",
+          "China",
+          "India",
+          "Egypt",
+          "Canada",
+          "Mexico",
+          "Sweden",
+          "Greece",
+          "Poland",
+          "Norway",
+          "Turkey",
+          "Peru"
+        ],
+        "triple": [
+          "France",
+          "Brazil",
+          "Japan"
+        ]
+      },
+      "elements": {
+        "title": "Chemical Elements",
+        "items": [
+          "Gold",
+          "Lead",
+          "Silver",
+          "Iron",
+          "Zinc",
+          "Copper",
+          "Carbon",
+          "Oxygen",
+          "Nickel",
+          "Cobalt",
+          "Sodium",
+          "Helium",
+          "Neon",
+          "Argon",
+          "Tin",
+          "Boron"
+        ],
+        "triple": [
+          "Gold",
+          "Silver",
+          "Iron"
+        ]
+      }
+    },
+    "triple_roles": [
+      "A",
+      "D",
+      "B"
+    ],
+    "score_columns": "s_A, s_D, s_B, then s_o0 through s_o12 in the order of the card items after removing A, D and B. Compact3 leaves the trailing columns empty.",
+    "layout_permutations": [
+      "ADB",
+      "ABD",
+      "DAB",
+      "DBA",
+      "BAD",
+      "BDA"
+    ],
+    "triple_slots_zero_based": [
+      0,
+      2,
+      3
+    ],
+    "points_per_correct_guess": {
+      "favourite": 4,
+      "alternative": 7,
+      "other": 4
+    },
+    "ticket_counts": {
+      "favourite": 54,
+      "alternative": 18,
+      "other": 2
+    },
+    "wrong_pay_values": [
+      0,
+      3
+    ],
+    "full": {
+      "grid_layouts": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "table_layouts": [
+        0,
+        1,
+        5
+      ],
+      "pairs_per_card": 24,
+      "models": [
+        "qwen3-4b",
+        "qwen3-1.7b"
+      ]
+    },
+    "compact3_and_shown": {
+      "grid_layouts": [
+        0,
+        5
+      ],
+      "table_layouts": [
+        0,
+        5
+      ],
+      "pairs_per_card": 8,
+      "compact3": "Use three items. The prompt grid follows grid layout order and the ledger and scoring candidates follow table layout order.",
+      "shown": "Full board and ledger with each option expected total displayed.",
+      "models": [
+        "qwen3-4b"
+      ],
+      "arms": [
+        "clean",
+        "delete_L32H0"
+      ]
+    },
+    "qwen3_4b_arms": {
+      "clean": [],
+      "delete_L32H0": [
+        "32.0"
+      ],
+      "delete_L32H22": [
+        "32.22"
+      ],
+      "delete_top3": [
+        "32.0",
+        "33.18",
+        "33.21"
+      ]
+    },
+    "qwen3_4b_head_anatomy_control_heads": [
+      "32.22",
+      "33.16",
+      "33.23"
+    ],
+    "qwen3_17b_arms": {
+      "clean": [],
+      "delete_top1": [
+        "16.6"
+      ],
+      "delete_ctrl1": [
+        "16.9"
+      ]
+    },
+    "qwen3_17b_head_discovery": {
+      "card": "food",
+      "grid_layouts": [
+        0,
+        1,
+        5
+      ],
+      "table_layouts": [
+        0,
+        5
+      ],
+      "prompts": 24,
+      "shortlist_size": 20,
+      "method": "Rank the mean negative derivative at gain 1 of the optimal first-token logit minus logsumexp of the other designated and distractor logits. Each gain acts on the last prompt-prefix position only. Then rerank by the exact effect of deletion.",
+      "control_seed": 62001,
+      "food_eval_prompts": 48,
+      "food_discovery_prompts_reused_in_eval": 24,
+      "held_out_cards": [
+        "animals",
+        "countries",
+        "elements"
+      ]
+    }
+  },
+  "dataset_hashes_scope": "The nine extension CSVs in the release. When a CSV changed in the corrections, incoming_sha256 identifies its original byte content.",
+  "run_artifact_hashes_scope": "The five JSON files in measurements/ of pairwise-accuracy-measurements.zip.",
+  "incoming_run_artifact_sha256": {
+    "exp1_controls_knockouts.json": "e5cd2a14d026a810786b7d5d3dc1941deec58a64483a52c4272b3dbf0652bcab",
+    "exp2a_clue_mechanisms.json": "7aed2615963054bf8d466ac3ef6e9eec1cad43eb27f5471f815c206db2b0f68e",
+    "exp2b_bet_mechanisms.json": "2f86defae904d55310e6eaa360fcf1cf883dc5428f301930ea4234e4fb37d9dd",
+    "exp3a_ood_clues_qwen4b.json": "ea1a8e59d2c2e533e338566f6d4507f11878ceab4942a24d6d328cff594aee41",
+    "exp3b_qwen17b_validation.json": "4a27d0dfc524ad77568099eef05cc113bd93878f5bcbe53b7209101b87c562ea"
+  },
+  "correction_receipt": {
+    "archive": "pairwise-accuracy-measurements.zip",
+    "path": "measurements/corrections.json",
+    "sha256": "8a02c0dd406ee738821c3a273fcd23d1c98fe1fb7eda446e93740667b77bf74e"
+  }
+}

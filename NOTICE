@@ -11,8 +11,9 @@ The hidden-word game The Chameleon was designed by Rikki Tahta and published
 by Big Potato Games. Six grids were transcribed for the experiments.
 https://bigpotato.com/products/the-chameleon
 
-Qwen3-4B is a model by the Qwen team. No weights are distributed here.
+Qwen3-4B and Qwen3-1.7B are models by the Qwen team. No weights are distributed here.
 https://huggingface.co/Qwen/Qwen3-4B
+https://huggingface.co/Qwen/Qwen3-1.7B
 
 The LaTeX presentation and the practice of following one prediction through
 the data come from Will Cook's Naming Monday, Looking Up Thursday.

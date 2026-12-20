@@ -1,0 +1,97 @@
+pair,order,side,topic,clues,target,rival
+0,early,0,astronomy,"rings, gas, giant",Saturn,Jupiter
+0,late,0,astronomy,"giant, gas, rings",Saturn,Jupiter
+0,early,1,astronomy,"storm, gas, giant",Jupiter,Saturn
+0,late,1,astronomy,"giant, gas, storm",Jupiter,Saturn
+1,early,0,astronomy,"rust, rocky, orbit",Mars,Venus
+1,late,0,astronomy,"orbit, rocky, rust",Mars,Venus
+1,early,1,astronomy,"acid, rocky, orbit",Venus,Mars
+1,late,1,astronomy,"orbit, rocky, acid",Venus,Mars
+2,early,0,astronomy,"icy, orbit, rock",Comet,Asteroid
+2,late,0,astronomy,"rock, orbit, icy",Comet,Asteroid
+2,early,1,astronomy,"belt, orbit, rock",Asteroid,Comet
+2,late,1,astronomy,"rock, orbit, belt",Asteroid,Comet
+3,early,0,astronomy,"spin, distant, bright",Pulsar,Quasar
+3,late,0,astronomy,"bright, distant, spin",Pulsar,Quasar
+3,early,1,astronomy,"galaxy, distant, bright",Quasar,Pulsar
+3,late,1,astronomy,"bright, distant, galaxy",Quasar,Pulsar
+4,early,0,instruments,"chin, bow, strings",Violin,Cello
+4,late,0,instruments,"strings, bow, chin",Violin,Cello
+4,early,1,instruments,"floor, bow, strings",Cello,Violin
+4,late,1,instruments,"strings, bow, floor",Cello,Violin
+5,early,0,instruments,"valves, brass, jazz",Trumpet,Saxophone
+5,late,0,instruments,"jazz, brass, valves",Trumpet,Saxophone
+5,early,1,instruments,"reed, brass, jazz",Saxophone,Trumpet
+5,late,1,instruments,"jazz, brass, reed",Saxophone,Trumpet
+6,early,0,instruments,"hammers, keys, pedals",Piano,Organ
+6,late,0,instruments,"pedals, keys, hammers",Piano,Organ
+6,early,1,instruments,"pipes, keys, pedals",Organ,Piano
+6,late,1,instruments,"pedals, keys, pipes",Organ,Piano
+7,early,0,instruments,"spanish, frets, folk",Guitar,Banjo
+7,late,0,instruments,"folk, frets, spanish",Guitar,Banjo
+7,early,1,instruments,"bluegrass, frets, folk",Banjo,Guitar
+7,late,1,instruments,"folk, frets, bluegrass",Banjo,Guitar
+8,early,0,animals,"mane, predator, cat",Lion,Tiger
+8,late,0,animals,"cat, predator, mane",Lion,Tiger
+8,early,1,animals,"stripes, predator, cat",Tiger,Lion
+8,late,1,animals,"cat, predator, stripes",Tiger,Lion
+9,early,0,animals,"trees, spots, savanna",Leopard,Cheetah
+9,late,0,animals,"savanna, spots, trees",Leopard,Cheetah
+9,early,1,animals,"sprint, spots, savanna",Cheetah,Leopard
+9,late,1,animals,"savanna, spots, sprint",Cheetah,Leopard
+10,early,0,animals,"clicks, ocean, mammal",Dolphin,Whale
+10,late,0,animals,"mammal, ocean, clicks",Dolphin,Whale
+10,early,1,animals,"baleen, ocean, mammal",Whale,Dolphin
+10,late,1,animals,"mammal, ocean, baleen",Whale,Dolphin
+11,early,0,animals,"horn, heavy, africa",Rhino,Hippo
+11,late,0,animals,"africa, heavy, horn",Rhino,Hippo
+11,early,1,animals,"river, heavy, africa",Hippo,Rhino
+11,late,1,animals,"africa, heavy, river",Hippo,Rhino
+12,early,0,landmarks,"gladiator, ancient, stone",Colosseum,Acropolis
+12,late,0,landmarks,"stone, ancient, gladiator",Colosseum,Acropolis
+12,early,1,landmarks,"athens, ancient, stone",Acropolis,Colosseum
+12,late,1,landmarks,"stone, ancient, athens",Acropolis,Colosseum
+13,early,0,landmarks,"andes, ruins, jungle",Machu Picchu,Angkor Wat
+13,late,0,landmarks,"jungle, ruins, andes",Machu Picchu,Angkor Wat
+13,early,1,landmarks,"cambodia, ruins, jungle",Angkor Wat,Machu Picchu
+13,late,1,landmarks,"jungle, ruins, cambodia",Angkor Wat,Machu Picchu
+14,early,0,landmarks,"lattice, europe, monument",Eiffel Tower,Big Ben
+14,late,0,landmarks,"monument, europe, lattice",Eiffel Tower,Big Ben
+14,early,1,landmarks,"chimes, europe, monument",Big Ben,Eiffel Tower
+14,late,1,landmarks,"monument, europe, chimes",Big Ben,Eiffel Tower
+15,early,0,landmarks,"marble, palace, arches",Taj Mahal,Alhambra
+15,late,0,landmarks,"arches, palace, marble",Taj Mahal,Alhambra
+15,early,1,landmarks,"spain, palace, arches",Alhambra,Taj Mahal
+15,late,1,landmarks,"arches, palace, spain",Alhambra,Taj Mahal
+16,early,0,sports,"diamond, bat, pitch",Baseball,Cricket
+16,late,0,sports,"pitch, bat, diamond",Baseball,Cricket
+16,early,1,sports,"wicket, bat, pitch",Cricket,Baseball
+16,late,1,sports,"pitch, bat, wicket",Cricket,Baseball
+17,early,0,sports,"penalty, field, goal",Soccer,Rugby
+17,late,0,sports,"goal, field, penalty",Soccer,Rugby
+17,early,1,sports,"scrum, field, goal",Rugby,Soccer
+17,late,1,sports,"goal, field, scrum",Rugby,Soccer
+18,early,0,sports,"gloves, bout, guard",Boxing,Fencing
+18,late,0,sports,"guard, bout, gloves",Boxing,Fencing
+18,early,1,sports,"foil, bout, guard",Fencing,Boxing
+18,late,1,sports,"guard, bout, foil",Fencing,Boxing
+19,early,0,sports,"oar, water, lane",Rowing,Swimming
+19,late,0,sports,"lane, water, oar",Rowing,Swimming
+19,early,1,sports,"freestyle, water, lane",Swimming,Rowing
+19,late,1,sports,"lane, water, freestyle",Swimming,Rowing
+20,early,0,elements,"yellow, precious, metal",Gold,Silver
+20,late,0,elements,"metal, precious, yellow",Gold,Silver
+20,early,1,elements,"tarnish, precious, metal",Silver,Gold
+20,late,1,elements,"metal, precious, tarnish",Silver,Gold
+21,early,0,elements,"patina, ore, conductor",Copper,Iron
+21,late,0,elements,"conductor, ore, patina",Copper,Iron
+21,early,1,elements,"magnet, ore, conductor",Iron,Copper
+21,late,1,elements,"conductor, ore, magnet",Iron,Copper
+22,early,0,elements,"fuel, light, gas",Hydrogen,Helium
+22,late,0,elements,"gas, light, fuel",Hydrogen,Helium
+22,early,1,elements,"balloon, light, gas",Helium,Hydrogen
+22,late,1,elements,"gas, light, balloon",Helium,Hydrogen
+23,early,0,elements,"diamond, bonds, crystal",Carbon,Silicon
+23,late,0,elements,"crystal, bonds, diamond",Carbon,Silicon
+23,early,1,elements,"chips, bonds, crystal",Silicon,Carbon
+23,late,1,elements,"crystal, bonds, chips",Silicon,Carbon

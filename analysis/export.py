@@ -15,7 +15,7 @@ ARMS = {"unedited": "clean", "doubled": "top_xor_2x", "zeroed": "top_xor_0x"}
 def save(out, name, header, rows):
     with (out / name).open("x", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(header.split())
+        writer.writerow(header.split() if isinstance(header, str) else header)
         writer.writerows(rows)
 
 
@@ -111,14 +111,49 @@ def speaker(out, sp):
     )
 
 
+def bet_scores(out, food, held, archived):
+    names = [form for form in food.FORMS if not form.startswith(" ")]
+    arms = ("clean", "target_1", "control_1", "target_joint", "control_joint")
+    fields = ("grid", "table", "frame", "favourite", "wrong_pay")
+    expected = {
+        (int(r["grid"]), int(r["table"]), r["frame"], r["favourite"], int(r["wrong_pay"])): r
+        for r in csv.DictReader(archived.splitlines())
+        if r["split"] == "validation"
+    }
+    decisions = {}
+    for record in held:
+        r = record["key"]
+        if not food.heads.diagnostic(r):
+            continue
+        key = (r["grid"], r["table"], r["frame"], r["favourite"], 3 if r["contract"] == "bonus" else 0)
+        if key in decisions:
+            raise ValueError(f"Duplicate validation decision: {key}")
+        decisions[key] = record["arms"]
+    if len(expected) != 144 or decisions.keys() != expected.keys():
+        raise ValueError("Validation score coverage differs from the archive")
+
+    rows = []
+    for key, results in sorted(decisions.items()):
+        for arm in arms:
+            logp = results[arm]["logp"]
+            top = max(names, key=logp.__getitem__)
+            column = "top" if arm == "clean" else arm
+            if top != expected[key][column]:
+                raise ValueError(f"Validation score winner differs for {key}, {arm}")
+            rows.append([*key, arm, *(f"{logp[name]:.12g}" for name in names)])
+    save(out, "bet_scores.csv", [*fields, "arm", *names], rows)
+
+
 def bets(out, food):
     source = food.DATA
     rows, scores, _ = food.baseline(food.tc.load(source / food.BASE))
     food.readers(rows, food.tc.load(source / food.READERS))
     selection, _, held = food.interventions(rows, scores, food.tc.load(source / food.PATCHES))
-    if food.pairs(rows, held) != (source / food.CSV).read_text():
+    archived = (source / food.CSV).read_text(encoding="utf-8")
+    if food.pairs(rows, held) != archived:
         raise ValueError("Archived bets differ")
     shutil.copyfile(source / food.CSV, out / "bets.csv")
+    bet_scores(out, food, held, archived)
 
     probes = []
     for r in rows:
