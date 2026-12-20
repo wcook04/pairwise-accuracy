@@ -5,7 +5,7 @@
 <text x="8.0" y="29.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">Donor run</text>
 <text x="400.0" y="29.0" text-anchor="end" font-size="21" fill="#a3480b" font-weight="700">Late outputs fixed</text>
 <text x="430.0" y="29.0" text-anchor="middle" font-size="19" fill="#334155">0</text>
-<text x="460.0" y="29.0" text-anchor="start" font-size="21" fill="#1d4ed8" font-weight="700">Change from swapping</text>
+<text x="460.0" y="29.0" text-anchor="start" font-size="21" fill="#1d4ed8" font-weight="700">Change from patching</text>
 <text x="990.0" y="29.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">Sum in nats</text>
 <line x1="8.0" y1="44.0" x2="990.0" y2="44.0" stroke="#a9bdcc" stroke-width="1.0"/>
 <line x1="430.0" y1="45.0" x2="430.0" y2="161.0" stroke="#52677b" stroke-width="1.8"/>

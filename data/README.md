@@ -6,7 +6,7 @@ Start with [the Movies row](clues.csv?plain=1#L6). The key is `pair=1, order=ear
 
 The [main paper](../paper/report.pdf) has tables 1–5. The [supplement](../paper/supplement.pdf) has tables S1–S16. Head indices start at zero. For example, `32.0` means layer 32, head 0. [design.json](design.json) records the model revisions, board definitions, selected heads, controls, measurements and file hashes.
 
-The [seven main figures](../analysis/figures.py) use the same rows as the tables. Figures 1–2 follow one film pair. Figure 3 uses the activation replacements in [mechanisms_scores.csv](mechanisms_scores.csv). Figures 4 and 7 compare each model's own selected group with its 19 controls. Figure 5 refits the inverse temperature for every held-out topic and condition. Figure 6 follows one held-out [bet pair](bets.csv) with grid 1, table 1, points and Pizza as favourite, then counts all 72 pairs.
+The [seven main figures](../analysis/figures.py) use the same rows as the tables. Figure 1 aligns the two decisions on all 48 prompts in groups of four per roll. Figure 2 scores one film pair under both assignments. Figure 3 uses single-head ablations, amplification and activation patches in [mechanisms_scores.csv](mechanisms_scores.csv). Figures 4 and 7 compare each model's own selected group with its 19 controls. Figure 5 fits inverse temperatures on the other topics separately for each condition. In panel (c), each omission excludes one board from both fitting and evaluation. Each of the remaining five boards is scored using temperatures fitted on the other four. The lines show the minimum and maximum of the six refitted means. Figure 6 follows one held-out [bet pair](bets.csv) with grid 1, table 1, points and Pizza as favourite, then aligns all 72 pairs across the unedited and ablated panels. Both panels sort by outcome after ablation, breaking ties by the unedited outcome.
 
 In the supplement, Figure S2 uses the same activation replacements as Figure 3 to decompose the interaction between early and late heads. Figure S3 counts distractor choices in [the four-board betting experiment](multiboard_bets.csv). Figure S1 and the [five corrections](../paper/runner-up.svg) come from the original study.
 
@@ -14,7 +14,7 @@ In the supplement, Figure S2 uses the same activation replacements as Figure 3 t
 
 Within each clue dataset, join on `pair, order, side`. A pair number identifies a roll. Each roll has two orders, and each order has two sides. The answers swap roles across sides. In the long score files, include `name` in the key. Each intervention column gives the log probability of the whole answer, including a leading space and turn end. Normalize over the sixteen candidates before computing log loss. For letters, compare logits within the same map.
 
-A **pairwise win** puts the target ahead of its paired rival. A **board hit** puts it first among all sixteen names. The paper's **D** averages the two target-over-rival log odds in a pair. Its value is twice the log-loss advantage of the actual assignment over a fair reassignment. We average losses and margins within topics, then weight topics equally. Counts pool individual prompts. The two Countries grids in the original evaluation form one topic.
+A **pairwise win** puts the target ahead of its paired rival. A **top-1 hit** puts it first among all sixteen names. The paper's **D** averages the two target-over-rival log odds in a pair. Its value is twice the log-loss advantage of the actual assignment over a fair reassignment. We average losses and margins within topics, then weight topics equally. Counts pool individual prompts. The two Countries grids in the original evaluation form one topic.
 
 ### Original predictions and bets
 
@@ -94,7 +94,7 @@ python analysis/export.py build/archive build/export
 for file in build/export/*.csv; do cmp "$file" "data/$(basename "$file")" || exit 1; done
 ```
 
-Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.3.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.3.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
+Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.4.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.4.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
 
 ```sh
 unzip -q build/pairwise-accuracy-protocol.zip -d build

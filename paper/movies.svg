@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" width="1080" height="360" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 478" width="1080" height="478" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
 <title id="title">Which film wins on cowboy, pixar, rescue?</title>
-<desc id="desc">On the sixteen-film grid, Toy Story rises from second to first, displacing Titanic. The paired rival, Finding Nemo, moves from fifth to fourth.</desc>
-<rect width="1080" height="360" fill="#ffffff"/>
-<text x="8.0" y="30.0" text-anchor="start" font-size="26" fill="#10283f" font-weight="700">The film board</text>
-<text x="1068.0" y="30.0" text-anchor="end" font-size="26" fill="#10283f" font-weight="700">Rank on the same three clues</text>
+<desc id="desc">On the sixteen-film grid, Toy Story rises from second to first, displacing Titanic. The paired rival, Finding Nemo, moves from fifth to fourth. Over all 48 prompts, the same 43 win the pairwise comparison. Five more rank first.</desc>
+<rect width="1080" height="478" fill="#ffffff"/>
+<text x="8.0" y="30.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(a)  Film candidates</text>
+<text x="1068.0" y="30.0" text-anchor="end" font-size="24" fill="#10283f" font-weight="700">(b)  Rank given cowboy, pixar, rescue</text>
 <rect x="8.0" y="60.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
 <text x="77.0" y="101.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Jurassic Park</text>
 <rect x="150.0" y="60.0" width="138.0" height="68.0" fill="#f5f8fb" stroke="#dbe4ed" stroke-width="1.0"/>
@@ -73,4 +73,113 @@
 <line x1="772.0" y1="315.0" x2="882.0" y2="265.0" stroke="#007961" stroke-width="3.5" stroke-dasharray="9,6"/>
 <circle cx="772.0" cy="315.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
 <rect x="877.0" y="260.0" width="10.0" height="10.0" fill="#007961"/>
+<line x1="8.0" y1="357.0" x2="1070.0" y2="357.0" stroke="#a9bdcc" stroke-width="1.4"/>
+<text x="8.0" y="388.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(c)  All 48 prompts</text>
+<circle cx="333.0" cy="381.0" r="5.2" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<text x="349.0" y="388.0" text-anchor="start" font-size="19" fill="#334155">Correct both times</text>
+<line x1="551.0" y1="381.0" x2="562.0" y2="381.0" stroke="#52677b" stroke-width="2.0"/>
+<text x="574.0" y="388.0" text-anchor="start" font-size="19" fill="#334155">Wrong both times</text>
+<rect x="773.0" y="374.0" width="14.0" height="14.0" fill="#1d4ed8"/>
+<text x="799.0" y="388.0" text-anchor="start" font-size="19" fill="#1d4ed8">Corrected</text>
+<text x="1067.0" y="388.0" text-anchor="end" font-size="19" fill="#334155">Total correct</text>
+<text x="8.0" y="426.0" text-anchor="start" font-size="21" fill="#10283f">Pairwise</text>
+<circle cx="161.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="175.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="189.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="203.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="225.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="239.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="253.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="267.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="284.0" y1="419.0" x2="294.0" y2="419.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="303.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="312.0" y1="419.0" x2="322.0" y2="419.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="331.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="353.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="362.0" y1="419.0" x2="372.0" y2="419.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="381.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="395.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="412.0" y1="419.0" x2="422.0" y2="419.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="431.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="440.0" y1="419.0" x2="450.0" y2="419.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="459.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="481.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="495.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="509.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="523.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="545.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="559.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="573.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="587.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="609.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="623.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="637.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="651.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="673.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="687.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="701.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="715.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="737.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="751.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="765.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="779.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="801.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="815.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="829.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="843.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="865.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="879.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="893.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="907.0" cy="419.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<text x="1067.0" y="426.0" text-anchor="end" font-size="23" fill="#10283f" font-weight="700">43 to 43</text>
+<text x="8.0" y="464.0" text-anchor="start" font-size="21" fill="#10283f">Top-1</text>
+<rect x="155.0" y="451.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<line x1="170.0" y1="457.0" x2="180.0" y2="457.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="189.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="197.0" y="451.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<rect x="219.0" y="451.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<circle cx="239.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="248.0" y1="457.0" x2="258.0" y2="457.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="267.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="284.0" y1="457.0" x2="294.0" y2="457.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="303.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="312.0" y1="457.0" x2="322.0" y2="457.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="331.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="353.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="362.0" y1="457.0" x2="372.0" y2="457.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="381.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<rect x="389.0" y="451.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<line x1="412.0" y1="457.0" x2="422.0" y2="457.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="431.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="440.0" y1="457.0" x2="450.0" y2="457.0" stroke="#52677b" stroke-width="2.2"/>
+<circle cx="459.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="481.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="495.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="509.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="523.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="545.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="559.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="573.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="587.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="609.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="623.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="637.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="651.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="673.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="687.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="701.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="715.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="737.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="751.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="765.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="779.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<line x1="796.0" y1="457.0" x2="806.0" y2="457.0" stroke="#52677b" stroke-width="2.2"/>
+<line x1="810.0" y1="457.0" x2="820.0" y2="457.0" stroke="#52677b" stroke-width="2.2"/>
+<line x1="824.0" y1="457.0" x2="834.0" y2="457.0" stroke="#52677b" stroke-width="2.2"/>
+<rect x="837.0" y="451.0" width="12.0" height="12.0" fill="#1d4ed8"/>
+<circle cx="865.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="879.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="893.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<circle cx="907.0" cy="457.0" r="4.7" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
+<text x="1067.0" y="464.0" text-anchor="end" font-size="23" fill="#1d4ed8" font-weight="700">33 to 38</text>
 </svg>

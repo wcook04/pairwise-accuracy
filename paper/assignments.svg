@@ -2,8 +2,8 @@
 <title id="title">Same film predictions, two ways to score them</title>
 <desc id="desc">Exchanging the two answers increases mean log loss from 0.878 to 2.440 nats. A fair coin gives the midpoint, 1.659 nats.</desc>
 <rect width="960" height="296" fill="#ffffff"/>
-<text x="8.0" y="27.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">A    Intended answers</text>
-<text x="454.0" y="27.0" text-anchor="end" font-size="19" fill="#334155">Loss</text>
+<text x="8.0" y="27.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(a)  Matched answers</text>
+<text x="454.0" y="27.0" text-anchor="end" font-size="19" fill="#334155">Loss (nats)</text>
 <line x1="8.0" y1="41.0" x2="454.0" y2="41.0" stroke="#a9bdcc" stroke-width="1.0"/>
 <text x="114.0" y="82.0" text-anchor="end" font-size="21" fill="#1d4ed8" font-weight="700">cowboy</text>
 <line x1="132.0" y1="75.0" x2="222.0" y2="75.0" stroke="white" stroke-width="8.0"/>
@@ -19,8 +19,8 @@
 <rect x="217.0" y="122.0" width="10.0" height="10.0" fill="#007961"/>
 <text x="238.0" y="134.0" text-anchor="start" font-size="20" fill="#10283f">Finding Nemo</text>
 <text x="454.0" y="134.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">0.304</text>
-<text x="504.0" y="27.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">B    Exchanged answers</text>
-<text x="950.0" y="27.0" text-anchor="end" font-size="19" fill="#334155">Loss</text>
+<text x="504.0" y="27.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(b)  Swapped answers</text>
+<text x="950.0" y="27.0" text-anchor="end" font-size="19" fill="#334155">Loss (nats)</text>
 <line x1="504.0" y1="41.0" x2="950.0" y2="41.0" stroke="#a9bdcc" stroke-width="1.0"/>
 <text x="610.0" y="82.0" text-anchor="end" font-size="21" fill="#1d4ed8" font-weight="700">cowboy</text>
 <line x1="628.0" y1="75.0" x2="718.0" y2="127.0" stroke="white" stroke-width="8.0"/>
@@ -39,13 +39,13 @@
 <line x1="480.0" y1="6.0" x2="480.0" y2="150.0" stroke="#dbe4ed" stroke-width="2.0"/>
 <line x1="8.0" y1="161.0" x2="952.0" y2="161.0" stroke="#a9bdcc" stroke-width="1.0"/>
 <line x1="128.0" y1="228.0" x2="832.0" y2="228.0" stroke="#52677b" stroke-width="2.5"/>
-<text x="128.0" y="206.0" text-anchor="middle" font-size="21" fill="#1d4ed8" font-weight="700">A   Actual</text>
+<text x="128.0" y="206.0" text-anchor="middle" font-size="21" fill="#1d4ed8" font-weight="700">Matched</text>
 <circle cx="128.0" cy="228.0" r="8.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3.0"/>
 <text x="128.0" y="269.0" text-anchor="middle" font-size="24" fill="#1d4ed8" font-weight="700">0.878 nats</text>
-<text x="480.0" y="206.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Fair coin</text>
+<text x="480.0" y="206.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Random assignment</text>
 <circle cx="480.0" cy="228.0" r="8.0" fill="white" stroke="#10283f" stroke-width="3.0"/>
 <text x="480.0" y="269.0" text-anchor="middle" font-size="24" fill="#10283f" font-weight="700">1.659 nats</text>
-<text x="832.0" y="206.0" text-anchor="middle" font-size="21" fill="#a3480b" font-weight="700">B   Exchanged</text>
+<text x="832.0" y="206.0" text-anchor="middle" font-size="21" fill="#a3480b" font-weight="700">Swapped</text>
 <circle cx="832.0" cy="228.0" r="8.0" fill="#a3480b" stroke="#a3480b" stroke-width="3.0"/>
 <text x="832.0" y="269.0" text-anchor="middle" font-size="24" fill="#a3480b" font-weight="700">2.440 nats</text>
 </svg>

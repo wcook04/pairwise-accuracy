@@ -5,9 +5,9 @@
 <circle cx="15.0" cy="16.0" r="7.0" fill="white" stroke="#52677b" stroke-width="2.5"/>
 <text x="36.0" y="24.0" text-anchor="start" font-size="21" fill="#10283f">Unedited</text>
 <rect x="196.0" y="9.0" width="14.0" height="14.0" fill="#1d4ed8"/>
-<text x="223.0" y="24.0" text-anchor="start" font-size="21" fill="#10283f">Head zeroed</text>
+<text x="223.0" y="24.0" text-anchor="start" font-size="21" fill="#10283f">Ablated</text>
 <text x="1050.0" y="24.0" text-anchor="end" font-size="21" fill="#334155">Distractor choices out of 48</text>
-<text x="207.0" y="64.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Qwen3-4B  ·  head 32.0</text>
+<text x="207.0" y="64.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">(a)  Qwen3-4B, head 32.0</text>
 <line x1="207.0" y1="81.0" x2="207.0" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
 <text x="207.0" y="229.0" text-anchor="middle" font-size="17" fill="#334155">0</text>
 <line x1="271.8" y1="81.0" x2="271.8" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
@@ -38,7 +38,7 @@
 <circle cx="255.6" cy="188.0" r="6.0" fill="white" stroke="#52677b" stroke-width="2.3"/>
 <rect x="249.6" y="196.0" width="12.0" height="12.0" fill="#1d4ed8"/>
 <text x="597.0" y="202.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">9 to 9</text>
-<text x="647.0" y="64.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Qwen3-1.7B  ·  head 16.6</text>
+<text x="647.0" y="64.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">(b)  Qwen3-1.7B, head 16.6</text>
 <line x1="647.0" y1="81.0" x2="647.0" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>
 <text x="647.0" y="229.0" text-anchor="middle" font-size="17" fill="#334155">0</text>
 <line x1="711.8" y1="81.0" x2="711.8" y2="208.0" stroke="#dbe4ed" stroke-width="1.7"/>

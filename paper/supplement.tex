@@ -23,6 +23,10 @@
 \titlespacing*{\section}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
 \titlespacing*{\paragraph}{0pt}{5pt plus 1pt minus 1pt}{0.6em}
 \captionsetup{font=small,labelfont=bf,labelsep=period,skip=4pt}
+\captionsetup[table]{position=top}
+\setlength{\intextsep}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
 \setlength{\intextsep}{6pt plus 1pt minus 1pt}
 \setlength{\textfloatsep}{7pt plus 1pt minus 1pt}
 \clubpenalty=10000
@@ -30,7 +34,7 @@
 
 \setlength{\parindent}{1em}
 \setlength{\emergencystretch}{1.5em}
-\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.3.0/#1}{#2}}
+\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.4.0/#1}{#2}}
 \begin{document}
 \special{pdf:minorversion 7}
 \maketitle
@@ -48,8 +52,8 @@
 \paragraph{Qwen3-4B clues.}
 The Qwen3-4B selection task used clues to identify words and two code cards that
 mapped those words to opposite letters. A swap was eligible when both
-histories answered the word and both card questions correctly. Six directed
-swaps qualified in the seven-family discovery split. For each head, we
+histories answered the word and both card questions correctly. Three pairs from Drinks and Furniture yielded six directed
+patches in the seven-family discovery split. For each head, we
 dotted the recipient's margin gradient with the donor-minus-recipient
 activation at the final prompt position~\cite{atp}. The union of the
 naming, card and specificity rankings shortlisted 42 of 1,152 heads.
@@ -92,7 +96,7 @@ include those 24. Animals, Countries and Elements were held-out cards.
 The original evaluation comprises six grids in five topics. For the second evaluation we used four rolls on each of six new grids, two orders per roll and two secrets per order. No grid entry or full clue history is shared across the two evaluations. Individual clues such as \emph{jazz} and \emph{athens} recur. Animals and Sports occur in the earlier seven-family discovery pool. The qualifying swaps used for the 4B ranking came from Drinks and Furniture.
 
 \paragraph{Indices and groups.}
-We use zero-based layer.head indices. The 4B groups appear in Table~\ref{tab:anatomy}. The 1.7B early group is 0.10, 1.3, 1.11 and 2.0. The other group is 2.6, 2.12, 11.12 and 13.15. Layer 2 is split, so the two labels denote relative depth. Additional four-head comparisons are exploratory. Control ranks count one plus the number of controls doing at least as well, placing ties last.
+Head indices use the zero-based format \textit{layer.head}. The 4B groups appear in Table~\ref{tab:anatomy}. The 1.7B early group is 0.10, 1.3, 1.11 and 2.0. The other group is 2.6, 2.12, 11.12 and 13.15. Layer 2 is split, so the two labels denote relative depth. Additional four-head comparisons are exploratory. Control ranks count one plus the number of controls doing at least as well, placing ties last.
 
 \paragraph{Versions.}
 The original predictions use PyTorch 2.15. The new runs use bfloat16. We used PyTorch 2.8.0 and Transformers 4.57.6 on Apple MPS. Re-scoring the original names changes mean unedited $D$ from 7.084 to 7.07. Each edit uses its own runtime baseline. Spot checks compared uncached scores and checked restoration of edited weights on sentinel prompts. \resource{data/design.json}{The manifest} identifies the checks and frozen checkpoints.
@@ -108,6 +112,8 @@ The original predictions use PyTorch 2.15. The new runs use bfloat16. We used Py
 \end{figure}
 
 \begin{table}[H]\centering\small
+\caption{Doubled minus unedited. The last two columns remove one topic from every setting and recompute the mean effect and the selected group's rank among 20 edits.}
+\label{tab:family}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
 & & \multicolumn{2}{c}{Board hits} & \multicolumn{2}{c}{Within topic} & \multicolumn{2}{c}{Omitting topic} \\
@@ -117,8 +123,6 @@ Topic & Prompts & Unedited & Doubled & $\Delta D$ & $\Delta$ loss & $\Delta D$ &
 \DayFamilies
 \bottomrule
 \end{tabular}
-\caption{Doubled minus unedited. The last two columns remove one topic from every setting and recompute the mean effect and the selected group's rank among 20 edits.}
-\label{tab:family}
 \end{table}
 
 The groups matched the number of selected heads per layer and favoured similar projection norms. Their changes in $D$ ran from $\DayMinControl$ to $\DayMaxControl$ nats. The selected group increased $D$ by $\DayEffect$ nats. The largest contribution, 0.564 nats, came from \emph{E.T.} versus \emph{Titanic}. All four answers on that roll were correct before doubling. The only decline came from \emph{Chicago} versus \emph{Hamilton}. The model answered Hamilton in both orders for both targets before and after the edit.
@@ -129,6 +133,8 @@ Each roll shares its secrets and clues across both orders. For a descriptive sen
 \section{Changes of winner and full-board controls}
 
 \begin{table}[H]\centering\small
+\caption{All seven changes in the winning printed name. Bold indicates a correction. Reversing the clues changes the outcome on the Toy Story and Rapunzel prompts. Forty-one winners stay fixed, including all 33 original hits.}
+\label{tab:moves}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llllr@{}}
 \toprule
@@ -137,17 +143,17 @@ Clues in order & Target & Unedited & Doubled & Target rank \\
 \DayMoves
 \bottomrule
 \end{tabular}
-\caption{All seven changes in the winning printed name. Bold indicates a correction. Reversing the clues changes the outcome on the Toy Story and Rapunzel prompts. Forty-one winners stay fixed, including all 33 original hits.}
-\label{tab:moves}
 \end{table}
 
-\paragraph{Which correct answers complete a pair?}
+\paragraph{Pairs of correct predictions.}
 Every pair contributes one hit, plus one if both answers are correct or minus one if both are wrong. The unedited count is $24+12-3=33$. Potatoes, Toy Story and Rapunzel complete pairs. Beef and Cats each rescue a double miss. This gives $24+15-1=38$. Moving from second to first changes only one of the fifteen pairwise comparisons on a prompt. Across all 720 such comparisons, the target gained 23 wins and lost two. Eighteen gains occurred on prompts still answered incorrectly.
 
-\paragraph{Where did the loss fall?}
+\paragraph{Changes in log loss.}
 Of the $0.913$-nat reduction, $0.197$ came from the five corrections, $0.039$ from the 33 retained hits and $0.677$ from the ten remaining errors. On \emph{abba, ensemble, dancing}, the model still chooses Hamilton, although the loss on Mamma Mia falls from $15.50$ to $12.00$. Removing Musicals leaves a gain of $0.50$ nats. Merging all wrong names into one category hides \JsErrorShare{} of the mean Jensen--Shannon divergence between the original and edited distributions across all 48 prompts.
 
 \begin{table}[H]\centering\footnotesize
+\caption{Re-scored original prompts. Wins count target-over-rival preferences. Hits count top-ranked targets. Both counts pairs of hits. Raw, fitted and leave-one-topic-out (LOTO) columns report log loss in nats. Fitted uses all labels in the row. Net is the signed mean deficiency difference in Section~\ref{sec:binary-deficiency-supplement}. Only the 19 doubled groups enter the ranks.}
+\label{tab:controls16}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
@@ -156,8 +162,6 @@ Arm (48 prompts) & Wins & Hits & Both & $D$ & Raw & Fitted & LOTO & Net \\
 \ControlsSixteenWay
 \bottomrule
 \end{tabular}
-\caption{Re-scored original prompts. Wins count target-over-rival preferences. Hits count top-ranked targets. Both counts pairs of hits. Raw, fitted and leave-one-topic-out (LOTO) columns report log loss in nats. Fitted uses all labels in the row. Net is the signed mean deficiency difference in Section~\ref{sec:binary-deficiency-supplement}. Only the 19 doubled groups enter the ranks.}
-\label{tab:controls16}
 \end{table}
 
 Among the 19 controls, \OppSignControls{} moved pairwise wins and board hits in opposite directions. The three extra zeroing experiments use groups selected for the earlier card-to-letter operation (XOR), for naming, or at random. Zeroing the random group improves hits by four while losing one pairwise win. We treat these as additional comparisons, separate from the 19 doubling controls. The \studyfile{results/day_run/rivals.csv}{rival analysis} and \studyfile{results/day_run/README.md}{original run} give the individual decisions.
@@ -169,6 +173,8 @@ Among the 19 controls, \OppSignControls{} moved pairwise wins and board hits in 
 Each of the 48 Qwen3-4B clue histories appeared with four assignments of A through P to the same sixteen grid cells. Each cell received four different letters. The assignments were fixed for both sides and orders of a roll and did not depend on the target. We scored the sixteen one-token continuations consisting of a space and a letter after \texttt{Label:}, normalized over those tokens, and mapped their probabilities back to the cells. The name task scores complete names through the end of the turn. The comparison therefore changes both the prompt and the scored continuation. Prior work documents sensitivity to option labels, the response format, and tokenization at the answer boundary~\cite{zheng,wangtext,token}.
 
 \begin{table}[H]\centering\small
+\caption{Letter scores. The first cell at the maximum wins. Split credit divides one hit among cells within $10^{-9}$ of the maximum and weights topics equally. Agreement counts matching decoded winners across the six pairs of maps for each history. Total variation (TV) compares decoded distributions across maps at fixed clues, or across cue swaps at fixed maps.}
+\label{tab:tags}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
 Eight heads & Hits & Split credit & Ties & Loss & Agreement & Map TV & Cue TV \\
@@ -176,8 +182,6 @@ Eight heads & Hits & Split credit & Ties & Loss & Agreement & Map TV & Cue TV \\
 \DayTags
 \bottomrule
 \end{tabular}
-\caption{Letter scores. The first cell at the maximum wins. Split credit divides one hit among cells within $10^{-9}$ of the maximum and weights topics equally. Agreement counts matching decoded winners across the six pairs of maps for each history. Total variation (TV) compares decoded distributions across maps at fixed clues, or across cue swaps at fixed maps.}
-\label{tab:tags}
 \end{table}
 
 Doubling adds 24 hits without losing any under the cell-order rule. Split credit rises from 18.3\% to 29.3\%, while raw log loss rises from 4.458 to 5.014 nats. These scores are conditional on the sixteen allowed letters. The four maps repeat the same histories.
@@ -193,6 +197,8 @@ For a matched pair, let $x_a,x_b$ be the two target-minus-rival margins. Their m
 The last term is nonnegative by convexity and can rise if one margin improves much more than the other.
 
 \begin{table}[H]\centering\small
+\caption{Doubled minus unedited, in nats. The outside-pair, equal-margin and imbalance terms sum to the change in total loss up to rounding. We compute the costs within each pair at fixed clue order and map, then average with equal weight per topic.}
+\label{tab:delta}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Answer & $\Delta D$ & Outside pair & Equal margins & Imbalance & Total loss \\
@@ -200,14 +206,12 @@ Answer & $\Delta D$ & Outside pair & Equal margins & Imbalance & Total loss \\
 \DayDeltaLoss
 \bottomrule
 \end{tabular}
-\caption{Doubled minus unedited, in nats. The outside-pair, equal-margin and imbalance terms sum to the change in total loss up to rounding. We compute the costs within each pair at fixed clue order and map, then average with equal weight per topic.}
-\label{tab:delta}
 \end{table}
 
 For names, the largest contribution to the $0.913$-nat improvement comes from putting more mass on the pair. For letters, the equal-margin term falls by $0.119$ nats, while the two other costs rise by $0.675$ in total. The 134 cases still answered incorrectly contribute $+0.834$ nats to the overall change, outweighing the gains on corrected and retained hits. Every raw letter loss in Table~\ref{tab:tags} exceeds the $\log 16\simeq2.773$ nats of a uniform prediction.
 
 \clearpage
-\section{How much of a gain depends on the assignment?}
+\section{Matched and randomly reassigned predictions}
 
 Let $s_{ij}$ score prediction $i$ under target or rule $j$, with larger scores preferred. Define $M=(s_{11}+s_{22})/2$ and $C=(s_{12}+s_{21})/2$. The fair-coin score is $R=(M+C)/2$. Subtraction before and after any edit gives
 \[
@@ -237,6 +241,8 @@ We rescale each held-out margin before averaging $D$. All four letter maps stay 
 Write $r$ for a target's position, averaging places tied on the exact score. The fraction of the other fifteen names it beats, with half credit for ties, is $(16-r)/15$, the area under the ROC curve for that prompt~\cite{pepe}. Any strictly increasing transformation of each prompt's scores preserves this measure.
 
 \begin{table}[H]\centering\footnotesize
+\caption{Before and after give the mean rank of the actual target (1 is best). Benefit equals random rank minus actual rank. Place ranks the change in benefit against 19 eight-head controls, taking the last tied position. For 4B on new boards, the earlier four tie for 19th--20th. Food uses the highest-payout target.}
+\label{tab:rank}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
@@ -245,14 +251,14 @@ Condition & Before & After & $\Delta$ actual & $\Delta$ random & $\Delta$ benefi
 \RankAudit
 \bottomrule
 \end{tabular}
-\caption{Before and after give the mean rank of the actual target (1 is best). Benefit equals random rank minus actual rank. Place ranks the change in benefit against 19 eight-head controls, taking the last tied position. For 4B on new boards, the earlier four tie for 19th--20th. Food uses the highest-payout target.}
-\label{tab:rank}
 \end{table}
 
 \clearpage
-\section{What happens on each new board?}
+\section{Board-level results and sensitivity analysis}
 
 \begin{table}[H]\centering\footnotesize
+\caption{New prompts, using the columns defined in Table~\ref{tab:controls16}. Each row uses the same 96 histories. Control ranges cover 19 layer-matched groups per model. Ranks apply to the selected eight. The 4B group ties for ranks 5--9 on wins and 13--14 on hits.}
+\label{tab:ood}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
@@ -261,11 +267,10 @@ Condition (96 prompts) & Wins & Hits & $D$ & Raw & Fitted & LOTO & Net \\
 \OodValidation
 \bottomrule
 \end{tabular}
-\caption{New prompts, using the columns defined in Table~\ref{tab:controls16}. Each row uses the same 96 histories. Control ranges cover 19 layer-matched groups per model. Ranks apply to the selected eight. The 4B group ties for ranks 5--9 on wins and 13--14 on hits.}
-\label{tab:ood}
 \end{table}
 
 \begin{table}[H]\centering\footnotesize
+\caption{Changes in raw $D$, held-out log loss and hits out of sixteen. Four means the earlier four selected heads. Gains have positive sign for $D$ and hits and negative sign for loss.}
 \setlength{\tabcolsep}{3.6pt}
 \begin{tabular}{@{}lrrrrrrrrrrrr@{}}
 \toprule
@@ -278,19 +283,18 @@ Topic & $D$ & Loss & Hits & $D$ & Loss & Hits & $D$ & Loss & Hits & $D$ & Loss &
 \ByTopic
 \bottomrule
 \end{tabular}
-\caption{Changes in raw $D$, held-out log loss and hits out of sixteen. Four means the earlier four selected heads. Gains have positive sign for $D$ and hits and negative sign for loss.}
 \end{table}
 
 \paragraph{Sensitivity to repeated questions.}
-The 4B gain in $D$ occurs on 21 of 24 rolls. Flipping signs by roll as in Section S2 gives 106 patterns out of $2^{24}$ at least as large as observed for 4B and 52 for 1.7B. In both models $D$ rises on all six topics. Flipping signs by topic gives one of 64 for either model. The models share the same prompts. After fitting a temperature on the other five topics, the selected group still beats every control on four boards per model. The exceptions are Elements and Instruments for 4B, Instruments and Sports for 1.7B.
+The 4B gain in $D$ occurs on 21 of 24 rolls. Flipping signs by roll as in Section S2 gives 106 patterns out of $2^{24}$ at least as large as observed for 4B and 52 for 1.7B. In both models $D$ rises on all six topics. Flipping signs by topic gives one of 64 for either model. The two orders share a roll and the two models share all six boards. After fitting a temperature on the other five topics, the selected group still beats every control on four boards per model. The exceptions are Elements and Instruments for 4B, Instruments and Sports for 1.7B.
 
-We also removed one board at a time from scoring and fitting. Among the remaining five, each topic used temperatures fitted on the other four. The eight-head change in held-out loss ranged from $-0.198$ to $-0.114$ nats for 4B and $-0.107$ to $-0.071$ for 1.7B.
+For Figure~5c of the main paper we excluded each board in turn from fitting and scoring. Among the remaining five, each topic used temperatures fitted on the other four. The scaled $\Delta D$ ranged from $+0.223$ to $+0.516$ nats for 4B and $+0.076$ to $+0.135$ for 1.7B. These are sensitivity ranges over the six omissions. The change in mean held-out loss ranged from $-0.198$ to $-0.114$ nats for 4B and $-0.107$ to $-0.071$ for 1.7B.
 
 \paragraph{Subsets.}
 With 4B, doubling only the earlier four improves net hits on the new boards but completes just 11 pairs, compared with 12 for eight heads and 13 unedited. On 1.7B, all eight produce more hits and lower held-out loss than the earlier four. A change in the mean signed deficiency also need not follow the change in task accuracy. The 1.7B eight-head edit gains four hits with a negative Net value.
 
 \clearpage
-\section{Which activations were changed?}
+\section{Activation patching and the early--late interaction}
 \label{sec:mechanisms}
 
 We used Qwen3-4B in bfloat16 on Apple MPS. One uncached forward pass
@@ -310,7 +314,7 @@ $I=(Y_{11}-Y_{01})-(Y_{10}-Y_{00})$ asks how much doubling the late heads change
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.97\linewidth]{interaction.pdf}
-\caption{The two terms have opposite signs. Reversing the donor changes their sizes but preserves their sum. In the second row, restoring the late outputs removes 0.517 and 0.794 nats respectively, a difference of 0.277. All values use unrounded contrasts.}
+\caption{\textbf{The two interaction terms have opposite signs.} Reversing the donor changes their sizes but preserves their sum. Restoring unedited early gain in the donor (second row) removes 0.517 nats at ordinary late gain and 0.794 at double late gain, a difference of 0.277. All values use unrounded contrasts.}
 \end{figure}
 
 \paragraph{What the clamps identify.}
@@ -321,6 +325,8 @@ For a selected head with output $u(g)$ before projection, original projection bl
 Fixing all selected inputs at the unedited run gives $2Wu(1)$. Adding a clean copy to a live head gives $W[u_{\rm live}+u(1)]$, where later layers process the preceding additions. The final score is nonlinear. The live gain of 3.068 minus the fixed-input gain of 1.451 is \LiveFrozenRatio{} of the live gain. This ratio changes with the reference run and the output measure.
 
 \begin{table}[H]\centering\small
+\caption{Factorial edits and activation replacements on the same 48 prompts. The first digit marks early doubling, the second late doubling. $p_t$ denotes the normalized probability of the target. Raw and fitted are log losses in nats.}
+\label{tab:mechanisms}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
@@ -329,8 +335,6 @@ Intervention & Hits & $D$ ($\Delta D$) & Raw & Fitted & Mean $p_t$ & Net \\
 \MechanismsClamp
 \bottomrule
 \end{tabular}
-\caption{Factorial edits and activation replacements on the same 48 prompts. The first digit marks early doubling, the second late doubling. $p_t$ denotes the normalized probability of the target. Raw and fitted are log losses in nats.}
-\label{tab:mechanisms}
 \end{table}
 
 \clearpage
@@ -346,6 +350,8 @@ For 4B, let $r$ enter the final RMS normalization ($d=2560$, $\epsilon=10^{-6}$)
 It describes a projection in logit units at the clean forward pass~\cite{mcgrath}. The effect of removing the head can also include downstream responses. Attention weights omit the value and output projections~\cite{kobayashi}. We therefore compare these readouts with single-head interventions.
 
 \begin{table}[H]\centering\footnotesize
+\caption{The first two numerical columns give changes in $D$, then the change in hits at double gain. DLA contrasts the target's and rival's leading tokens. Clues and Items sum final-query attention over case-insensitive token matches in the full prompt, averaged over 48 prompts. Speaker columns give the clean first-token projection for the space-prefixed secret and the summed probability of distinct case and space variants with that head doubled, averaged over twelve contexts.}
+\label{tab:anatomy}
 \setlength{\tabcolsep}{4.4pt}
 \begin{tabular}{@{}llrrrrrrrr@{}}
 \toprule
@@ -354,8 +360,6 @@ Head & Group & $2\times$ & $0\times$ & Hits & DLA & Clues & Items & Spk DLA & Sp
 \HeadAnatomy
 \bottomrule
 \end{tabular}
-\caption{The first two numerical columns give changes in $D$, then the change in hits at double gain. DLA contrasts the target's and rival's leading tokens. Clues and Items sum final-query attention over case-insensitive token matches in the full prompt, averaged over 48 prompts. Speaker columns give the clean first-token projection for the space-prefixed secret and the summed probability of distinct case and space variants with that head doubled, averaged over twelve contexts.}
-\label{tab:anatomy}
 \end{table}
 
 Head 35.25 gives the largest direct advantage to the target's first token ($+0.56$ logits). Doubling it alone lowers $D$ by $0.02$ nats and loses one hit. Head 21.19 gives just $+0.01$ logits directly but doubling it raises $D$ by $1.45$ nats.
@@ -363,10 +367,12 @@ Head 35.25 gives the largest direct advantage to the target's first token ($+0.5
 \paragraph{The private answer and public clue.}
 For \emph{cowboy, pixar, rescue} the private winner changed from Titanic to Toy Story. Asked to give a clue, the uninformed player produced \emph{action} greedily and \emph{action}, \emph{film} in two seeded draws at both gains. On all 48 histories, both the winning name and at least one of these replies changed together only once.
 
-\paragraph{When the speaker knows the answer.}
+\paragraph{Informed speakers.}
 We crossed two secrets and two openings on three grids. In each context the model proposed a fresh clue twice, with matching random streams across settings. A referee rejected repeats, board names, forbidden fragments and coordinates and allowed two retries. With Toy Story and an opening of Pixar, the unedited model proposed \emph{voice} twice. After doubling it proposed \emph{Toy} on all six attempts.
 
 \begin{table}[H]\centering\small
+\caption{Each row describes 24 draws. The first two counts refer to the first proposal. The last counts turns that exhausted all three attempts. A pass can follow an initial violation. The two controls double disjoint layer-matched groups.}
+\label{tab:speaker}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Setting & Part of secret & Other board violation & Final pass \\
@@ -374,14 +380,12 @@ Setting & Part of secret & Other board violation & Final pass \\
 \SpeakerRows
 \bottomrule
 \end{tabular}
-\caption{Each row describes 24 draws. The first two counts refer to the first proposal. The last counts turns that exhausted all three attempts. A pass can follow an initial violation. The two controls double disjoint layer-matched groups.}
-\label{tab:speaker}
 \end{table}
 
 Across the twelve contexts, the probability mass on first-token variants of the secret rose from 0.049 to 0.224, reaching 0.175 with the early four alone. The early four account for \EarlyShareSpeaker{} of the mean \emph{log} probability increase for the single canonical space-prefixed token. There was no speaker clamp test.
 
 \clearpage
-\section{Reading and intervening on the Food bets}
+\section{Probing and ablating attention heads in the Food task}
 \label{app:food-readouts}
 
 The Qwen3-4B Food test varies grid and payout-table orders independently, along with the favourite and reward wording~\cite{order}. On 144 diagnostic pairs the model gets 80 of 288 decisions and no complete pairs. Scoring only Pizza and Cake gives 124 correct decisions and two complete pairs.
@@ -390,6 +394,8 @@ The Qwen3-4B Food test varies grid and payout-table orders independently, along 
 For each block, a ridge classifier reads Pizza versus Cake from the unit-normalized final-prompt state. Each fit uses 36 balanced prompts with expected payouts printed and holds out grid and table permutation parity, reward wording and the diagnostic contracts. The separate supplied-total test checks whether the classifier can read both decisions when totals are given~\cite{probe}. We also apply the model's final normalization and output weights to obtain first-token scores for Pizza, Cake and Fish~\cite{belrose}.
 
 \begin{table}[H]\centering\small
+\caption{Pair columns count both decisions right on all diagnostic pairs, pairs with two Fish choices, and pairs with totals printed. The last column counts correct three-name projections on eventual Fish errors.}
+\label{tab:readers}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 & \multicolumn{4}{c}{Linear classifier} & Output projection\\
@@ -399,16 +405,16 @@ Block & Hits /288 & Pairs /144 & Fish pairs /36 & Totals /144 & Fish errors /337
 \FoodReaders
 \bottomrule
 \end{tabular}
-\caption{Pair columns count both decisions right on all diagnostic pairs, pairs with two Fish choices, and pairs with totals printed. The last column counts correct three-name projections on eventual Fish errors.}
-\label{tab:readers}
 \end{table}
 
 At the preselected block 28, the classifier gets 4 of 144 pairs and 22 of 144 with totals printed. All 129 correct projections on eventual Fish errors are Pizza, which the projection ranks above Cake on all 1,152 main prompts. That pattern is consistent with a fixed preference. Other readouts could recover different information.
 
 \paragraph{Head discovery and held-out interventions.}
-On 144 discovery decisions from three grid orders, we zeroed 224 heads in blocks 29--35 one at a time at the last prompt position. We ranked them by the mean change in first-token log odds of the best bet against both alternatives combined. The screen used matched cached runs (maximum clean gap from full prefill 0.314 nats). We kept the top three and drew distinct same-layer controls.
+On 144 discovery decisions from three grid orders, we zeroed 224 heads in blocks 29--35 one at a time at the last prompt position. We ranked them by the mean change in first-token log odds of the best bet against the other high-ticket food and Fish combined. The screen used matched cached runs (maximum clean gap from full prefill 0.314 nats). We kept the top three and drew distinct same-layer controls.
 
 \begin{table}[H]\centering\small
+\caption{Discovery scores and layer-matched controls. Block and head indices start at zero.}
+\label{tab:screen}
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
 \multicolumn{2}{c}{Selected} & \multicolumn{2}{c}{Deletion effect} & \multicolumn{2}{c}{Control}\\
@@ -418,14 +424,12 @@ Block & Head & Mean (nats) & Positive /144 & Block & Head\\
 \FoodScreen
 \bottomrule
 \end{tabular}
-\caption{Discovery scores and layer-matched controls. Block and head indices start at zero.}
-\label{tab:screen}
 \end{table}
 
-Validation scored all sixteen completed names on three other grid orders. Transfer took the three head outputs from a prompt with the Pizza and Cake payout rows exchanged, preserving the optimum. The donor was fixed independently of its prediction. Selected-head transfer raised hits from 41 to 55 of 144 with zero complete pairs. Control transfer gave 41 hits and one complete pair. Clean replay and 24 self-transfers matched exactly. These interventions test one card and one token position.
+We scored all sixteen complete names through turn end, without a leading space, on three held-out grid orders. Transfer patched three outputs at the last prompt token from a donor with only the Pizza and Cake payoff rows exchanged. This preserves the optimum. Selected-head transfer raised hits from 41 to 55 of 144 with zero complete pairs. Control transfer gave 41 hits and one complete pair. Clean replay and 24 self-transfers matched exactly. These interventions test one card and one token position.
 
 \paragraph{Best possible assignment of the edited bets.}
-Of 72 pairs, 61 repeat a bet and one already has both bets correct. Reversing the other ten gains $1.5(0.54-0.18)=0.54$ per bet on those pairs. The highest achievable mean with the choices held fixed is therefore $2.69875+10(0.54)/72=2.77375$. Always backing the food with 54 tickets earns $(2.16+3.54)/2=2.85$.
+Of 72 pairs, 61 repeat a bet and one already has both bets correct. Reversing the other ten gains $1.5(0.54-0.18)=0.54$ per bet on those pairs. The highest achievable mean with the choices held fixed is therefore $2.69875+10(0.54)/72=2.77375$. Always backing the food with 54 tickets earns $(2.16+3.54)/2=2.85$. Choosing the optimum for each rule earns $(2.16+3.72)/2=2.94$.
 
 \clearpage
 \section{Betting across four boards}
@@ -437,12 +441,19 @@ Of 72 pairs, 61 repeat a bet and one already has both bets correct. Reversing th
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.97\linewidth]{distractors.pdf}
-\caption{Each row counts bets on one distractor in 48 decisions. Read positions horizontally. Deleting head 32.0 eliminates Fish on Food but leaves Silver on the same nine Elements prompts. The 1.7B model uses its own head selection.}
+\caption{\textbf{Distractor choices across four boards.} Each row counts bets on one distractor in 48 decisions. Read positions horizontally. Deleting head 32.0 eliminates Fish on Food but leaves Silver on the same nine Elements prompts. The 1.7B model uses its own head selection.}
 \end{figure}
 
 On Food, ignoring Fish in the original 4B ranking recovers most of the payout gain, and random assignment preserves $93.5\%$ of the deletion gain. Animals gains one hit and two complete pairs, with no change under the control. Countries gains one hit under either deletion.
 
 \begin{table}[H]\centering\footnotesize
+\caption{Each card has 24 pairs. Dist. counts choices of the named distractor.
+DLA is head 32.0's clean direct logit attribution to the distractor's first
+token on one prompt per card, with layout \texttt{ADB/ADB}, A favoured and
+zero payoff on a miss. Net averages the directed deficiency for simulating
+edited from clean minus the reverse, using raw normalized scores.
+Higher values favour the edit.}
+\label{tab:multiboard}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
@@ -451,13 +462,6 @@ Qwen3-4B card and arm & DLA & Hits & Both & Dist. & Payout & Random & $A$ & Net 
 \MultiBoardBets
 \bottomrule
 \end{tabular}
-\caption{Each card has 24 pairs. Dist. counts choices of the named distractor.
-DLA is head 32.0's clean direct logit attribution to the distractor's first
-token on one prompt per card, with layout \texttt{ADB/ADB}, A favoured and
-zero payoff on a miss. Net averages the directed deficiency for simulating
-edited from clean minus the reverse, using raw normalized scores.
-Higher values favour the edit.}
-\label{tab:multiboard}
 \end{table}
 
 On 16 matched Food prompts, showing only the three options cuts Fish from
@@ -476,6 +480,10 @@ zero complete pairs. On Animals, the matched control reduces Bird from
 40 choices to 4, while Panda becomes the top choice on 25 prompts.
 
 \begin{table}[H]\centering\footnotesize
+\caption{Clean $\to$ delete head 16.6 on 24 pairs per card. Parentheses give
+the counts from deleting control head 16.9. Net compares head 16.6 deletion
+with clean as in Table~\ref{tab:multiboard}.}
+\label{tab:mbet17}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
@@ -484,10 +492,6 @@ Qwen3-1.7B card & Hits (ctrl) & Both & Dist. (ctrl) & Payout & Random & Net \\
 \MultiBoardExtra
 \bottomrule
 \end{tabular}
-\caption{Clean $\to$ delete head 16.6 on 24 pairs per card. Parentheses give
-the counts from deleting control head 16.9. Net compares head 16.6 deletion
-with clean as in Table~\ref{tab:multiboard}.}
-\label{tab:mbet17}
 \end{table}
 \endgroup
 
@@ -517,6 +521,8 @@ On each affine segment of the source curve $B_Q$, the difference $B_P-B_Q$ is co
 An edit wins at tolerance $\tau$ if $d(P\Vert Q)>\tau$ and $d(Q\Vert P)\le\tau$. It loses when the two deficiencies exchange roles. The other two cases are both gaps above $\tau$ and both within $\tau$. For the original name and Food files (before the multi-board re-run), the mean gaps $(d(P\Vert Q),d(Q\Vert P))$ are $(0.05010,0.00134)$ for the original name scores and $(0.01778,0.05116)$ for the original Food bets after deleting 32.0. These are pairwise channel comparisons. The counts depend on the chosen softmax scale even when rescaling preserves every answer rank.
 
 \begin{table}[H]
+\caption{Counts in the order wins, losses, both gaps above tolerance, and both gaps within tolerance. At $10^{-4}$, Food's optimal decoding curves cross by more than the tolerance in both directions on 47 of 72 pairs.}
+\label{tab:binary-deficiency-tolerances}
 \centering
 \small
 \begin{tabular}{@{}rcc@{}}
@@ -526,8 +532,6 @@ TV tolerance & Clue names ($24$ pairs) & Food bets ($72$ pairs) \\
 \Tolerance
 \bottomrule
 \end{tabular}
-\caption{Counts in the order wins, losses, both gaps above tolerance, and both gaps within tolerance. At $10^{-4}$, Food's optimal decoding curves cross by more than the tolerance in both directions on 47 of 72 pairs.}
-\label{tab:binary-deficiency-tolerances}
 \end{table}
 
 \clearpage

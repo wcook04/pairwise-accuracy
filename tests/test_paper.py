@@ -41,10 +41,42 @@ class Paper(unittest.TestCase):
                 for tag in ("title", "desc"):
                     self.assertTrue(svg.findtext(f"{{*}}{tag}[@id='{tag}']"))
 
+    def test_citations_and_internal_references(self):
+        for doc in ("report", "supplement"):
+            text = (PAPER / f"{doc}.tex").read_text(encoding="utf-8")
+            refs = re.findall(r"\\bibitem\{([^}]+)\}", text)
+            cites = [key for group in re.findall(r"\\cite\{([^}]+)\}", text) for key in group.split(",")]
+            self.assertEqual(len(refs), len(set(refs)))
+            self.assertEqual(set(refs), set(cites))
+            labels = re.findall(r"\\label\{([^}]+)\}", text)
+            self.assertEqual(len(labels), len(set(labels)))
+            self.assertFalse(set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}", text)) - set(labels))
+
+    def test_single_head_heatmap(self):
+        # Compare the annotated cells to the independent row layout of Table S10.
+        table = extensions.results(self.ext)["HeadAnatomy"]
+        expected = []
+        for line in table.splitlines():
+            head, _, doubled, ablated, *_ = line.split(" & ")
+            expected.extend([head, ablated, doubled])
+        self.assertEqual(len(expected), 24)
+        svg = ElementTree.parse(PAPER / "mechanisms.svg").getroot()
+        cells = [item.text.replace("−", "-") for item in svg.findall("{*}text")]
+        start = cells.index("Double (2×)") + 1
+        self.assertEqual(cells[start : start + len(expected)], expected)
+        with self.assertRaises(ValueError):
+            figures._heat_color(2.1)
+
     def test_food_pair_outcomes(self):
         pairs = bets.validation()
         self.assertEqual(figures.bet_outcomes(pairs, "top"), (55, 6, 0, 11))
         self.assertEqual(figures.bet_outcomes(pairs, "target_1"), (61, 10, 1, 0))
+        transitions = Counter(
+            (figures._bet_category(p, "top"), figures._bet_category(p, "target_1")) for p in pairs
+        )
+        self.assertEqual(
+            transitions, {(0, 0): 52, (0, 1): 2, (0, 2): 1, (1, 0): 1, (1, 1): 5, (3, 0): 8, (3, 1): 3}
+        )
 
     def test_controls_including_ties(self):
         for model, expected in (("exp3a", ("1", "9", "13–14")), ("exp3b", ("1", "1", "1"))):
@@ -462,6 +494,8 @@ class Paper(unittest.TestCase):
                     grouped[arm][row["topic"]].append(row)
                 self.assertEqual(set(grouped[arm]), set(extensions.OOD_TOPICS))
             changes = []
+            plotted = {name: (margin, loss) for name, margin, loss in figures.omission_effects(arms)}
+            self.assertEqual(set(plotted), set(extensions.OOD_TOPICS))
             for omitted in extensions.OOD_TOPICS:
                 retained = [topic for topic in extensions.OOD_TOPICS if topic != omitted]
 
@@ -474,6 +508,11 @@ class Paper(unittest.TestCase):
 
                 before, after = refit("unedited"), refit("doubled")
                 changes.append(after[0] - before[0])
+                margin, loss = plotted[omitted]
+                self.assertAlmostEqual(loss, changes[-1])
+                self.assertAlmostEqual(margin, 2 * ((after[1] - before[1]) - changes[-1]))
+                self.assertLess(loss, 0)
+                self.assertGreater(margin, 0)
                 if experiment == "exp3a" and omitted == "landmarks":
                     self.assertAlmostEqual(after[1] - before[1], -0.011, places=3)
             self.assertEqual((f"{min(changes):.3f}", f"{max(changes):.3f}"), published)
