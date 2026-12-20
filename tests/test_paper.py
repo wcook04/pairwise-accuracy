@@ -21,12 +21,12 @@ class Paper(unittest.TestCase):
 
     def test_published_tables_and_figures(self):
         self.assertEqual(evidence(self.ext), (PAPER / "evidence.tex").read_text(encoding="utf-8"))
-        self.assertEqual(check_tables(evidence(self.ext)), 21)
+        self.assertEqual(check_tables(evidence(self.ext)), 23)
         check_figures(self.ext)
 
     def test_figures_in_reading_order(self):
-        main = ("movies", "assignments", "mechanisms", "boards", "calibration", "betting", "controls_ood")
-        supplement = ("gain", "interaction", "distractors")
+        main = ("movies", "assignments", "mechanisms", "boards", "controls_ood", "betting", "bounds")
+        supplement = ("gain", "interaction", "distractors", "calibration")
         for document, order in (("report", main), ("supplement", supplement)):
             source = (PAPER / f"{document}.tex").read_text(encoding="utf-8")
             names = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\.pdf\}", source)
@@ -517,6 +517,98 @@ class Paper(unittest.TestCase):
                     self.assertAlmostEqual(after[1] - before[1], -0.011, places=3)
             self.assertEqual((f"{min(changes):.3f}", f"{max(changes):.3f}"), published)
 
+    def test_hit_assignment_and_recovery(self):
+        expected = [
+            (48, 33, 38, 4, 5, 3, 2, 33, 38),
+            (96, 46, 44, 14, 9, -3.5, 1.5, 51, 45),
+            (96, 10, 14, 11, 8, 0.5, 3.5, 13, 15),
+            (144, 41, 63, 58, 81, 22.5, -0.5, 61, 83),
+        ]
+        for (_, n, b, a), ref in zip(extensions.decision_comparisons(self.ext), expected, strict=True):
+            random = a["random"] - b["random"]
+            benefit = a["benefit"] - b["benefit"]
+            self.assertEqual(random + benefit, a["matched"] - b["matched"])
+            self.assertEqual(
+                (
+                    n,
+                    b["matched"],
+                    a["matched"],
+                    b["swapped"],
+                    a["swapped"],
+                    random,
+                    benefit,
+                    b["best"],
+                    a["best"],
+                ),
+                ref,
+            )
+        # Different pairs can require opposite assignments, so max of sums is inadequate.
+        self.assertEqual(extensions.assignment_totals([(0, 2), (2, 0)])["best"], 4)
+        repeat = self.ext["exp1"]["res"]
+        for arm in ("unedited", "doubled"):
+            self.assertEqual(sum(r["top"] == r["rival"] for r in repeat[arm]["rows"]), 5)
+        arms = self.ext["exp3a"]["res"]
+        drops = []
+        for removed in extensions.OOD_TOPICS:
+            totals = []
+            for arm in ("unedited", "doubled"):
+                rows = [r for r in arms[arm]["rows"] if r["topic"] != removed]
+                totals.append(
+                    extensions.choice_totals(
+                        paired(rows, ("pair", "order"), "side", ("0", "1")), "top", "target"
+                    )
+                )
+            old, new = totals
+            drops.append(old["best"] - new["best"])
+            self.assertEqual(new["best"] >= old["matched"], removed in ("elements", "landmarks"))
+        self.assertEqual(drops, [6, 6, 2, 4, 5, 7])
+
+    def test_joint_changes(self):
+        for key, expect in (("exp3a", (8, 4, 2)), ("exp3b", (10, 2, 9))):
+            arms = self.ext[key]["res"]
+            a, b = (extensions.keyed(arms[k]["rows"]) for k in ("unedited", "doubled"))
+            changes = Counter((a[k]["hit"] != b[k]["hit"], a[k]["win"] != b[k]["win"]) for k in a)
+            self.assertEqual((changes[True, False], changes[True, True], changes[False, True]), expect)
+        sports = {k: r for k, r in a.items() if k[0] == "19"}
+        self.assertEqual(len(sports), 4)
+        for k, r in sports.items():
+            self.assertEqual(r["top"], "Golf")
+            self.assertTrue(r["win"] and b[k]["win"] and b[k]["hit"])
+            self.assertIn(b[k]["top"], {"Rowing", "Swimming"})
+
+    def test_omission_and_scaling_ranks(self):
+        ranks = list(extensions.omission_rows(self.ext))
+        self.assertEqual(len(ranks), 6)
+        self.assertTrue(all(row[1] == row[4] == row[5] == "1" for row in ranks))
+        self.assertEqual(sum(row[6] == "1" for row in ranks), 2)
+        self.assertEqual(ranks[1][2], "15--17")
+        checks = list(extensions.scale_rows(self.ext))
+        self.assertEqual([r[2] for r in checks], ["+0.582", "+0.326", "+0.290", "+0.048", "+0.109", "+0.105"])
+        self.assertEqual([r[4] for r in checks[:3]], ["+0.151", "+0.017", "-0.028"])
+        self.assertTrue(all(r[-2:] == (1, 1) for r in checks))
+        row = {"z": [0, 1, 2], "ti": 1, "ri": 2}
+        self.assertEqual(extensions.standardized(row), extensions.standardized({**row, "z": [7, 9, 11]}))
+
+    def test_patch_changes_and_near_ties(self):
+        arms = self.ext["exp2a"]["res"]
+        seen = []
+        for start, end, answer in (
+            ("00_clean", "00_clamp_L_to_10", "Toy Story"),
+            ("10_E_2x", "10_clamp_L_to_00", "China"),
+            ("01_L_2x", "01_clamp_L_to_11", "Rapunzel"),
+            ("11_EL_2x", "11_clamp_L_to_01", "Potatoes"),
+        ):
+            old, new = (extensions.keyed(arms[k]["rows"]) for k in (start, end))
+            changed = [k for k, r in old.items() if r["hit"] != new[k]["hit"]]
+            self.assertEqual([old[k]["target"] for k in changed], [answer])
+            for k, r in old.items():
+                if r["top"] != new[k]["top"]:
+                    margins = [max(v["z"]) - sorted(v["z"])[-2] for v in (r, new[k])]
+                    seen.append((r["target"], min(margins)))
+        self.assertEqual(len(seen), 6)
+        self.assertEqual([t for t, g in seen if g <= 0.01], ["Toy Story"])
+        self.assertAlmostEqual(min(g for t, g in seen), 4.072e-7, places=10)
+
     def test_release_design(self):
         design = json.loads((ROOT / "data" / "design.json").read_text(encoding="utf-8"))
         self.assertEqual(len(design["datasets"]), 9)
@@ -615,6 +707,36 @@ class FoodAccounting(unittest.TestCase):
             self.assertEqual(max(totals, key=totals.get), zero["favourite"])
             self.assertEqual(totals[zero["favourite"]], 570)
         self.assertEqual(bets.returns(self.pairs, "favourite")["hits"], len(self.pairs))
+
+    def test_extreme_payouts_and_grid_order(self):
+        def totals(pairs):
+            return [extensions.assignment_totals(bets.pair_payouts(pairs, k)) for k in ("top", "target_1")]
+
+        before, after = totals(self.pairs)
+        self.assertEqual(
+            (before["worst"], before["best"], after["worst"], after["best"]), (33072, 35004, 38754, 39942)
+        )
+        self.assertEqual(bets.pooled_ceiling(self.pairs, "target_1"), 41886)
+        self.assertEqual(after["worst"] - before["best"], 3750)
+        for grid in ("1", "2", "5"):
+            old, new = totals([p for p in self.pairs if p[0]["grid"] == grid])
+            self.assertGreater(new["worst"], old["best"])
+        with self.assertRaises(ValueError):
+            list(bets.pair_payouts([tuple(reversed(self.pairs[0]))], "top"))
+
+    def test_simple_food_reranking(self):
+        for shift, expected, dist in [(0, 141, 0.03761235), (bets.CAKE_SHIFT, 143, 0.01721029)]:
+            n, error = bets.reranking(shift)
+            self.assertEqual(n, expected)
+            self.assertAlmostEqual(error, dist)
+        keys = (*bets.KEYS, "wrong_pay")
+        optimal = {tuple(r[k] for k in keys): r["optimal"] for r in self.rows}
+        wins = Counter()
+        for r in read("bet_scores", 720):
+            target = optimal[tuple(r[k] for k in keys)]
+            other = "Cake" if target == "Pizza" else "Pizza"
+            wins[r["arm"]] += float(r[target]) > float(r[other])
+        self.assertEqual((wins["clean"], wins["target_1"]), (62, 63))
 
     def test_mask_removes_only_fish_from_clean_scores(self):
         keys = (*bets.KEYS, "wrong_pay")

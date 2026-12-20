@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from statistics import mean
 
 REVISION = "09961dcfd4f6ff22b923e0aefd3ebdb2766787aa"
 ARMS = {"unedited": "clean", "doubled": "top_xor_2x", "zeroed": "top_xor_0x"}
@@ -148,7 +149,16 @@ def bets(out, food):
     source = food.DATA
     rows, scores, _ = food.baseline(food.tc.load(source / food.BASE))
     food.readers(rows, food.tc.load(source / food.READERS))
-    selection, _, held = food.interventions(rows, scores, food.tc.load(source / food.PATCHES))
+    patches = food.tc.load(source / food.PATCHES)
+    selection, _, held = food.interventions(rows, scores, patches)
+    # Clean, then blocks 29 to 35 in head order. Scores start with Pizza, Cake.
+    from analysis.bets import CAKE_SHIFT
+
+    screen = patches["discovery"]
+    i = 1 + (32 - 29) * 32
+    shift = mean((z[i][1] - z[i][0]) - (z[0][1] - z[0][0]) for _, _, _, z in screen)
+    if len(screen) != 144 or abs(shift - CAKE_SHIFT) > 1e-12:
+        raise ValueError("Incorrect discovery shift for the Food reranking check")
     archived = (source / food.CSV).read_text(encoding="utf-8")
     if food.pairs(rows, held) != archived:
         raise ValueError("Archived bets differ")
@@ -166,9 +176,7 @@ def bets(out, food):
             decoders.append(("Pizza" if v > 0 else "Cake" if v < 0 else "tie") if switch else "")
             if r["tag"] == "main":
                 z = r["projected_logits"][block]
-                projections.append(
-                    food.heads.TARGETS[z.index(max(z))] if z.count(max(z)) == 1 else "tie"
-                )
+                projections.append(food.heads.TARGETS[z.index(max(z))] if z.count(max(z)) == 1 else "tie")
             else:
                 projections.append("")
         probes.append(
@@ -193,9 +201,7 @@ def bets(out, food):
         "reader20 reader24 reader28 reader32 reader35 top20 top24 top28 top32 top35",
         probes,
     )
-    controls = {
-        tuple(h): k[1] for h, k in zip(selection["selected"], selection["controls"], strict=True)
-    }
+    controls = {tuple(h): k[1] for h, k in zip(selection["selected"], selection["controls"], strict=True)}
     save(
         out,
         "screen.csv",
@@ -219,7 +225,7 @@ if __name__ == "__main__":
 
     if git("rev-parse", "HEAD") != REVISION or git("status", "--porcelain"):
         parser.error("Use an unmodified v0.1.1 archive")
-    sys.path[:0] = [str(root), str(root / "src")]
+    sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(root), str(root / "src")]
     from scripts.last_word import day_results, food_replay, speaker_replay
 
     args.out.mkdir(parents=True)

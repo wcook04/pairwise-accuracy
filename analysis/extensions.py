@@ -1,9 +1,9 @@
 """Compute the study comparisons from saved model outputs and format the tables."""
 
 from collections import Counter, defaultdict
-from statistics import mean
+from statistics import mean, pstdev
 
-from . import audit, clues, paired, read, table
+from . import audit, bets, clues, paired, read, table
 
 OOD_TOPICS = ("animals", "astronomy", "elements", "instruments", "landmarks", "sports")
 BET_CARDS = ("food", "animals", "countries", "elements")
@@ -564,12 +564,12 @@ def results(data=None):
         ("10_E_2x", "Early 4 doubled (10)"),
         ("01_L_2x", "Late 4 doubled (01)"),
         ("11_EL_2x", "All 8 doubled (11)"),
-        ("11_frozen_2x", r"All doubled, clean inputs"),
+        ("11_frozen_2x", r"All doubled, clean outputs"),
         ("11_add_clean_copy", r"Add clean copy to live heads"),
-        ("10_clamp_L_to_00", r"Early doubled, late inputs from $00$"),
-        ("11_clamp_L_to_01", r"All doubled, late inputs from $01$"),
-        ("00_clamp_L_to_10", r"Clean, late inputs from $10$"),
-        ("01_clamp_L_to_11", r"Late doubled, inputs from $11$"),
+        ("10_clamp_L_to_00", r"Early doubled, late outputs from $00$"),
+        ("11_clamp_L_to_01", r"All doubled, late outputs from $01$"),
+        ("00_clamp_L_to_10", r"Clean, late outputs from $10$"),
+        ("01_clamp_L_to_11", r"Late doubled, late outputs from $11$"),
     ):
         r = e2a["res"][key]
         bw_s = "---" if key == "00_clean" else f"{r['bw']['net']:+.3f}"
@@ -722,6 +722,8 @@ def results(data=None):
         Tolerance=blackwell_tolerance_rows(d),
         ByTopic=topic_rows(d),
         ControlsSixteenWay=table(e1_rows),
+        ScaleChecks=table(scale_rows(d)),
+        OmittedBoards=table(omission_rows(d)),
         MechanismsClamp=table(mech_rows),
         HeadAnatomy=table(head_rows),
         MultiBoardBets=table(mbet_rows),
@@ -935,3 +937,130 @@ def transition_rows(summary):
         ]
         rows.append(" & ".join(cells) + r" \\")
     return "\n".join(rows)
+
+
+def assignment_totals(outcomes):
+    """Sum pair totals. Each pair can choose its own assignment, independently."""
+    values = list(outcomes)
+    if not values:
+        raise ValueError("Expected at least one pair")
+    m, c = map(sum, zip(*values, strict=True))
+    return {
+        "matched": m,
+        "swapped": c,
+        "random": (m + c) / 2,
+        "benefit": (m - c) / 2,
+        "worst": sum(map(min, values)),
+        "best": sum(map(max, values)),
+    }
+
+
+def choice_totals(pairs, choice, target):
+    def hits(a, b):
+        if a[target] == b[target]:
+            raise ValueError("Expected distinct targets in each pair")
+        return (
+            (a[choice] == a[target]) + (b[choice] == b[target]),
+            (a[choice] == b[target]) + (b[choice] == a[target]),
+        )
+
+    return assignment_totals(hits(a, b) for a, b in pairs)
+
+
+def decision_comparisons(data):
+    for name, arms in (
+        ("Original · 4B", data["archived"]["names"]),
+        ("New · 4B", data["exp3a"]["res"]),
+        ("New · 1.7B", data["exp3b"]["res"]),
+    ):
+        rows = [arms[a]["rows"] for a in ("unedited", "doubled")]
+        yield (
+            name,
+            len(rows[0]),
+            *(
+                choice_totals(paired(rr, ("pair", "order"), "side", ("0", "1")), "top", "target")
+                for rr in rows
+            ),
+        )
+    held = bets.validation()
+    yield "Food · 4B", len(held) * 2, *(choice_totals(held, k, "optimal") for k in ("top", "target_1"))
+
+
+def _by_board(arms):
+    groups = {}
+    for k, arm in arms.items():
+        if k in ("unedited", "doubled") or k.startswith("ctrl_"):
+            groups[k] = {t: [r for r in arm["rows"] if r["topic"] == t] for t in OOD_TOPICS}
+    return groups
+
+
+def omitted_ranks(arms):
+    """Refit each arm after dropping a board. Ties occupy an inclusive range."""
+    groups = _by_board(arms)
+    for removed in OOD_TOPICS:
+        kept = [t for t in OOD_TOPICS if t != removed]
+        scores = {}
+        for key, group in groups.items():
+            rows = [r for t in kept for r in group[t]]
+            folds = audit.held_out_scores(group, kept)
+            # Twice the matching advantage, in summed rank units, preserves exact ties.
+            scores[key] = (
+                mean(f["margin"] for f in folds.values()),
+                sum(r["rival_rank"] - r["target_rank"] for r in rows),
+                sum(r["hit"] for r in rows),
+            )
+
+        def positions(i, scores=scores):
+            v = scores["doubled"][i]
+            controls = [s[i] for k, s in scores.items() if k.startswith("ctrl_")]
+            return (1 + sum(x > v for x in controls), 1 + sum(x >= v for x in controls))
+
+        yield removed, tuple(positions(i) for i in range(3))
+
+
+def omission_rows(data):
+    def span(a, b):
+        return str(a) if a == b else f"{a}--{b}"
+
+    left, right = (omitted_ranks(data[k]["res"]) for k in ("exp3a", "exp3b"))
+    for (topic, large), (other, small) in zip(left, right, strict=True):
+        if topic != other:
+            raise ValueError("Mismatched boards")
+        yield (topic.title(), *(span(*x) for x in (*large, *small)))
+
+
+def standardized(row):
+    """Center a prompt's complete-name scores and give them unit population SD."""
+    center, spread = mean(row["z"]), pstdev(row["z"])
+    z = [(v - center) / spread if spread else 0.0 for v in row["z"]]
+    return {"z": z, "ti": row["ti"], "margin": z[row["ti"]] - z[row["ri"]]}
+
+
+def scale_sensitivity(arms):
+    groups = _by_board(arms)
+    fixed = {t: f["alpha"] for t, f in audit.held_out_scores(groups["unedited"], OOD_TOPICS).items()}
+    for label in ("Fixed", "Refitted", "Standardized"):
+        results = {}
+        for key, group in groups.items():
+            if label == "Standardized":
+                group = {t: [standardized(r) for r in rows] for t, rows in group.items()}
+            folds = audit.held_out_scores(group, OOD_TOPICS, fixed if label == "Fixed" else None)
+            d = mean(f["margin"] for f in folds.values())
+            loss = mean(f["loss"] for f in folds.values())
+            results[key] = (d, loss, loss + d / 2)
+        yield label, results
+
+
+def scale_rows(data):
+    for name, key in (("4B", "exp3a"), ("1.7B", "exp3b")):
+        for method, scores in scale_sensitivity(data[key]["res"]):
+            selected = scores["doubled"]
+            controls = [v for k, v in scores.items() if k.startswith("ctrl_")]
+            changes = [f"{t - b:+.3f}" for t, b in zip(selected, scores["unedited"], strict=True)]
+            yield (
+                name,
+                method,
+                *changes,
+                1 + sum(v[0] >= selected[0] for v in controls),
+                1 + sum(v[1] <= selected[1] for v in controls),
+            )

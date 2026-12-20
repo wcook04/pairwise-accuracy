@@ -57,7 +57,7 @@
 <text x="10.0" y="57.0" text-anchor="start" font-size="19" fill="#334155">Layers 21–24</text>
 <text x="254.0" y="57.0" text-anchor="start" font-size="19" fill="#334155">Layers 29–35</text>
 <text x="526.0" y="57.0" text-anchor="start" font-size="19" fill="#334155">From unedited</text>
-<text x="842.0" y="57.0" text-anchor="start" font-size="19" fill="#334155">From own run</text>
+<text x="842.0" y="57.0" text-anchor="start" font-size="19" fill="#334155">Nats vs own run</text>
 <line x1="8.0" y1="74.0" x2="992.0" y2="74.0" stroke="#a9bdcc" stroke-width="1.4"/>
 <text x="10.0" y="136.0" text-anchor="start" font-size="23" fill="#52677b" font-weight="700">Unedited</text>
 <rect x="12.0" y="150.0" width="25.0" height="24.0" fill="#edf2f7" stroke="#52677b" stroke-width="1.6" rx="3.0"/>
@@ -85,7 +85,7 @@
 <text x="801.0" y="179.0" text-anchor="end" font-size="21" fill="#1d4ed8" font-weight="700">+0.519</text>
 <polyline fill="none" stroke="#52677b" stroke-width="1.8" points="814.0,112.0 825.0,112.0 825.0,172.0 814.0,172.0"/>
 <text x="912.0" y="141.0" text-anchor="middle" font-size="28" fill="#007961" font-weight="700">+0.519</text>
-<text x="912.0" y="167.0" text-anchor="middle" font-size="18" fill="#334155">nats</text>
+<text x="912.0" y="172.0" text-anchor="middle" font-size="18" fill="#10283f" font-weight="700">Gained Toy Story</text>
 <line x1="8.0" y1="216.0" x2="992.0" y2="216.0" stroke="#a9bdcc" stroke-width="1.4"/>
 <text x="10.0" y="278.0" text-anchor="start" font-size="23" fill="#1d4ed8" font-weight="700">Doubled</text>
 <rect x="12.0" y="292.0" width="25.0" height="24.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6" rx="3.0"/>
@@ -113,6 +113,6 @@
 <text x="801.0" y="321.0" text-anchor="end" font-size="21" fill="#1d4ed8" font-weight="700">+2.320</text>
 <polyline fill="none" stroke="#52677b" stroke-width="1.8" points="814.0,254.0 825.0,254.0 825.0,314.0 814.0,314.0"/>
 <text x="912.0" y="283.0" text-anchor="middle" font-size="28" fill="#a3480b" font-weight="700">−0.517</text>
-<text x="912.0" y="309.0" text-anchor="middle" font-size="18" fill="#334155">nats</text>
+<text x="912.0" y="314.0" text-anchor="middle" font-size="18" fill="#10283f" font-weight="700">Lost China</text>
 </g>
 </svg>

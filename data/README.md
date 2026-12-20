@@ -4,17 +4,23 @@
 
 Start with [the Movies row](clues.csv?plain=1#L6). The key is `pair=1, order=early, side=0`. In [the sixteen scores](scores.csv?plain=1#L66-L81), subtract Finding Nemo's score from each film's. Toy Story leads Nemo by 1.000 nat before the edit and 3.125 after. Titanic leads Nemo by 1.375 and 1.500. Toy Story overtakes Titanic.
 
-The [main paper](../paper/report.pdf) has tables 1–5. The [supplement](../paper/supplement.pdf) has tables S1–S16. Head indices start at zero. For example, `32.0` means layer 32, head 0. [design.json](design.json) records the model revisions, board definitions, selected heads, controls, measurements and file hashes.
+The [main paper](../paper/report.pdf) has tables 1–5. The [supplement](../paper/supplement.pdf) has tables S1–S18. Head indices start at zero. For example, `32.0` means layer 32, head 0. [design.json](design.json) records the model revisions, board definitions, selected heads, controls, measurements and file hashes.
 
-The [seven main figures](../analysis/figures.py) use the same rows as the tables. Figure 1 aligns the two decisions on all 48 prompts in groups of four per roll. Figure 2 scores one film pair under both assignments. Figure 3 uses single-head ablations, amplification and activation patches in [mechanisms_scores.csv](mechanisms_scores.csv). Figures 4 and 7 compare each model's own selected group with its 19 controls. Figure 5 fits inverse temperatures on the other topics separately for each condition. In panel (c), each omission excludes one board from both fitting and evaluation. Each of the remaining five boards is scored using temperatures fitted on the other four. The lines show the minimum and maximum of the six refitted means. Figure 6 follows one held-out [bet pair](bets.csv) with grid 1, table 1, points and Pizza as favourite, then aligns all 72 pairs across the unedited and ablated panels. Both panels sort by outcome after ablation, breaking ties by the unedited outcome.
+The [seven main figures](../analysis/figures.py) use the same rows as the tables. Figure 1 aligns the two decisions on all 48 prompts in groups of four per roll. Figure 2 scores one film pair under both assignments. Figure 3 uses single-head ablations, amplification and activation patches in [mechanisms_scores.csv](mechanisms_scores.csv). Figures 4 and 5 compare each model's selected group with its 19 controls. Filled signs in Figure 4 indicate a change in top-1 correctness with unchanged pairwise status. Figure 6 follows one held-out [bet pair](bets.csv) with grid 1, table 1, points and Pizza as favourite, then aligns all 72 pairs across the unedited and ablated panels. Both panels sort by outcome after ablation, breaking ties by the unedited outcome.
 
-In the supplement, Figure S2 uses the same activation replacements as Figure 3 to decompose the interaction between early and late heads. Figure S3 counts distractor choices in [the four-board betting experiment](multiboard_bets.csv). Figure S1 and the [five corrections](../paper/runner-up.svg) come from the original study.
+Figure 7 uses [decision_comparisons and assignment_totals](../analysis/extensions.py). For each pair, add the scores of the two fixed choices in the observed order and then in the opposite order. Take the maximum within each pair before summing for the best case. Take the minimum instead for the worst case. For payout, divide the summed hundredths by 14,400 to obtain the expected amount per bet. [The tests](../tests/test_paper.py) check the three held-out layouts separately and distinguish this bound from pooling by favourite.
+
+In the supplement, Figure S2 uses the same activation replacements as Figure 3 to decompose the interaction between early and late heads. Figure S3 counts distractor choices in [the four-board betting experiment](multiboard_bets.csv). Figure S1 and the [five corrections](../paper/runner-up.svg) come from the original study. Figure S4 fits inverse temperatures on the other topics separately for each condition. Panel (c) excludes a board from both fitting and evaluation. Table S17 compares alternative fits. Table S18 repeats the omission analysis for all 20 eight-head groups, scoring each retained board with temperatures fitted on the other four.
 
 ## Reading the measurements
 
 Within each clue dataset, join on `pair, order, side`. A pair number identifies a roll. Each roll has two orders, and each order has two sides. The answers swap roles across sides. In the long score files, include `name` in the key. Each intervention column gives the log probability of the whole answer, including a leading space and turn end. Normalize over the sixteen candidates before computing log loss. For letters, compare logits within the same map.
 
 A **pairwise win** puts the target ahead of its paired rival. A **top-1 hit** puts it first among all sixteen names. The paper's **D** averages the two target-over-rival log odds in a pair. Its value is twice the log-loss advantage of the actual assignment over a fair reassignment. We average losses and margins within topics, then weight topics equally. Counts pool individual prompts. The two Countries grids in the original evaluation form one topic.
+
+For top-1 decisions, the swapped count is the number of times the rival comes first. Random assignment gives the average of that count and the actual hits. Subtract the random expectation from the actual count to obtain the matching benefit. This calculation uses the archived scores for the original clues. The separate rerun changes one unedited rival count (Section S1).
+
+The exploratory [Food reranking check](../analysis/bets.py) masks Fish and adds 0.3532986111 to Cake's original sequence score. The [exporter](../analysis/export.py) verifies the offset from the 144 original discovery rows in [rescue_heads.json](https://github.com/wcook04/chameleon-active-design/blob/v0.1.1/results/data/rescue_heads.json). It is the mean change in the Cake minus Pizza first-token logit difference when ablating head 32.0. The mask-only comparison uses offset zero. Both predictions are compared with the ablated distributions and choices in [bet_scores.csv](bet_scores.csv).
 
 ### Original predictions and bets
 
@@ -36,16 +42,16 @@ For the Food example, group the validation rows by `grid, table, frame, favourit
 
 ### Additional experiments
 
-The original runs used PyTorch 2.15. The additional experiments used PyTorch 2.8.0 and Transformers 4.57.6 with bfloat16 on Apple MPS. Compare each change with the unedited scores from the same run. The 4B repeat of the original prompts in `controls_16way.csv` supplies that baseline for the activation experiments.
+The original clue environment used PyTorch 2.15. The archived Food screen and patches used MLX. The additional experiments used PyTorch 2.8.0 and Transformers 4.57.6 with bfloat16 on Apple MPS. Compare each change with the unedited scores from the same run. The 4B repeat of the original prompts in `controls_16way.csv` supplies that baseline for the activation experiments.
 
 | File | Each row contains | Tables |
 | --- | --- | --- |
 | [controls_16way.csv](controls_16way.csv) | One of sixteen names per original prompt, scored under the selected group, 19 matched groups and additional controls | 2–3, S3, S6, S9–S10 |
 | [mechanisms_scores.csv](mechanisms_scores.csv) | One candidate per original prompt across single-head edits, early and late groups, addition and replacement of activations | 3, S9–S10 |
 | [head_anatomy.csv](head_anatomy.csv) | Head readouts, speaker probabilities or a betting probe, as defined below | S10, S14 |
-| [ood_clues.csv](ood_clues.csv) | One of 96 prompts on six new boards. The file names use `ood` for this evaluation | 2–3, S6–S8 |
-| [ood_scores_4b.csv](ood_scores_4b.csv) | A candidate on one new prompt across the 4B conditions | 2–3, S6–S8 |
-| [ood_scores_17b.csv](ood_scores_17b.csv) | The corresponding candidate and prompt for 1.7B, with that model's own heads and controls | 2–3, S6–S8 |
+| [ood_clues.csv](ood_clues.csv) | One of 96 prompts on six new boards. The file names use `ood` for this evaluation | 2–3, S6–S8, S17–S18 |
+| [ood_scores_4b.csv](ood_scores_4b.csv) | A candidate on one new prompt across the 4B conditions | 2–3, S6–S8, S17–S18 |
+| [ood_scores_17b.csv](ood_scores_17b.csv) | The corresponding candidate and prompt for 1.7B, with that model's own heads and controls | 2–3, S6–S8, S17–S18 |
 | [qwen17b_discovery.csv](qwen17b_discovery.csv) | A selected clue head and change in D, the selected betting head and screening margin change, or first-token projections for three names | Section S1, Table S15 |
 | [multiboard_bets.csv](multiboard_bets.csv) | One model, format, card, layout, favourite, rule and intervention. Scores start with `s_A, s_D, s_B` (D is the distractor), then the other names in board order. The three-option format leaves those thirteen cells blank | S14–S15 |
 
@@ -70,7 +76,7 @@ python3 reproduce.py
 python3 -m unittest discover -s tests -v
 ```
 
-The first command compares the regenerated [table values](../paper/evidence.tex) and nine SVGs with the published copies. It checks the worked ticket example directly in [report.tex](../paper/report.tex), covering 21 tables in total. The tests check the release layout and hashes, including both original figures. In a Git clone, `python3 tests/test_layout.py --index` checks the staged files.
+The first command compares the regenerated [table values](../paper/evidence.tex) and ten SVGs with the published copies. It checks the worked ticket example directly in [report.tex](../paper/report.tex), covering 23 tables in total. The tests check the release layout and hashes, including both original figures. In a Git clone, `python3 tests/test_layout.py --index` checks the staged files.
 
 To build both PDFs, install Tectonic, Cairo and CairoSVG. The first Tectonic run may download TeX resources.
 
@@ -94,7 +100,7 @@ python analysis/export.py build/archive build/export
 for file in build/export/*.csv; do cmp "$file" "data/$(basename "$file")" || exit 1; done
 ```
 
-Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.4.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.4.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
+Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.5.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.5.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
 
 ```sh
 unzip -q build/pairwise-accuracy-protocol.zip -d build

@@ -36,9 +36,7 @@ def validation():
         raise ValueError("Wrong held-out grid coverage")
     for a, b in pairs:
         for r in (a, b):
-            values = {
-                n: payout(r["favourite"], n, int(r["wrong_pay"])) for n in ("Pizza", "Cake", "Fish")
-            }
+            values = {n: payout(r["favourite"], n, int(r["wrong_pay"])) for n in ("Pizza", "Cake", "Fish")}
             if r["optimal"] != max(values, key=values.get) or any(
                 r[n] != f"{v / 100:.2f}" for n, v in values.items()
             ):
@@ -48,11 +46,8 @@ def validation():
 
 def returns(pairs, rule):
     value = reverse = both = neither = fish = hits = switches = backwards = 0
-    for a, b in pairs:
+    for (a, b), (actual, swapped) in zip(pairs, pair_payouts(pairs, rule), strict=True):
         x, y = a[rule], b[rule]
-        favourite = a["favourite"]
-        actual = payout(favourite, x, 0) + payout(favourite, y, 3)
-        swapped = payout(favourite, y, 0) + payout(favourite, x, 3)
         right = (x == a["optimal"]) + (y == b["optimal"])
         hits += right
         both += right == 2
@@ -132,3 +127,53 @@ def results():
         for r in ranked[:3]
     ]
     return dict(FoodEdits=table(edits), FoodReaders=table(readers()), FoodScreen=table(top))
+
+
+def pair_payouts(pairs, arm):
+    """Matched and swapped totals for each presentation, in hundredths."""
+    for a, b in pairs:
+        if a["wrong_pay"] != "0" or b["wrong_pay"] != "3" or any(a[k] != b[k] for k in KEYS):
+            raise ValueError("Expected the two rules for the same presentation")
+        favourite = a["favourite"]
+        x, y = a[arm], b[arm]
+        yield (
+            payout(favourite, x, 0) + payout(favourite, y, 3),
+            payout(favourite, y, 0) + payout(favourite, x, 3),
+        )
+
+
+def pooled_ceiling(pairs, arm):
+    """Relax exact matching. Pool bets with the same favourite across presentations."""
+    total = 0
+    for fav in ("Pizza", "Cake"):
+        choices = [r[arm] for p in pairs for r in p if r["favourite"] == fav]
+        changes = sorted((payout(fav, x, 0) - payout(fav, x, 3) for x in choices), reverse=True)
+        total += sum(payout(fav, x, 3) for x in choices) + sum(changes[: len(choices) // 2])
+    return total
+
+
+# Mean first-token log-odds shift on the discovery split, verified by export.py.
+CAKE_SHIFT = 0.3532986111111111
+
+
+def reranking(shift):
+    """Approximate edited distributions with one fixed offset and Fish excluded."""
+    from statistics import mean
+
+    from .audit import softmax
+
+    rows = [r for r in read("bet_scores", 720) if r["arm"] in ("clean", "target_1")]
+    keys = (*KEYS, "wrong_pay")
+    names = [k for k in rows[0] if k not in (*keys, "arm")]
+    if len(names) != 16:
+        raise ValueError("Expected 16 bet scores")
+    distances = []
+    agreements = 0
+    for before, after in paired(rows, keys, "arm", ("clean", "target_1")):
+        z = [float(before[n]) for n in names]
+        z[names.index("Fish")] = float("-inf")
+        z[names.index("Cake")] += shift
+        edited = [float(after[n]) for n in names]
+        agreements += z.index(max(z)) == edited.index(max(edited))
+        distances.append(sum(abs(p - q) for p, q in zip(softmax(z), softmax(edited), strict=True)) / 2)
+    return agreements, mean(distances)

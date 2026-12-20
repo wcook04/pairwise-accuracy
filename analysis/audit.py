@@ -208,7 +208,7 @@ def midrank(scores, index):
     return 1 + sum(z > value for z in scores) + (sum(z == value for z in scores) - 1) / 2
 
 
-def held_out_scores(by_topic, topics):
+def held_out_scores(by_topic, topics, fixed=None):
     """Fit a temperature on the other listed topics and score each held-out topic."""
     if len(set(topics)) != len(topics) or len(topics) < 2 or any(not by_topic.get(t) for t in topics):
         raise ValueError("Expected at least two distinct, nonempty topics")
@@ -220,8 +220,9 @@ def held_out_scores(by_topic, topics):
             if topic != held
             for row in by_topic[topic]
         ]
-        alpha, _ = profile_temperature(training)
+        alpha = profile_temperature(training)[0] if fixed is None else fixed[held]
         folds[held] = {
+            "alpha": alpha,
             "loss": mean(-log_softmax_at(row["z"], row["ti"], alpha) for row in by_topic[held]),
             "margin": mean(alpha * row["margin"] for row in by_topic[held]),
         }
