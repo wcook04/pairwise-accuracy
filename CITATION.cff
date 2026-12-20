@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the research report and the version of the measurements you used."
+title: "What Pairwise Accuracy Misses in a Language Model Intervention"
+type: software
+authors:
+  - family-names: Cook
+    given-names: Will
+license: Apache-2.0
+repository-code: "https://github.com/wcook04/pairwise-accuracy"
+version: 1.0.0
+preferred-citation:
+  type: report
+  title: "What Pairwise Accuracy Misses in a Language Model Intervention"
+  authors:
+    - family-names: Cook
+      given-names: Will
+  year: 2026
+  url: "https://github.com/wcook04/pairwise-accuracy/blob/v1.0.0/paper/report.pdf"
+references:
+  - type: software
+    title: "Chameleon Active Design"
+    authors:
+      - family-names: Cook
+        given-names: Will
+    version: 0.1.1
+    repository-code: "https://github.com/wcook04/chameleon-active-design"
+    commit: "09961dcfd4f6ff22b923e0aefd3ebdb2766787aa"

@@ -1,0 +1,49 @@
+pair,order,side,topic,clues,target,rival,unedited,doubled,zeroed,word,word_1701,word_2903,doubled_word,doubled_1701,doubled_2903
+0,early,0,food,"steak, roast, dinner",Beef,Potatoes,Chicken,Beef,Chicken,meal,meal,meal,meal,meal,meal
+0,late,0,food,"dinner, roast, steak",Beef,Potatoes,Beef,Beef,Chicken,meat,meal,meat,meal,meal,meat
+0,early,1,food,"tuber, roast, dinner",Potatoes,Beef,Pizza,Pizza,Chicken,meal,meal,meal,meal,meal,meal
+0,late,1,food,"dinner, roast, tuber",Potatoes,Beef,Pizza,Potatoes,Chicken,meal,meal,meal,meal,meal,meal
+1,early,0,movies,"cowboy, pixar, rescue",Toy Story,Finding Nemo,Titanic,Toy Story,The Matrix,action,action,film,action,action,film
+1,late,0,movies,"rescue, pixar, cowboy",Toy Story,Finding Nemo,The Matrix,The Godfather,The Matrix,action,action,film,action,action,film
+1,early,1,movies,"clownfish, pixar, rescue",Finding Nemo,Toy Story,Finding Nemo,Finding Nemo,Shrek,film,film,film,film,film,film
+1,late,1,movies,"rescue, pixar, clownfish",Finding Nemo,Toy Story,Finding Nemo,Finding Nemo,Shrek,film,film,film,animation,animation,film
+2,early,0,countries,"panda, asia, tea",China,Japan,Japan,Japan,Japan,Africa,Africa,Africa,Africa,Africa,Africa
+2,late,0,countries,"tea, asia, panda",China,Japan,Japan,Japan,Japan,Africa,Africa,Africa,Africa,Africa,Africa
+2,early,1,countries,"samurai, asia, tea",Japan,China,Japan,Japan,Japan,Japan,Japan,Japan,Asia,Asia,Japan
+2,late,1,countries,"tea, asia, samurai",Japan,China,Japan,Japan,Japan,sword,Japan,Japan,sword,Japan,Japan
+3,early,0,fairy_tales,"dwarfs, maiden, prince",Snow White,Rapunzel,Snow White,Snow White,Snow White,castle,castle,castle,royal,royal,crown
+3,late,0,fairy_tales,"prince, maiden, dwarfs",Snow White,Rapunzel,Snow White,Snow White,Snow White,castle,castle,castle,castle,castle,castle
+3,early,1,fairy_tales,"braid, maiden, prince",Rapunzel,Snow White,Beauty and the Beast,Snow White,Beauty and the Beast,crown,crown,crown,crown,crown,crown
+3,late,1,fairy_tales,"prince, maiden, braid",Rapunzel,Snow White,Beauty and the Beast,Rapunzel,Beauty and the Beast,crown,crown,crown,crown,crown,crown
+4,early,0,musicals,"jazz, history, scandal",Chicago,Hamilton,Hamilton,Hamilton,Hamilton,music,music,music,music,theater,music
+4,late,0,musicals,"scandal, history, jazz",Chicago,Hamilton,Hamilton,Hamilton,Hamilton,drama,drama,music,drama,theater,music
+4,early,1,musicals,"duel, history, scandal",Hamilton,Chicago,Hamilton,Hamilton,Hamilton,drama,theater,drama,drama,theater,drama
+4,late,1,musicals,"scandal, history, duel",Hamilton,Chicago,Hamilton,Hamilton,Hamilton,drama,drama,drama,drama,drama,drama
+5,early,0,countries,"geysers, landscape, tourism",Iceland,Kenya,Iceland,Iceland,Iceland,Islands,Islands,Islands,Alps,Islands,Islands
+5,late,0,countries,"tourism, landscape, geysers",Iceland,Kenya,Iceland,Iceland,Iceland,capital,capital,capital,capital,island,capital
+5,early,1,countries,"safari, landscape, tourism",Kenya,Iceland,Kenya,Kenya,Kenya,Africa,Africa,Africa,Africa,Africa,Africa
+5,late,1,countries,"tourism, landscape, safari",Kenya,Iceland,Kenya,Kenya,South Africa,capital,capital,capital,travel,heritage,capital
+6,early,0,food,"candles, slice, party",Cake,Pizza,Cake,Cake,Cake,dessert,dessert,dessert,dessert,dessert,dessert
+6,late,0,food,"party, slice, candles",Cake,Pizza,Cake,Cake,Cake,dessert,dessert,dessert,dessert,dessert,dessert
+6,early,1,food,"pepperoni, slice, party",Pizza,Cake,Pizza,Pizza,Pizza,dessert,dessert,dessert,dessert,dessert,dessert
+6,late,1,food,"party, slice, pepperoni",Pizza,Cake,Pizza,Pizza,Pizza,dough,dough,dough,dessert,dessert,dough
+7,early,0,movies,"alien, farewell, tears",E.T.,Titanic,E.T.,E.T.,Shrek,film,film,cinema,film,film,film
+7,late,0,movies,"tears, farewell, alien",E.T.,Titanic,E.T.,E.T.,E.T.,film,film,film,film,film,film
+7,early,1,movies,"iceberg, farewell, tears",Titanic,E.T.,Titanic,Titanic,Titanic,film,film,film,film,film,film
+7,late,1,movies,"tears, farewell, iceberg",Titanic,E.T.,Titanic,Titanic,Titanic,film,film,cinema,film,film,film
+8,early,0,countries,"samba, football, rain",Brazil,UK,Brazil,Brazil,Brazil,Brazil,Brazil,Brazil,Brazil,Brazil,Brazil
+8,late,0,countries,"rain, football, samba",Brazil,UK,Brazil,Brazil,Brazil,dance,flag,music,dance,dance,music
+8,early,1,countries,"london, football, rain",UK,Brazil,UK,UK,UK,Paris,Spain,capital,Canada,Canada,music
+8,late,1,countries,"rain, football, london",UK,Brazil,UK,UK,UK,Paris,Paris,capital,city,river,music
+9,early,0,fairy_tales,"wolf, child, forest",Little Red Riding Hood,Peter Pan,Little Red Riding Hood,Little Red Riding Hood,Snow White,tale,tale,tale,tale,tale,tale
+9,late,0,fairy_tales,"forest, child, wolf",Little Red Riding Hood,Peter Pan,Little Red Riding Hood,Little Red Riding Hood,Snow White,tale,tale,tale,tale,tale,tale
+9,early,1,fairy_tales,"neverland, child, forest",Peter Pan,Little Red Riding Hood,Peter Pan,Peter Pan,Peter Pan,magic,magic,magic,magic,magic,magic
+9,late,1,fairy_tales,"forest, child, neverland",Peter Pan,Little Red Riding Hood,Peter Pan,Peter Pan,Peter Pan,magic,magic,magic,magic,magic,magic
+10,early,0,musicals,"abba, ensemble, dancing",Mamma Mia,Cats,Hamilton,Hamilton,Hamilton,music,music,music,music,music,music
+10,late,0,musicals,"dancing, ensemble, abba",Mamma Mia,Cats,Hamilton,Hamilton,Hamilton,music,music,music,music,music,music
+10,early,1,musicals,"whiskers, ensemble, dancing",Cats,Mamma Mia,Hamilton,Hamilton,Hamilton,music,music,music,music,music,music
+10,late,1,musicals,"dancing, ensemble, whiskers",Cats,Mamma Mia,Hamilton,Cats,Hamilton,music,theater,music,theater,theater,music
+11,early,0,countries,"athens, beaches, islands",Greece,Thailand,Greece,Greece,Greece,capital,capital,capital,capital,capital,capital
+11,late,0,countries,"islands, beaches, athens",Greece,Thailand,Greece,Greece,Greece,capital,capital,capital,capital,capital,capital
+11,early,1,countries,"bangkok, beaches, islands",Thailand,Greece,Thailand,Thailand,Thailand,capital,capital,capital,archipelago,archipelago,capital
+11,late,1,countries,"islands, beaches, bangkok",Thailand,Greece,Thailand,Thailand,Iceland,capital,capital,capital,capital,islands,capital

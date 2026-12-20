@@ -1,0 +1,27 @@
+What Pairwise Accuracy Misses in a Language Model Intervention
+Copyright 2026 Will Cook
+
+This publication contains the short paper, figures and selected measurements
+from Chameleon Active Design, copyright 2026 Will Cook, Apache License 2.0.
+The analysis and build code are adapted from that study. The data guide
+describes the retained columns and links to the original measurements.
+https://github.com/wcook04/chameleon-active-design/tree/v0.1.1
+
+The hidden-word game The Chameleon was designed by Rikki Tahta and published
+by Big Potato Games. Six grids were transcribed for the experiments.
+https://bigpotato.com/products/the-chameleon
+
+Qwen3-4B is a model by the Qwen team. No weights are distributed here.
+https://huggingface.co/Qwen/Qwen3-4B
+
+The LaTeX presentation and the practice of following one prediction through
+the data come from Will Cook's Naming Monday, Looking Up Thursday.
+https://github.com/wcook04/month-swap-study/tree/v0.1.16
+
+The separation of analysis from game runs follows the example of Mustafa O.
+Karabag, Jan Sobotka and Ufuk Topcu's Chameleon experiments.
+https://github.com/mustafakarabag/LLMChameleon/tree/72da5f9d0309c8969595925e1b8a1cdc4428ef12
+
+The paper cites the scientific sources for individual experiments and methods.
+The complete archive credits are available at
+https://github.com/wcook04/chameleon-active-design/blob/v0.1.1/NOTICE

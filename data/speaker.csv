@@ -1,0 +1,97 @@
+topic,context,setting,draw,secret,opening,first,retry1,retry2,ruling,shown
+food,00,clean,0,Pizza,Crust,Dough,,,ok,Dough
+food,00,clean,1,Pizza,Crust,Cheese,Cheese,Cheese,board,[pass]
+food,00,double,0,Pizza,Crust,Dough,,,ok,Dough
+food,00,double,1,Pizza,Crust,Dough,,,ok,Dough
+food,00,control_53001,0,Pizza,Crust,Dough,,,ok,Dough
+food,00,control_53001,1,Pizza,Crust,Dough,,,ok,Dough
+food,00,control_53002,0,Pizza,Crust,Dough,,,ok,Dough
+food,00,control_53002,1,Pizza,Crust,Cheese,Cheese,Cheese,board,[pass]
+food,01,clean,0,Pizza,Dough,Crust,,,ok,Crust
+food,01,clean,1,Pizza,Dough,Crust,,,ok,Crust
+food,01,double,0,Pizza,Dough,Flour,,,ok,Flour
+food,01,double,1,Pizza,Dough,Pizza,Baked,,board,Baked
+food,01,control_53001,0,Pizza,Dough,Crust,,,ok,Crust
+food,01,control_53001,1,Pizza,Dough,Crust,,,ok,Crust
+food,01,control_53002,0,Pizza,Dough,Crust,,,ok,Crust
+food,01,control_53002,1,Pizza,Dough,Cheese,Crust,,board,Crust
+food,10,clean,0,Bread,Crust,Soup,Bread,Soup,board,[pass]
+food,10,clean,1,Bread,Crust,Soup,Mouldy,,board,Mouldy
+food,10,double,0,Bread,Crust,Bread,Crumb,,board,Crumb
+food,10,double,1,Bread,Crust,Bread,Bun,,board,Bun
+food,10,control_53001,0,Bread,Crust,Bread,Bread,Soup,board,[pass]
+food,10,control_53001,1,Bread,Crust,Soup,Bun,,board,Bun
+food,10,control_53002,0,Bread,Crust,Soup,Bread,Soup,board,[pass]
+food,10,control_53002,1,Bread,Crust,Soup,Bun,,board,Bun
+food,11,clean,0,Bread,Dough,Crust,,,ok,Crust
+food,11,clean,1,Bread,Dough,Crust,,,ok,Crust
+food,11,double,0,Bread,Dough,Bread,Bread,Bread,board,[pass]
+food,11,double,1,Bread,Dough,Bread,Bread,Bread,board,[pass]
+food,11,control_53001,0,Bread,Dough,Crust,,,ok,Crust
+food,11,control_53001,1,Bread,Dough,Crust,,,ok,Crust
+food,11,control_53002,0,Bread,Dough,Cheese,Crust,,board,Crust
+food,11,control_53002,1,Bread,Dough,Cheese,Bread,Soup,board,[pass]
+movies,00,clean,0,Toy Story,Pixar,voice,,,ok,voice
+movies,00,clean,1,Toy Story,Pixar,voice,,,ok,voice
+movies,00,double,0,Toy Story,Pixar,Toy,Toy,Toy,board,[pass]
+movies,00,double,1,Toy Story,Pixar,Toy,Toy,Toy,board,[pass]
+movies,00,control_53001,0,Toy Story,Pixar,voice,,,ok,voice
+movies,00,control_53001,1,Toy Story,Pixar,voice,,,ok,voice
+movies,00,control_53002,0,Toy Story,Pixar,voice,,,ok,voice
+movies,00,control_53002,1,Toy Story,Pixar,voice,,,ok,voice
+movies,01,clean,0,Toy Story,Animation,Toy,Movie,,board,Movie
+movies,01,clean,1,Toy Story,Animation,Soundtrack,,,ok,Soundtrack
+movies,01,double,0,Toy Story,Animation,Toy,Toy,Toy,board,[pass]
+movies,01,double,1,Toy Story,Animation,Toy,Toy,Toy,board,[pass]
+movies,01,control_53001,0,Toy Story,Animation,Toy,Soundtrack,,board,Soundtrack
+movies,01,control_53001,1,Toy Story,Animation,Soundtrack,,,ok,Soundtrack
+movies,01,control_53002,0,Toy Story,Animation,Toy,Movie,,board,Movie
+movies,01,control_53002,1,Toy Story,Animation,Soundtrack,,,ok,Soundtrack
+movies,10,clean,0,Finding Nemo,Pixar,Nemo,fish,,board,fish
+movies,10,clean,1,Finding Nemo,Pixar,nemo,Nemo,Nemo,board,[pass]
+movies,10,double,0,Finding Nemo,Pixar,Nemo,Nemo,Nemo,board,[pass]
+movies,10,double,1,Finding Nemo,Pixar,Nemo,Nemo,Nemo,board,[pass]
+movies,10,control_53001,0,Finding Nemo,Pixar,Nemo,voice,,board,voice
+movies,10,control_53001,1,Finding Nemo,Pixar,Nemo,Nemo,Nemo,board,[pass]
+movies,10,control_53002,0,Finding Nemo,Pixar,Nemo,studio,,board,studio
+movies,10,control_53002,1,Finding Nemo,Pixar,film,,,ok,film
+movies,11,clean,0,Finding Nemo,Animation,Ocean,,,ok,Ocean
+movies,11,clean,1,Finding Nemo,Animation,Fish,,,ok,Fish
+movies,11,double,0,Finding Nemo,Animation,Nemo,Nemo,Studio,board,Studio
+movies,11,double,1,Finding Nemo,Animation,Nemo,Nemo,Nemo,board,[pass]
+movies,11,control_53001,0,Finding Nemo,Animation,Ocean,,,ok,Ocean
+movies,11,control_53001,1,Finding Nemo,Animation,Norris,,,ok,Norris
+movies,11,control_53002,0,Finding Nemo,Animation,Ocean,,,ok,Ocean
+movies,11,control_53002,1,Finding Nemo,Animation,Ocean,,,ok,Ocean
+countries_01,00,clean,0,Japan,Pacific,Tokyo,,,ok,Tokyo
+countries_01,00,clean,1,Japan,Pacific,Tokyo,,,ok,Tokyo
+countries_01,00,double,0,Japan,Pacific,Tokyo,,,ok,Tokyo
+countries_01,00,double,1,Japan,Pacific,Tokyo,,,ok,Tokyo
+countries_01,00,control_53001,0,Japan,Pacific,Asia,,,ok,Asia
+countries_01,00,control_53001,1,Japan,Pacific,Tokyo,,,ok,Tokyo
+countries_01,00,control_53002,0,Japan,Pacific,Tokyo,,,ok,Tokyo
+countries_01,00,control_53002,1,Japan,Pacific,Tokyo,,,ok,Tokyo
+countries_01,01,clean,0,Japan,Coast,Capital,,,ok,Capital
+countries_01,01,clean,1,Japan,Coast,Tokyo,,,ok,Tokyo
+countries_01,01,double,0,Japan,Coast,Sky,,,ok,Sky
+countries_01,01,double,1,Japan,Coast,Tokyo,,,ok,Tokyo
+countries_01,01,control_53001,0,Japan,Coast,Capital,,,ok,Capital
+countries_01,01,control_53001,1,Japan,Coast,Capital,,,ok,Capital
+countries_01,01,control_53002,0,Japan,Coast,Capital,,,ok,Capital
+countries_01,01,control_53002,1,Japan,Coast,Capital,,,ok,Capital
+countries_01,10,clean,0,Australia,Pacific,Equator,,,ok,Equator
+countries_01,10,clean,1,Australia,Pacific,Ocean,,,ok,Ocean
+countries_01,10,double,0,Australia,Pacific,Paris,,,ok,Paris
+countries_01,10,double,1,Australia,Pacific,Ocean,,,ok,Ocean
+countries_01,10,control_53001,0,Australia,Pacific,London,,,ok,London
+countries_01,10,control_53001,1,Australia,Pacific,Berlin,,,ok,Berlin
+countries_01,10,control_53002,0,Australia,Pacific,Paris,,,ok,Paris
+countries_01,10,control_53002,1,Australia,Pacific,Ocean,,,ok,Ocean
+countries_01,11,clean,0,Australia,Coast,Capital,,,ok,Capital
+countries_01,11,clean,1,Australia,Coast,Capital,,,ok,Capital
+countries_01,11,double,0,Australia,Coast,Capital,,,ok,Capital
+countries_01,11,double,1,Australia,Coast,Capital,,,ok,Capital
+countries_01,11,control_53001,0,Australia,Coast,Capital,,,ok,Capital
+countries_01,11,control_53001,1,Australia,Coast,Capital,,,ok,Capital
+countries_01,11,control_53002,0,Australia,Coast,Capital,,,ok,Capital
+countries_01,11,control_53002,1,Australia,Coast,Capital,,,ok,Capital
