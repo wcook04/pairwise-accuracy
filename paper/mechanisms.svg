@@ -1,55 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 568" width="1000" height="568" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 606" width="1000" height="606" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
 <title id="title">Single-head effects and reciprocal activation patching</title>
 <desc id="desc">Head 21.19 has the largest single-head effect on the margin. Keep the recipient&#x27;s early gain fixed. Supplying the four late outputs from the doubled run adds 0.519 nats to D. Using the original outputs in the early-doubled run removes 0.517 nats.</desc>
-<rect width="1000" height="568" fill="#ffffff"/>
+<rect width="1000" height="606" fill="#ffffff"/>
 <text x="8.0" y="26.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(a)  Single-head interventions</text>
 <text x="990.0" y="26.0" text-anchor="end" font-size="20" fill="#334155">Change in D (nats)</text>
-<text x="8.0" y="65.0" text-anchor="start" font-size="20" fill="#334155">Layer.head</text>
-<text x="8.0" y="102.0" text-anchor="start" font-size="21" fill="#10283f">Ablate (0×)</text>
-<text x="8.0" y="141.0" text-anchor="start" font-size="21" fill="#10283f">Double (2×)</text>
-<text x="203.0" y="65.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">21.19</text>
-<rect x="153.0" y="76.0" width="100.0" height="36.0" fill="#9a3c0c"/>
-<text x="203.0" y="101.0" text-anchor="middle" font-size="21" fill="white" font-weight="700">−1.96</text>
-<rect x="153.0" y="115.0" width="100.0" height="36.0" fill="#5472c0"/>
-<text x="203.0" y="140.0" text-anchor="middle" font-size="21" fill="white" font-weight="700">+1.45</text>
-<text x="307.0" y="65.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">22.11</text>
-<rect x="257.0" y="76.0" width="100.0" height="36.0" fill="#a6572f"/>
-<text x="307.0" y="101.0" text-anchor="middle" font-size="21" fill="white" font-weight="700">−1.68</text>
-<rect x="257.0" y="115.0" width="100.0" height="36.0" fill="#99acd9"/>
-<text x="307.0" y="140.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">+0.81</text>
-<text x="411.0" y="65.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">23.26</text>
-<rect x="361.0" y="76.0" width="100.0" height="36.0" fill="#cda896"/>
-<text x="411.0" y="101.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.82</text>
-<rect x="361.0" y="115.0" width="100.0" height="36.0" fill="#a6b7de"/>
-<text x="411.0" y="140.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">+0.69</text>
-<text x="515.0" y="65.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">24.29</text>
-<rect x="465.0" y="76.0" width="100.0" height="36.0" fill="#ddc9c1"/>
-<text x="515.0" y="101.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.47</text>
-<rect x="465.0" y="115.0" width="100.0" height="36.0" fill="#f1f3f6"/>
-<text x="515.0" y="140.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.03</text>
-<text x="631.0" y="65.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">29.6</text>
-<rect x="581.0" y="76.0" width="100.0" height="36.0" fill="#f0f3f6"/>
-<text x="631.0" y="101.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.03</text>
-<rect x="581.0" y="115.0" width="100.0" height="36.0" fill="#f0f5f9"/>
-<text x="631.0" y="140.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">+0.02</text>
-<text x="735.0" y="65.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">29.11</text>
-<rect x="685.0" y="76.0" width="100.0" height="36.0" fill="#f1f3f7"/>
-<text x="735.0" y="101.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.03</text>
-<rect x="685.0" y="115.0" width="100.0" height="36.0" fill="#f0f3f6"/>
-<text x="735.0" y="140.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.03</text>
-<text x="839.0" y="65.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">30.5</text>
-<rect x="789.0" y="76.0" width="100.0" height="36.0" fill="#e9e3e1"/>
-<text x="839.0" y="101.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.21</text>
-<rect x="789.0" y="115.0" width="100.0" height="36.0" fill="#e1e8f4"/>
-<text x="839.0" y="140.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">+0.15</text>
-<text x="943.0" y="65.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">35.25</text>
-<rect x="893.0" y="76.0" width="100.0" height="36.0" fill="#ebe8e8"/>
-<text x="943.0" y="101.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.15</text>
-<rect x="893.0" y="115.0" width="100.0" height="36.0" fill="#f1f4f8"/>
-<text x="943.0" y="140.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.02</text>
-<text x="8.0" y="190.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(b)  Patch all four late heads</text>
-<text x="990.0" y="190.0" text-anchor="end" font-size="20" fill="#334155">Late gain fixed at 1×</text>
-<g transform="translate(0 207)">
+<text x="359.0" y="64.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Early heads</text>
+<text x="787.0" y="64.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Late heads</text>
+<line x1="153.0" y1="75.0" x2="565.0" y2="75.0" stroke="#a9bdcc" stroke-width="1.8"/>
+<line x1="581.0" y1="75.0" x2="993.0" y2="75.0" stroke="#a9bdcc" stroke-width="1.8"/>
+<text x="8.0" y="103.0" text-anchor="start" font-size="20" fill="#334155">Layer.head</text>
+<text x="8.0" y="140.0" text-anchor="start" font-size="21" fill="#10283f">Ablate (0×)</text>
+<text x="8.0" y="179.0" text-anchor="start" font-size="21" fill="#10283f">Double (2×)</text>
+<text x="203.0" y="103.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">21.19</text>
+<rect x="153.0" y="114.0" width="100.0" height="36.0" fill="#9a3c0c"/>
+<text x="203.0" y="139.0" text-anchor="middle" font-size="21" fill="white" font-weight="700">−1.96</text>
+<rect x="153.0" y="153.0" width="100.0" height="36.0" fill="#5472c0"/>
+<text x="203.0" y="178.0" text-anchor="middle" font-size="21" fill="white" font-weight="700">+1.45</text>
+<text x="307.0" y="103.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">22.11</text>
+<rect x="257.0" y="114.0" width="100.0" height="36.0" fill="#a6572f"/>
+<text x="307.0" y="139.0" text-anchor="middle" font-size="21" fill="white" font-weight="700">−1.68</text>
+<rect x="257.0" y="153.0" width="100.0" height="36.0" fill="#99acd9"/>
+<text x="307.0" y="178.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">+0.81</text>
+<text x="411.0" y="103.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">23.26</text>
+<rect x="361.0" y="114.0" width="100.0" height="36.0" fill="#cda896"/>
+<text x="411.0" y="139.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.82</text>
+<rect x="361.0" y="153.0" width="100.0" height="36.0" fill="#a6b7de"/>
+<text x="411.0" y="178.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">+0.69</text>
+<text x="515.0" y="103.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">24.29</text>
+<rect x="465.0" y="114.0" width="100.0" height="36.0" fill="#ddc9c1"/>
+<text x="515.0" y="139.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.47</text>
+<rect x="465.0" y="153.0" width="100.0" height="36.0" fill="#f1f3f6"/>
+<text x="515.0" y="178.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.03</text>
+<text x="631.0" y="103.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">29.6</text>
+<rect x="581.0" y="114.0" width="100.0" height="36.0" fill="#f0f3f6"/>
+<text x="631.0" y="139.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.03</text>
+<rect x="581.0" y="153.0" width="100.0" height="36.0" fill="#f0f5f9"/>
+<text x="631.0" y="178.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">+0.02</text>
+<text x="735.0" y="103.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">29.11</text>
+<rect x="685.0" y="114.0" width="100.0" height="36.0" fill="#f1f3f7"/>
+<text x="735.0" y="139.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.03</text>
+<rect x="685.0" y="153.0" width="100.0" height="36.0" fill="#f0f3f6"/>
+<text x="735.0" y="178.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.03</text>
+<text x="839.0" y="103.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">30.5</text>
+<rect x="789.0" y="114.0" width="100.0" height="36.0" fill="#e9e3e1"/>
+<text x="839.0" y="139.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.21</text>
+<rect x="789.0" y="153.0" width="100.0" height="36.0" fill="#e1e8f4"/>
+<text x="839.0" y="178.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">+0.15</text>
+<text x="943.0" y="103.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">35.25</text>
+<rect x="893.0" y="114.0" width="100.0" height="36.0" fill="#ebe8e8"/>
+<text x="943.0" y="139.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.15</text>
+<rect x="893.0" y="153.0" width="100.0" height="36.0" fill="#f1f4f8"/>
+<text x="943.0" y="178.0" text-anchor="middle" font-size="21" fill="#000000" font-weight="700">−0.02</text>
+<text x="8.0" y="228.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(b)  Patch all four late heads</text>
+<text x="990.0" y="228.0" text-anchor="end" font-size="20" fill="#334155">Late gain fixed at 1×</text>
+<g transform="translate(0 245)">
 <text x="10.0" y="30.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Early heads</text>
 <text x="254.0" y="30.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Late outputs</text>
 <text x="526.0" y="30.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Change in D</text>
@@ -60,14 +64,7 @@
 <text x="842.0" y="57.0" text-anchor="start" font-size="19" fill="#334155">Nats vs own run</text>
 <line x1="8.0" y1="74.0" x2="992.0" y2="74.0" stroke="#a9bdcc" stroke-width="1.4"/>
 <text x="10.0" y="136.0" text-anchor="start" font-size="23" fill="#52677b" font-weight="700">Unedited</text>
-<rect x="12.0" y="150.0" width="25.0" height="24.0" fill="#edf2f7" stroke="#52677b" stroke-width="1.6" rx="3.0"/>
-<text x="24.5" y="168.0" text-anchor="middle" font-size="16" fill="#52677b" font-weight="700">1×</text>
-<rect x="44.0" y="150.0" width="25.0" height="24.0" fill="#edf2f7" stroke="#52677b" stroke-width="1.6" rx="3.0"/>
-<text x="56.5" y="168.0" text-anchor="middle" font-size="16" fill="#52677b" font-weight="700">1×</text>
-<rect x="76.0" y="150.0" width="25.0" height="24.0" fill="#edf2f7" stroke="#52677b" stroke-width="1.6" rx="3.0"/>
-<text x="88.5" y="168.0" text-anchor="middle" font-size="16" fill="#52677b" font-weight="700">1×</text>
-<rect x="108.0" y="150.0" width="25.0" height="24.0" fill="#edf2f7" stroke="#52677b" stroke-width="1.6" rx="3.0"/>
-<text x="120.5" y="168.0" text-anchor="middle" font-size="16" fill="#52677b" font-weight="700">1×</text>
+<text x="10.0" y="167.0" text-anchor="start" font-size="22" fill="#52677b">Gain 1×</text>
 <line x1="165.0" y1="142.0" x2="198.0" y2="142.0" stroke="#52677b" stroke-width="2.5"/>
 <circle cx="198.0" cy="142.0" r="3.4" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <line x1="198.0" y1="112.0" x2="198.0" y2="172.0" stroke="#52677b" stroke-width="2.5"/>
@@ -79,40 +76,35 @@
 <rect x="526.0" y="100.0" width="192.0" height="24.0" fill="#e8eff5"/>
 <rect x="526.0" y="100.0" width="0.0" height="24.0" fill="#10283f"/>
 <text x="801.0" y="119.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">0.000</text>
-<text x="254.0" y="179.0" text-anchor="start" font-size="21" fill="#1d4ed8" font-weight="700">From doubled run</text>
+<text x="254.0" y="179.0" text-anchor="start" font-size="21" fill="#174cb0" font-weight="700">From doubled run</text>
 <rect x="526.0" y="160.0" width="192.0" height="24.0" fill="#e8eff5"/>
-<rect x="526.0" y="160.0" width="33.2" height="24.0" fill="#1d4ed8"/>
-<text x="801.0" y="179.0" text-anchor="end" font-size="21" fill="#1d4ed8" font-weight="700">+0.519</text>
+<rect x="526.0" y="160.0" width="33.2" height="24.0" fill="#174cb0"/>
+<text x="801.0" y="179.0" text-anchor="end" font-size="21" fill="#174cb0" font-weight="700">+0.519</text>
 <polyline fill="none" stroke="#52677b" stroke-width="1.8" points="814.0,112.0 825.0,112.0 825.0,172.0 814.0,172.0"/>
-<text x="912.0" y="141.0" text-anchor="middle" font-size="28" fill="#007961" font-weight="700">+0.519</text>
-<text x="912.0" y="172.0" text-anchor="middle" font-size="18" fill="#10283f" font-weight="700">Gained Toy Story</text>
+<text x="912.0" y="128.0" text-anchor="middle" font-size="28" fill="#007961" font-weight="700">+0.519</text>
+<text x="912.0" y="157.0" text-anchor="middle" font-size="20" fill="#334155">Titanic</text>
+<text x="912.0" y="182.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">to Toy Story</text>
 <line x1="8.0" y1="216.0" x2="992.0" y2="216.0" stroke="#a9bdcc" stroke-width="1.4"/>
-<text x="10.0" y="278.0" text-anchor="start" font-size="23" fill="#1d4ed8" font-weight="700">Doubled</text>
-<rect x="12.0" y="292.0" width="25.0" height="24.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6" rx="3.0"/>
-<text x="24.5" y="310.0" text-anchor="middle" font-size="16" fill="white" font-weight="700">2×</text>
-<rect x="44.0" y="292.0" width="25.0" height="24.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6" rx="3.0"/>
-<text x="56.5" y="310.0" text-anchor="middle" font-size="16" fill="white" font-weight="700">2×</text>
-<rect x="76.0" y="292.0" width="25.0" height="24.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6" rx="3.0"/>
-<text x="88.5" y="310.0" text-anchor="middle" font-size="16" fill="white" font-weight="700">2×</text>
-<rect x="108.0" y="292.0" width="25.0" height="24.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6" rx="3.0"/>
-<text x="120.5" y="310.0" text-anchor="middle" font-size="16" fill="white" font-weight="700">2×</text>
-<line x1="165.0" y1="284.0" x2="198.0" y2="284.0" stroke="#1d4ed8" stroke-width="2.5"/>
-<circle cx="198.0" cy="284.0" r="3.4" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.4"/>
-<line x1="198.0" y1="254.0" x2="198.0" y2="314.0" stroke="#1d4ed8" stroke-width="2.5"/>
-<line x1="198.0" y1="254.0" x2="230.0" y2="254.0" stroke="#1d4ed8" stroke-width="2.5"/>
-<polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="222.0,248.0 230.0,254.0 222.0,260.0"/>
-<line x1="198.0" y1="314.0" x2="230.0" y2="314.0" stroke="#1d4ed8" stroke-width="2.5"/>
-<polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="222.0,308.0 230.0,314.0 222.0,320.0"/>
+<text x="10.0" y="278.0" text-anchor="start" font-size="23" fill="#174cb0" font-weight="700">Doubled</text>
+<text x="10.0" y="309.0" text-anchor="start" font-size="22" fill="#174cb0">Gain 2×</text>
+<line x1="165.0" y1="284.0" x2="198.0" y2="284.0" stroke="#174cb0" stroke-width="2.5"/>
+<circle cx="198.0" cy="284.0" r="3.4" fill="#174cb0" stroke="#174cb0" stroke-width="1.4"/>
+<line x1="198.0" y1="254.0" x2="198.0" y2="314.0" stroke="#174cb0" stroke-width="2.5"/>
+<line x1="198.0" y1="254.0" x2="230.0" y2="254.0" stroke="#174cb0" stroke-width="2.5"/>
+<polyline fill="none" stroke="#174cb0" stroke-width="2.5" points="222.0,248.0 230.0,254.0 222.0,260.0"/>
+<line x1="198.0" y1="314.0" x2="230.0" y2="314.0" stroke="#174cb0" stroke-width="2.5"/>
+<polyline fill="none" stroke="#174cb0" stroke-width="2.5" points="222.0,308.0 230.0,314.0 222.0,320.0"/>
 <text x="254.0" y="261.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Keep own outputs</text>
 <rect x="526.0" y="242.0" width="192.0" height="24.0" fill="#e8eff5"/>
 <rect x="526.0" y="242.0" width="181.6" height="24.0" fill="#10283f"/>
 <text x="801.0" y="261.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">+2.838</text>
-<text x="254.0" y="321.0" text-anchor="start" font-size="21" fill="#1d4ed8" font-weight="700">From unedited run</text>
+<text x="254.0" y="321.0" text-anchor="start" font-size="21" fill="#174cb0" font-weight="700">From unedited run</text>
 <rect x="526.0" y="302.0" width="192.0" height="24.0" fill="#e8eff5"/>
-<rect x="526.0" y="302.0" width="148.5" height="24.0" fill="#1d4ed8"/>
-<text x="801.0" y="321.0" text-anchor="end" font-size="21" fill="#1d4ed8" font-weight="700">+2.320</text>
+<rect x="526.0" y="302.0" width="148.5" height="24.0" fill="#174cb0"/>
+<text x="801.0" y="321.0" text-anchor="end" font-size="21" fill="#174cb0" font-weight="700">+2.320</text>
 <polyline fill="none" stroke="#52677b" stroke-width="1.8" points="814.0,254.0 825.0,254.0 825.0,314.0 814.0,314.0"/>
-<text x="912.0" y="283.0" text-anchor="middle" font-size="28" fill="#a3480b" font-weight="700">−0.517</text>
-<text x="912.0" y="314.0" text-anchor="middle" font-size="18" fill="#10283f" font-weight="700">Lost China</text>
+<text x="912.0" y="270.0" text-anchor="middle" font-size="28" fill="#a3480b" font-weight="700">−0.517</text>
+<text x="912.0" y="299.0" text-anchor="middle" font-size="20" fill="#334155">China</text>
+<text x="912.0" y="324.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="700">to Japan</text>
 </g>
 </svg>

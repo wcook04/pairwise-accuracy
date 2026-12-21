@@ -1,58 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 269" width="1020" height="269" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
-<title id="title">Two ways to score the same two film predictions</title>
-<desc id="desc">Titanic and Finding Nemo score one hit when matched to the clues and zero when swapped. After doubling, Toy Story and Finding Nemo score two matched hits and zero swapped hits.</desc>
-<rect width="1020" height="269" fill="#ffffff"/>
-<text x="9.0" y="27.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(a)  Matched</text>
-<line x1="9.0" y1="42.0" x2="487.0" y2="42.0" stroke="#a9bdcc" stroke-width="1.6"/>
-<text x="9.0" y="71.0" text-anchor="start" font-size="19" fill="#334155">Clue</text>
-<text x="131.0" y="71.0" text-anchor="start" font-size="19" fill="#334155">First choice</text>
-<text x="347.0" y="71.0" text-anchor="start" font-size="19" fill="#334155">Scored against</text>
-<text x="9.0" y="109.0" text-anchor="start" font-size="20" fill="#1d4ed8" font-weight="700">cowboy</text>
-<text x="131.0" y="109.0" text-anchor="start" font-size="20" fill="#10283f">Titanic</text>
-<line x1="269.0" y1="103.0" x2="329.0" y2="103.0" stroke="white" stroke-width="8.0"/>
-<line x1="269.0" y1="103.0" x2="329.0" y2="103.0" stroke="#1d4ed8" stroke-width="3.5"/>
-<circle cx="269.0" cy="103.0" r="5.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.4"/>
-<rect x="324.0" y="98.0" width="10.0" height="10.0" fill="#1d4ed8"/>
-<text x="347.0" y="109.0" text-anchor="start" font-size="20" fill="#10283f">Toy Story</text>
-<text x="9.0" y="158.0" text-anchor="start" font-size="20" fill="#007961" font-weight="700">clownfish</text>
-<text x="131.0" y="158.0" text-anchor="start" font-size="20" fill="#10283f">Finding Nemo</text>
-<line x1="269.0" y1="152.0" x2="329.0" y2="152.0" stroke="white" stroke-width="8.0"/>
-<line x1="269.0" y1="152.0" x2="329.0" y2="152.0" stroke="#007961" stroke-width="3.5" stroke-dasharray="9,6"/>
-<circle cx="269.0" cy="152.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
-<rect x="324.0" y="147.0" width="10.0" height="10.0" fill="#007961"/>
-<text x="347.0" y="158.0" text-anchor="start" font-size="20" fill="#10283f">Finding Nemo</text>
-<line x1="9.0" y1="178.0" x2="487.0" y2="178.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<text x="9.0" y="211.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Unedited</text>
-<text x="244.0" y="211.0" text-anchor="end" font-size="21" fill="#1d4ed8" font-weight="700">1 / 2 correct</text>
-<text x="487.0" y="211.0" text-anchor="end" font-size="21" fill="#10283f">Loss 0.878 nats</text>
-<text x="9.0" y="250.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Doubled</text>
-<text x="244.0" y="250.0" text-anchor="end" font-size="21" fill="#1d4ed8" font-weight="700">2 / 2 correct</text>
-<text x="487.0" y="250.0" text-anchor="end" font-size="21" fill="#10283f">Loss 0.168 nats</text>
-<text x="529.0" y="27.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(b)  Swapped</text>
-<line x1="529.0" y1="42.0" x2="1007.0" y2="42.0" stroke="#a9bdcc" stroke-width="1.6"/>
-<text x="529.0" y="71.0" text-anchor="start" font-size="19" fill="#334155">Clue</text>
-<text x="651.0" y="71.0" text-anchor="start" font-size="19" fill="#334155">First choice</text>
-<text x="867.0" y="71.0" text-anchor="start" font-size="19" fill="#334155">Scored against</text>
-<text x="529.0" y="109.0" text-anchor="start" font-size="20" fill="#1d4ed8" font-weight="700">cowboy</text>
-<text x="651.0" y="109.0" text-anchor="start" font-size="20" fill="#10283f">Titanic</text>
-<line x1="789.0" y1="103.0" x2="849.0" y2="152.0" stroke="white" stroke-width="8.0"/>
-<line x1="789.0" y1="103.0" x2="849.0" y2="152.0" stroke="#1d4ed8" stroke-width="3.5"/>
-<circle cx="789.0" cy="103.0" r="5.0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.4"/>
-<rect x="844.0" y="147.0" width="10.0" height="10.0" fill="#1d4ed8"/>
-<text x="867.0" y="158.0" text-anchor="start" font-size="20" fill="#10283f">Finding Nemo</text>
-<text x="529.0" y="158.0" text-anchor="start" font-size="20" fill="#007961" font-weight="700">clownfish</text>
-<text x="651.0" y="158.0" text-anchor="start" font-size="20" fill="#10283f">Finding Nemo</text>
-<line x1="789.0" y1="152.0" x2="849.0" y2="103.0" stroke="white" stroke-width="8.0"/>
-<line x1="789.0" y1="152.0" x2="849.0" y2="103.0" stroke="#007961" stroke-width="3.5" stroke-dasharray="9,6"/>
-<circle cx="789.0" cy="152.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
-<rect x="844.0" y="98.0" width="10.0" height="10.0" fill="#007961"/>
-<text x="867.0" y="109.0" text-anchor="start" font-size="20" fill="#10283f">Toy Story</text>
-<line x1="529.0" y1="178.0" x2="1007.0" y2="178.0" stroke="#a9bdcc" stroke-width="1.0"/>
-<text x="529.0" y="211.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Unedited</text>
-<text x="764.0" y="211.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">0 / 2 correct</text>
-<text x="1007.0" y="211.0" text-anchor="end" font-size="21" fill="#10283f">Loss 2.440 nats</text>
-<text x="529.0" y="250.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Doubled</text>
-<text x="764.0" y="250.0" text-anchor="end" font-size="21" fill="#10283f" font-weight="700">0 / 2 correct</text>
-<text x="1007.0" y="250.0" text-anchor="end" font-size="21" fill="#10283f">Loss 3.293 nats</text>
-<line x1="507.0" y1="6.0" x2="507.0" y2="259.0" stroke="#dbe4ed" stroke-width="2.0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 312" width="1180" height="312" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
+<title id="title">Keep the predictions fixed and exchange the scoring targets</title>
+<desc id="desc">Under matched scoring one hit becomes two. Swapped scoring gives zero hits in both runs. The expected gain under a fair swap is half a hit. Correct matching adds the other half.</desc>
+<rect width="1180" height="312" fill="#ffffff"/>
+<text x="8.0" y="26.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(a)  Matched targets</text>
+<line x1="8.0" y1="42.0" x2="571.0" y2="42.0" stroke="#a9bdcc" stroke-width="1.7"/>
+<text x="8.0" y="70.0" text-anchor="start" font-size="20" fill="#334155">Clue</text>
+<text x="189.0" y="70.0" text-anchor="middle" font-size="20" fill="#334155">Unedited</text>
+<text x="336.0" y="70.0" text-anchor="middle" font-size="20" fill="#174cb0" font-weight="700">Doubled</text>
+<text x="453.0" y="70.0" text-anchor="start" font-size="20" fill="#334155">Target</text>
+<text x="8.0" y="113.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">cowboy</text>
+<rect x="118.0" y="87.0" width="143.0" height="39.0" fill="#f1f4f8"/>
+<text x="189.5" y="113.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Titanic</text>
+<rect x="265.0" y="87.0" width="143.0" height="39.0" fill="#deefe9"/>
+<text x="336.5" y="113.0" text-anchor="middle" font-size="19" fill="#007961" font-weight="700">Toy Story</text>
+<line x1="411.0" y1="106.0" x2="442.0" y2="106.0" stroke="white" stroke-width="8.0"/>
+<line x1="411.0" y1="106.0" x2="442.0" y2="106.0" stroke="#174cb0" stroke-width="3.5"/>
+<circle cx="411.0" cy="106.0" r="5.0" fill="#174cb0" stroke="#174cb0" stroke-width="1.4"/>
+<rect x="437.0" y="101.0" width="10.0" height="10.0" fill="#174cb0"/>
+<text x="453.0" y="113.0" text-anchor="start" font-size="19" fill="#10283f">Toy Story</text>
+<text x="8.0" y="162.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">clownfish</text>
+<rect x="118.0" y="136.0" width="143.0" height="39.0" fill="#deefe9"/>
+<text x="189.5" y="162.0" text-anchor="middle" font-size="19" fill="#007961" font-weight="700">Finding Nemo</text>
+<rect x="265.0" y="136.0" width="143.0" height="39.0" fill="#deefe9"/>
+<text x="336.5" y="162.0" text-anchor="middle" font-size="19" fill="#007961" font-weight="700">Finding Nemo</text>
+<line x1="411.0" y1="155.0" x2="442.0" y2="155.0" stroke="white" stroke-width="8.0"/>
+<line x1="411.0" y1="155.0" x2="442.0" y2="155.0" stroke="#007961" stroke-width="3.5" stroke-dasharray="9,6"/>
+<circle cx="411.0" cy="155.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
+<rect x="437.0" y="150.0" width="10.0" height="10.0" fill="#007961"/>
+<text x="453.0" y="162.0" text-anchor="start" font-size="19" fill="#10283f">Finding Nemo</text>
+<line x1="8.0" y1="187.0" x2="571.0" y2="187.0" stroke="#dbe4ed" stroke-width="1.5"/>
+<text x="8.0" y="220.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Hits</text>
+<text x="189.0" y="220.0" text-anchor="middle" font-size="24" fill="#10283f" font-weight="700">1 / 2</text>
+<text x="336.0" y="220.0" text-anchor="middle" font-size="24" fill="#174cb0" font-weight="700">2 / 2</text>
+<text x="605.0" y="26.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(b)  Swapped targets</text>
+<line x1="605.0" y1="42.0" x2="1168.0" y2="42.0" stroke="#a9bdcc" stroke-width="1.7"/>
+<text x="605.0" y="70.0" text-anchor="start" font-size="20" fill="#334155">Clue</text>
+<text x="786.0" y="70.0" text-anchor="middle" font-size="20" fill="#334155">Unedited</text>
+<text x="933.0" y="70.0" text-anchor="middle" font-size="20" fill="#174cb0" font-weight="700">Doubled</text>
+<text x="1050.0" y="70.0" text-anchor="start" font-size="20" fill="#334155">Target</text>
+<text x="605.0" y="113.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">cowboy</text>
+<rect x="715.0" y="87.0" width="143.0" height="39.0" fill="#f1f4f8"/>
+<text x="786.5" y="113.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Titanic</text>
+<rect x="862.0" y="87.0" width="143.0" height="39.0" fill="#f1f4f8"/>
+<text x="933.5" y="113.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Toy Story</text>
+<line x1="1008.0" y1="106.0" x2="1039.0" y2="155.0" stroke="white" stroke-width="8.0"/>
+<line x1="1008.0" y1="106.0" x2="1039.0" y2="155.0" stroke="#174cb0" stroke-width="3.5"/>
+<circle cx="1008.0" cy="106.0" r="5.0" fill="#174cb0" stroke="#174cb0" stroke-width="1.4"/>
+<rect x="1034.0" y="150.0" width="10.0" height="10.0" fill="#174cb0"/>
+<text x="1050.0" y="162.0" text-anchor="start" font-size="19" fill="#10283f">Finding Nemo</text>
+<text x="605.0" y="162.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">clownfish</text>
+<rect x="715.0" y="136.0" width="143.0" height="39.0" fill="#f1f4f8"/>
+<text x="786.5" y="162.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Finding Nemo</text>
+<rect x="862.0" y="136.0" width="143.0" height="39.0" fill="#f1f4f8"/>
+<text x="933.5" y="162.0" text-anchor="middle" font-size="19" fill="#334155" font-weight="400">Finding Nemo</text>
+<line x1="1008.0" y1="155.0" x2="1039.0" y2="106.0" stroke="white" stroke-width="8.0"/>
+<line x1="1008.0" y1="155.0" x2="1039.0" y2="106.0" stroke="#007961" stroke-width="3.5" stroke-dasharray="9,6"/>
+<circle cx="1008.0" cy="155.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
+<rect x="1034.0" y="101.0" width="10.0" height="10.0" fill="#007961"/>
+<text x="1050.0" y="113.0" text-anchor="start" font-size="19" fill="#10283f">Toy Story</text>
+<line x1="605.0" y1="187.0" x2="1168.0" y2="187.0" stroke="#dbe4ed" stroke-width="1.5"/>
+<text x="605.0" y="220.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Hits</text>
+<text x="786.0" y="220.0" text-anchor="middle" font-size="24" fill="#10283f" font-weight="700">0 / 2</text>
+<text x="933.0" y="220.0" text-anchor="middle" font-size="24" fill="#174cb0" font-weight="700">0 / 2</text>
+<line x1="590.0" y1="3.0" x2="590.0" y2="232.0" stroke="#dbe4ed" stroke-width="2.0"/>
+<line x1="8.0" y1="245.0" x2="1172.0" y2="245.0" stroke="#a9bdcc" stroke-width="1.5"/>
+<text x="28.0" y="290.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">Matched</text>
+<text x="160.0" y="290.0" text-anchor="start" font-size="24" fill="#174cb0" font-weight="700">+1 hit</text>
+<text x="405.0" y="290.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">Random</text>
+<text x="537.0" y="290.0" text-anchor="start" font-size="24" fill="#174cb0" font-weight="700">+0.5 hit</text>
+<text x="767.0" y="290.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">Matching benefit</text>
+<text x="988.0" y="290.0" text-anchor="start" font-size="24" fill="#174cb0" font-weight="700">+0.5 hit</text>
+<text x="331.0" y="290.0" text-anchor="start" font-size="26" fill="#10283f" font-weight="700">=</text>
+<text x="687.0" y="290.0" text-anchor="start" font-size="26" fill="#10283f" font-weight="700">+</text>
 </svg>

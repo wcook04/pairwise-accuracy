@@ -39,14 +39,14 @@ In the 4B model, doubling four earlier heads produces 92.5% of the eight-head in
 
 We kept the 4B heads fixed. We used the original 48 prompts to select a separate set for Qwen3-1.7B. On 96 new prompts, each model's selected eight heads beat all 19 layer-matched groups on the raw margin on every board. After temperature scaling, they lead on four of six boards each and on the average across all six. Of twelve top-1 corrections and regressions per model, eight in 4B and ten in 1.7B leave pairwise status unchanged.
 
-[![Filled plus and minus signs show top-1 changes with unchanged pairwise decisions. The entire net gain of four hits in the smaller model comes from one Sports roll.](paper/boards.svg)](paper/boards.svg)
+[![The selected 4B group ranks first by scaled margin, ninth by rank benefit and tied for thirteenth by hits. The selected 1.7B group ranks first on all three measures.](paper/controls_ood.svg)](paper/controls_ood.svg)
 
 | On the same six boards | Pairwise wins | Correct answers | Rank by scaled margin | Rank by positions gained from matching | Rank by hits |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen3-4B | 72 → 72 | 46 → 44 | 1st | 9th | Tied 13th |
 | Qwen3-1.7B | 51 → 58 | 10 → 14 | 1st | 1st | 1st |
 
-Ranks compare the selected group with nineteen eight-head controls. Each selected group leads on scaled margin after every single-board omission. The 1.7B group leads outright on hits in only two of six omissions. [Compare the three measures, p. 5](paper/report.pdf#page=5) or [see every omission and temperature check, supplement p. 12](paper/supplement.pdf#page=12).
+Each line follows a group of eight heads. The [breakdown by board](paper/boards.svg) shows that all four net gains for 1.7B come from one Sports roll. Each selected group leads on scaled margin after every single-board omission. The 1.7B group leads outright on hits in only two of six omissions. [Compare the three measures, p. 5](paper/report.pdf#page=5) or [see every omission and temperature check, supplement p. 12](paper/supplement.pdf#page=12).
 
 ### Expected payoff and rule changes
 
@@ -69,7 +69,7 @@ python3 reproduce.py
 python3 -m unittest discover -s tests -v
 ```
 
-The first command checks all 23 tables and ten generated figures. [Rebuild the PDFs or export the data](data/README.md#verification). The [release](https://github.com/wcook04/pairwise-accuracy/releases/tag/v1.5.0) includes the model outputs and inference scripts as separate downloads.
+The first command checks all 23 tables and ten generated figures. [Rebuild the PDFs or export the data](data/README.md#verification). The [release](https://github.com/wcook04/pairwise-accuracy/releases/tag/v1.6.0) includes the model outputs and inference scripts as separate downloads.
 
 | Directory | Contents |
 | --- | --- |

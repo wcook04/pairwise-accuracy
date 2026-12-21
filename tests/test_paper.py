@@ -78,16 +78,33 @@ class Paper(unittest.TestCase):
             transitions, {(0, 0): 52, (0, 1): 2, (0, 2): 1, (1, 0): 1, (1, 1): 5, (3, 0): 8, (3, 1): 3}
         )
 
+        svg = ElementTree.parse(PAPER / "betting.svg").getroot()
+
+        def counts(row):
+            cells = svg.findall(f"{{*}}g[@id='{row}']/{{*}}text")
+            return [int(t.text) for t in cells if t.text.isdecimal()]
+
+        for i, category in enumerate(("repeat", "reverse", "optimal", "other")):
+            values = [transitions[i, j] for j in range(4)]
+            self.assertEqual(counts("before-" + category), [*values, sum(values)])
+        self.assertEqual(counts("after-totals"), [*figures.bet_outcomes(pairs, "target_1"), len(pairs)])
+
     def test_controls_including_ties(self):
         for model, expected in (("exp3a", ("1", "9", "13–14")), ("exp3b", ("1", "1", "1"))):
             arms = self.ext[model]["res"]
-            controls = [arm for k, arm in arms.items() if k.startswith("ctrl_")]
+            controls = [k for k in arms if k.startswith("ctrl_")]
             self.assertEqual(len(controls), 19)
             measures = (lambda r: r["loto_D"], lambda r: r["random_rank"] - r["rank"], lambda r: r["hits"])
-            for measure, places in zip(measures, expected, strict=True):
-                self.assertEqual(
-                    figures._place(measure(arms["doubled"]), [measure(r) for r in controls]), places
-                )
+            axes = figures.group_placements(arms, controls)
+            for measure, places, axis in zip(measures, expected, axes, strict=True):
+                self.assertEqual(figures._rank_label(*axis["doubled"][1:]), places)
+                scores = sorted((measure(arms[k]) for k in ["doubled", *controls]), reverse=True)
+                self.assertEqual(set(axis), {"doubled", *controls})
+                for key, (change, first, last) in axis.items():
+                    value = measure(arms[key])
+                    self.assertEqual(change, value - measure(arms["unedited"]))
+                    self.assertEqual(first, scores.index(value) + 1)
+                    self.assertEqual(last, scores.index(value) + scores.count(value))
             for topic, margin, others, _ in figures.topic_effects(arms):
                 self.assertGreater(margin, max(others), topic)
 
