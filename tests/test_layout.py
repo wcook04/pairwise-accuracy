@@ -43,8 +43,8 @@ FROZEN = {
     "paper/report.pdf": "b8b44e656934aa54af7ca2befd0bdf36187e8509763b7ce37fcba4f6360cf6fb",
     "paper/report.tex": "c474d6ff4032f48b2375b24e4aa25dad6df70088ed05250486565da9473b0418",
     "paper/runner-up.svg": "9cc0ba5f606d7a053cdf2723b50475a4c7bde3cad43d5d9c6b4046a5bfdcde09",
-    "paper/supplement.pdf": "3c0358f58a3302cd9bd9763ea8c64fb4f65186a6266a47397aca1823fc9e7e15",
-    "paper/supplement.tex": "dc1393f2abb86b00a5b91b8b0d315cea3f2604edcf8d8fd97e7074b9f99e63ac",
+    "paper/supplement.pdf": "2b99d8daa317e8eb51fe3b7f173aa790007119a21214d22e4e184bd8440c1449",
+    "paper/supplement.tex": "a252dee0be2c2a70c8f20b751f7963c3106fd9da7919fcdf5d1055bb1ea47bc8",
 }
 REQUIRED = set(FROZEN) | {
     ".github/dependabot.yml",

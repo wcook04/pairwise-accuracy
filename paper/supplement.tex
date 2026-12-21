@@ -205,7 +205,7 @@ For a matched pair, let $x_a,x_b$ be the two target-minus-rival margins. Their m
  \overline{-\log p_t}
  = \underbrace{\overline{-\log m}}_{\text{mass outside the pair}}
  + \underbrace{g(D)}_{\text{loss at equal margins}}
- + \underbrace{\tfrac12\big[g(D+b_0)+g(D-b_0)\big]-g(D)}_{\text{cost of unequal margins}} .
+ + \underbrace{\tfrac12[g(D+b_0)+g(D-b_0)]-g(D)}_{\text{cost of unequal margins}} .
 \]
 The last term is nonnegative by convexity and can rise if one margin improves much more than the other.
 
@@ -534,7 +534,7 @@ For a fixed pair of prompts, let $P=(p_0,p_1)$ and $Q=(q_0,q_1)$ be the edited a
  d(P\Vert Q)
  = \min_{M\ \mathrm{row\mbox{-}stochastic}} \max_{h\in\{0,1\}}
       \tfrac12\|p_h-q_h M\|_1
- = \max_{0\le a\le1}\big[B_P(a)-B_Q(a)\big].
+ = \max_{0\le a\le1}[B_P(a)-B_Q(a)].
 \label{eq:binary-deficiency-supplement}
 \end{equation}
 Net is the mean of $d(P\Vert Q)-d(Q\Vert P)$ across pairs, comparing each intervention with its own unedited run. A positive value favours the edit. The same matrix $M$ must work for both states. Thus $d(P\Vert Q)$ measures the error of simulating the edit from the baseline, and $P$ Blackwell-dominates $Q$ exactly when $d(Q\Vert P)=0$~\cite{blackwell,lecam}. The attainable false- and true-positive rate pairs form a zonotope whose upper boundary is the optimal ROC curve~\cite{bertschinger,reidwilliamson}.
