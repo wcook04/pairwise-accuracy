@@ -108,6 +108,59 @@ class Paper(unittest.TestCase):
             for topic, margin, others, _ in figures.topic_effects(arms):
                 self.assertGreater(margin, max(others), topic)
 
+    def test_film_probabilities_and_assignment(self):
+        movie = ElementTree.parse(PAPER / "movies.svg").getroot()
+        probabilities = [t.text for t in movie.findall("{*}text") if t.text.endswith("%")]
+        self.assertEqual(probabilities, ["23.4%", "75.2%"])
+        svg = ElementTree.parse(PAPER / "assignments.svg").getroot()
+        for i, targets in enumerate((("Toy Story", "Finding Nemo"), ("Finding Nemo", "Toy Story"))):
+            labels = [t.text for t in svg.findall(f"{{*}}g[@id='assignment-{i}']/{{*}}text")]
+            self.assertEqual(labels[:4], ["cowboy", targets[0], "Titanic", "Toy Story"])
+            self.assertEqual(labels[4:], ["clownfish", targets[1], "Finding Nemo", "Finding Nemo"])
+
+    def test_two_astronomy_errors(self):
+        # Independently recover the two margins and argmaxes from complete name scores.
+        svg = ElementTree.parse(PAPER / "boards.svg").getroot()
+        labels = [t.text for t in svg.findall("{*}g[@id='astronomy-pair']/{*}text")]
+        prompts = [r for r in read("ood_clues", 96) if r["pair"] == "2" and r["order"] == "late"]
+        scores = read("ood_scores_4b", 1536)
+        self.assertEqual(len(prompts), 2)
+        expected = []
+        for r in prompts:
+            by_name = {z["name"]: z for z in scores if clues.key(z) == clues.key(r)}
+            self.assertEqual(len(by_name), 16)
+            margins, winners = [], []
+            for arm in ("unedited", "doubled"):
+                values = {name: float(row[arm]) for name, row in by_name.items()}
+                margins.append(values[r["target"]] - values[r["rival"]])
+                winners.append(max(values, key=values.get))
+            self.assertGreater(margins[1], margins[0])
+            self.assertGreater(margins[0], 0)
+            self.assertEqual(winners, [r["target"], "Pluto"])
+            expected.extend([r["clues"], r["target"], *(f"{m:+.3f}" for m in margins), *winners])
+        self.assertEqual(labels, expected)
+
+    def test_accuracy_stacks_include_ties(self):
+        svg = ElementTree.parse(PAPER / "controls_ood.svg").getroot()
+        for model in ("exp3a", "exp3b"):
+            arms = self.ext[model]["res"]
+            group = svg.find(f"{{*}}g[@id='{model}-totals']")
+            labels = {float(t.get("x")): int(t.text) for t in group.findall("{*}text")}
+            controls = [labels[float(dot.get("cx"))] for dot in group.findall("{*}circle")]
+            self.assertCountEqual(controls, [v["hits"] for k, v in arms.items() if k.startswith("ctrl_")])
+            squares = group.findall("{*}rect")
+            self.assertEqual(len(squares), 1)
+            chosen = squares[0]
+            marker = float(chosen.get("x")) + float(chosen.get("width")) / 2
+            self.assertEqual(labels[round(marker, 1)], arms["doubled"]["hits"])
+
+    def test_expected_payout_example(self):
+        svg = ElementTree.parse(PAPER / "betting.svg").getroot()
+        labels = [t.text for t in svg.findall("{*}g[@id='example-payoffs']/{*}text")]
+        self.assertEqual(labels[:6], ["Best bet", "Pizza", "2.16", "Cake", "3.72", "2.94"])
+        self.assertEqual(labels[6:12], ["Unedited", "Fish", "0.08", "Fish", "3.02", "1.55"])
+        self.assertEqual(labels[12:], ["Ablated", "Pizza", "2.16", "Pizza", "3.54", "2.85"])
+
     def test_two_answers_per_question_pair(self):
         rows = [{"roll": 0, "side": i} for i in (0, 1)]
         for broken in (rows[:1], rows + rows[:1], rows + [{"roll": 0, "side": 2}]):

@@ -1,5 +1,6 @@
 """Deterministic pure-stdlib SVG figure generators matching the paper's visual style."""
 
+from collections import Counter
 from html import escape
 from statistics import mean
 
@@ -230,10 +231,11 @@ def controls_ood_svg(data):
     """Follow each fixed head group across metrics. Tied groups meet at their midrank."""
     el = _svg_open(
         1080,
-        510,
+        638,
         "How the same intervention ranks under three criteria",
         "For Qwen3-4B the selected eight rank first on scaled margin, ninth on change in matching benefit "
-        "in rank positions, and tied for places 13 and 14 on top-1 hits. For Qwen3-1.7B they rank first throughout.",
+        "in rank positions, and tied for places 13 and 14 on top-1 hits. For Qwen3-1.7B they rank first throughout. "
+        "The 4B model gives 44 correct answers, down from 46. The 1.7B model gives 14, up from 10.",
     )
     el.extend(
         [
@@ -244,7 +246,7 @@ def controls_ood_svg(data):
             _circle(319, 18, 4, SLATE),
             _text(361, 26, "19 layer-matched controls", 21, INK),
             _text(1068, 26, "Group rank  ·  1 is best", 20, MUTED, "end"),
-            _line(540, 46, 540, 504, GRID, 2),
+            _line(540, 46, 540, 632, GRID, 2),
         ]
     )
     for x, title, key, seeds in (
@@ -256,14 +258,14 @@ def controls_ood_svg(data):
         xs = [x + 95, x + 260, x + 416]
 
         def y(rank):
-            return 186 + (rank - 1) * 12.65
+            return 182 + (rank - 1) * 10.8
 
         for rank in (1, 5, 10, 15, 20):
             el += [
                 _text(x + 32, y(rank) + 7, str(rank), 19, SLATE, "end"),
                 _line(x + 44, y(rank), x + 505, y(rank), GRID, 1.5),
             ]
-        for xx, label in zip(xs, ("Scaled D", "Rank benefit", "Top-1 hits"), strict=True):
+        for xx, label in zip(xs, ("Scaled D", "Rank benefit", "Accuracy"), strict=True):
             el.append(_text(xx, 128, label, 21, INK, "middle", 700))
         for arm in (*seeds, "doubled"):
             pts = []
@@ -290,11 +292,41 @@ def controls_ood_svg(data):
                         _text(cx, cy + 8, label, 22, "white", "middle", 700),
                     ]
                 )
-        el.append(_line(x, 452, x + 510, 452, RULE, 1.6))
+        el.append(_line(x, 406, x + 510, 406, RULE, 1.6))
         for xx, axis, unit in zip(xs, panels, ("nats", "places", "hits"), strict=True):
             val = axis["doubled"][0]
             label = _number(val, 0 if unit == "hits" else 3)
-            el.append(_text(xx, 489, f"{label} {unit}", 21, BLUE, "middle", 700))
+            el.append(_text(xx, 437, f"{label} {unit}", 21, BLUE, "middle", 700))
+        # Stack the same twenty groups at their actual scores. One symbol per group,
+        # even when several groups share their rank in the panel above.
+        scores = data[key]["res"]
+        baseline = scores["unedited"]["hits"]
+        groups = Counter(scores[k]["hits"] for k in (*seeds, "doubled"))
+        low, high = min(groups), max(groups)
+        if not 0 < high - low <= 11 or max(groups.values()) > 5:
+            raise ValueError("Check the range and height of the score stacks")
+        el.extend(
+            [
+                _line(x, 458, x + 510, 458, RULE, 1.6),
+                _text(x, 490, "Correct answers out of 96", 22, INK, weight=700),
+                _text(x + 507, 490, f"Baseline {baseline}", 21, MUTED, "end"),
+                _line(x, 594, x + 510, 594, RULE, 1.6),
+                f'<g id="{key}-totals">',
+            ]
+        )
+        for count in range(low, high + 1):
+            xx = x + 24 + (count - low) * 462 / (high - low)
+            chosen = count == scores["doubled"]["hits"]
+            for level in range(groups[count]):
+                yy = 580 - 16 * level
+                if chosen and level == groups[count] - 1:
+                    el.append(_rect(xx - 8, yy - 8, 16, 16, BLUE))
+                else:
+                    el.append(_circle(xx, yy, 5.6, SLATE))
+            el.append(
+                _text(xx, 625, str(count), 23, BLUE if chosen else INK, "middle", 700 if chosen else 400)
+            )
+        el.append("</g>")
     return _finish(el)
 
 
@@ -324,8 +356,8 @@ def movies_svg(data):
         1080,
         506,
         "Which film wins on cowboy, pixar, rescue?",
-        "On the sixteen-film grid, Toy Story rises from second to first, displacing Titanic. "
-        "The paired rival, Finding Nemo, moves from fifth to fourth. Over all 48 prompts, the same 43 win the pairwise comparison. Five more rank first.",
+        "Toy Story rises from second to first (23.4% to 75.2%), displacing Titanic. "
+        "The paired rival, Finding Nemo, moves from fifth to fourth. Over all 48 prompts, the correct answer beats its rival on the same 43 prompts and ranks first on five more.",
     )
     key = ("1", "early", "0")
     cells = {r["cell"]: r["name"] for r in read("scores", 768) if clues.key(r) == key}
@@ -340,8 +372,8 @@ def movies_svg(data):
     }
     # Keep the grid in prompt order. The right-hand comparison uses rank among all sixteen.
     el += [
-        _text(8, 30, "(a)  Sixteen possible answers", 24, INK, weight=700),
-        _text(1068, 30, "(b)  Rank after reading the clues", 24, INK, "end", 700),
+        _text(8, 30, "(a)  The film board", 24, INK, weight=700),
+        _text(1068, 30, "(b)  Top five for cowboy, pixar, rescue", 24, INK, "end", 700),
     ]
     for i, name in enumerate(names):
         x, y = 8 + 142 * (i % 4), 60 + 72 * (i // 4)
@@ -361,8 +393,8 @@ def movies_svg(data):
                 )
             )
     el += [
-        _text(600, 76, "Unedited", 22, INK, weight=700),
-        _text(1068, 76, "Doubled", 22, INK, "end", 700),
+        _text(600, 76, "Before", 22, INK, weight=700),
+        _text(897, 76, "After doubling", 22, INK, "start", 700),
         _line(600, 89, 1068, 89, RULE, 1.6),
     ]
     ranks = []
@@ -371,12 +403,14 @@ def movies_svg(data):
         if ranked[0][0] != r["top"]:
             raise ValueError("Movie scores disagree with the recorded answer")
         ranks.append({})
-        for i, (name, _) in enumerate(ranked[:5]):
-            y = 115 + i * 50
+        for i, (name, prob) in enumerate(ranked[:5]):
+            y = 108 + 62 * min(i, 2) + 43 * max(i - 2, 0)
             x = 600 if not side else 897
             color = styles.get(name, (MUTED, None))[0]
             el.append(_text(x, y + 7, str(i + 1), 19, SLATE))
             el.append(_text(x + 24, y + 7, name, 20, color, weight=700 if name in styles else 400))
+            if name == before["target"]:
+                el.append(_text(x + 24, y + 34, f"{prob:.1%}", 20, color, weight=700))
             ranks[-1][name] = y
     for name, (color, _) in styles.items():
         _answer_line(el, 777, 878, ranks[0][name], ranks[1][name], color, name == before["rival"])
@@ -427,10 +461,10 @@ def movies_svg(data):
 
 
 def assignments_svg(data):
-    """Trace fixed predictions to the two possible targets, then score the top choice."""
+    """Score the same first choices against the original targets and then against their rivals."""
     el = _svg_open(
         1180,
-        312,
+        319,
         "Keep the predictions fixed and exchange the scoring targets",
         "Under matched scoring one hit becomes two. Swapped scoring gives zero hits in both runs. "
         "The expected gain under a fair swap is half a hit. Correct matching adds the other half.",
@@ -440,70 +474,64 @@ def assignments_svg(data):
         rows = extensions.keyed(data["archived"]["names"][arm]["rows"])
         values.append([rows["1", "early", s] for s in ("0", "1")])
     changes = []
-    for i, (x, title) in enumerate(((8, "(a)  Matched targets"), (605, "(b)  Swapped targets"))):
+    # Align the two copies row by row. Only the scoring targets switch rows.
+    for i, (x, title) in enumerate(
+        ((8, "(a)  Score against the original target"), (605, "(b)  Score against the other target"))
+    ):
         el.extend(
             [
-                _text(x, 26, title, 24, INK, weight=700),
+                _text(x, 27, title, 24, INK, weight=700),
                 _line(x, 42, x + 563, 42, RULE, 1.7),
-                _text(x, 70, "Clue", 20, MUTED),
-                _text(x + 181, 70, "Unedited", 20, MUTED, "middle"),
-                _text(x + 328, 70, "Doubled", 20, BLUE, "middle", 700),
-                _text(x + 445, 70, "Target", 20, MUTED),
+                _text(x, 72, "Clue", 21, MUTED),
+                _text(x + 112, 72, "Target", 21, INK, weight=700),
+                _text(x + 334, 72, "Before", 21, MUTED, "middle"),
+                _text(x + 488, 72, "After", 21, MUTED, "middle"),
+                f'<g id="assignment-{i}">',
             ]
         )
-        # Score both predictions against the same target for this assignment.
         hits = [0, 0]
         for j, clue in enumerate(("cowboy", "clownfish")):
-            yy = 106 + 49 * j
-            endpoint = 106 + (i ^ j) * 49
-            ink = BLUE if j == 0 else TEAL
-            el.append(_text(x, yy + 7, clue, 20, INK, weight=700))
+            yy = 107 + 49 * j
+            target = values[0][j ^ i]["target"]
+            el.append(_text(x, yy + 7, clue, 20, INK))
+            el.append(_text(x + 112, yy + 7, target, 20, INK, weight=700))
             for k, rows in enumerate(values):
                 name = rows[j]["top"]
-                correct = name == rows[j ^ i]["target"]
+                correct = name == target
                 hits[k] += correct
-                cx = x + 110 + 147 * k
+                cx = x + 334 + 154 * k
                 el.extend(
                     [
-                        _rect(cx, yy - 19, 143, 39, "#deefe9" if correct else "#f1f4f8"),
+                        _rect(cx - 74, yy - 20, 148, 41, "#deefe9" if correct else "#f1f4f8"),
                         _text(
-                            cx + 71.5,
+                            cx,
                             yy + 7,
                             name,
-                            19,
+                            20,
                             TEAL if correct else MUTED,
                             "middle",
                             700 if correct else 400,
                         ),
                     ]
                 )
-            _answer_line(el, x + 403, x + 434, yy, endpoint, ink, j == 1)
-            el.append(_text(x + 445, endpoint + 7, values[0][j ^ i]["target"], 19, INK))
-        el.append(_line(x, 187, x + 563, 187, GRID, 1.5))
-        el.append(_text(x, 220, "Hits", 21, INK, weight=700))
+        el.append("</g>")
+        el.append(_line(x, 190, x + 563, 190, GRID, 1.5))
+        el.append(_text(x, 224, "Correct answers", 22, INK, weight=700))
         for j, n in enumerate(hits):
-            el.append(_text(x + 181 + 147 * j, 220, f"{n} / 2", 24, BLUE if j else INK, "middle", 700))
+            el.append(_text(x + 334 + 154 * j, 224, f"{n} / 2", 24, BLUE if j else INK, "middle", 700))
         changes.append(hits[1] - hits[0])
-    el += [_line(590, 3, 590, 232, GRID, 2), _line(8, 245, 1172, 245, RULE, 1.5)]
+    el += [_line(590, 3, 590, 232, GRID, 2), _line(8, 246, 1172, 246, RULE, 1.5)]
     actual, swapped = changes
     random = (actual + swapped) / 2
-    for x, title, value in (
-        (28, "Matched", actual),
-        (405, "Random", random),
-        (767, "Matching benefit", actual - random),
+    for x, title, value, offset in (
+        (12, "Observed gain", actual, 178),
+        (362, "With random swaps", random, 237),
+        (806, "Matching benefit", actual - random, 206),
     ):
-        el.append(_text(x, 290, title, 23, INK, weight=700))
-        el.append(
-            _text(
-                x + (221 if x == 767 else 132),
-                290,
-                _number(value, 0 if value == int(value) else 1) + " hit",
-                24,
-                BLUE,
-                weight=700,
-            )
-        )
-    el.extend([_text(331, 290, "=", 26, INK, weight=700), _text(687, 290, "+", 26, INK, weight=700)])
+        el.append(_text(x, 292, title, 23, INK, weight=700))
+        label = _number(value, 0 if value == int(value) else 1)
+        el.append(_text(x + offset, 292, f"{label} hit", 24, BLUE, weight=700))
+    el.extend([_text(301, 292, "=", 26, INK, weight=700), _text(746, 292, "+", 26, INK, weight=700)])
     return _finish(el)
 
 
@@ -637,10 +665,11 @@ def boards_svg(data):
     """Pair-response plot plus the actual number of corrections and regressions."""
     el = _svg_open(
         1080,
-        451,
+        600,
         "Raw margin and top-1 changes by test board",
-        "Each selected group exceeds its best control in raw margin on all six boards. "
-        "Qwen3-4B corrects five mistakes but loses seven previous hits. Qwen3-1.7B gains eight and loses four.",
+        "On all six boards, the selected group increases the margin more than any control. "
+        "Qwen3-4B corrects five mistakes but loses seven previous hits. Qwen3-1.7B gains eight and loses four. On two Astronomy prompts the correct answer gains on its "
+        "rival, but Pluto overtakes both Comet and Asteroid.",
     )
     el += [
         _rect(11, 13, 14, 14, BLUE),
@@ -741,6 +770,36 @@ def boards_svg(data):
                 )
             )
     el += [_line(608, 52, 608, 439, GRID, 2), _text(8, 122, "Board", 20, MUTED)]
+    # Both orders are in the test set. Show the order with the distinguishing clue last.
+    rows = [extensions.keyed(data["exp3a"]["res"][arm]["rows"]) for arm in ("unedited", "doubled")]
+    example = [("2", "late", side) for side in ("0", "1")]
+    prompt = {clues.key(r): r for r in read("ood_clues", 96)}
+    el += [
+        _line(6, 458, 1074, 458, RULE, 1.8),
+        _text(8, 492, "(c)  Astronomy, Qwen3-4B", 23, INK, weight=700),
+        _text(358, 492, "Target", 20, MUTED, "middle"),
+        _text(569, 492, "Log odds vs rival", 20, MUTED, "middle"),
+        _text(877, 492, "Top answer before and after", 20, MUTED, "middle"),
+        '<g id="astronomy-pair">',
+    ]
+    for i, k in enumerate(example):
+        old, new = (arm[k] for arm in rows)
+        y = 528 + 45 * i
+        el += [
+            _text(8, y + 7, prompt[k]["clues"], 21, INK),
+            _text(358, y + 7, old["target"], 21, INK, "middle", 700),
+        ]
+        for cx, field in ((569, "margin"), (877, "top")):
+            el.append(_line(cx - 18, y, cx + 18, y, SLATE, 2))
+            el.append(_polyline([(cx + 9, y - 7), (cx + 18, y), (cx + 9, y + 7)], SLATE, 2))
+            for dx, r in ((-85, old), (85, new)):
+                if field == "margin":
+                    el.append(_text(cx + dx, y + 8, _number(r[field], 3), 21, BLUE, "middle", 700))
+                else:
+                    ink, shade = (TEAL, "#deefe9") if r["hit"] else (RUST, "#fff1e5")
+                    el.append(_rect(cx + dx - 57, y - 18, 114, 37, shade))
+                    el.append(_text(cx + dx, y + 7, r[field], 21, ink, "middle", 700))
+    el.append("</g>")
     return _finish(el)
 
 
@@ -770,32 +829,35 @@ def betting_svg(data):
         1000,
         331,
         "Betting decisions before and after ablating head 32.0",
-        "The model chooses Fish under both rules before ablation and Pizza under both after ablation. Repeated bets increase from 55 to 61 of 72 pairs. After ablation, "
+        "Switching from Fish to Pizza under both rules raises expected payout from 1.55 to 2.85. "
+        "Repeated bets increase from 55 to 61 of 72 pairs. After ablation, "
         "ten would be correct if exchanged and one gets both bets right.",
     )
     el += [
-        _text(8, 25, "(a)  Food, one pair", 23, INK, weight=700),
+        _text(8, 25, "(a)  Bet and expected payout", 23, INK, weight=700),
         _text(480, 25, "(b)  All 72 held-out pairs", 23, INK, weight=700),
         _line(464, 7, 464, 324, GRID, 2),
     ]
     for j, r in enumerate(pair):
-        el.append(_text(213 + 152 * j, 78, f"Miss pays {r['wrong_pay']}", 20, MUTED, "middle"))
+        el.append(_text(189 + 126 * j, 74, f"Miss pays {r['wrong_pay']}", 19, MUTED, "middle"))
+    el += [_text(417, 74, "Mean", 19, MUTED, "middle"), '<g id="example-payoffs">']
     for i, (arm, label) in enumerate((("optimal", "Best bet"), ("top", "Unedited"), ("target_1", "Ablated"))):
-        y = 118 + i * 54
-        el.append(_text(8, y + 7, label, 21, INK, weight=700 if i == 2 else 400))
+        y = 121 + i * 81
+        el.append(_text(8, y + 8, label, 21, INK, weight=700 if i == 2 else 400))
         for j, r in enumerate(pair):
             correct = r[arm] == r["optimal"]
             ink = TEAL if correct else MUTED
             shade = "#e4f4ee" if correct else "#eff3f7"
+            payout = bets.payout(r["favourite"], r[arm], int(r["wrong_pay"])) / 100
+            cx = 189 + 126 * j
             el += [
-                _rect(138 + 152 * j, y - 22, 150, 46, shade),
-                _text(213 + 152 * j, y + 8, r[arm], 23, ink, "middle", 700 if correct else 400),
+                _rect(cx - 60, y - 35, 120, 73, shade),
+                _text(cx, y - 6, r[arm], 21, ink, "middle", 700 if correct else 400),
+                _text(cx, y + 23, f"{payout:.2f}", 21, ink, "middle"),
             ]
-    old, new = (bets.returns([pair], arm)["value"] / 200 for arm in ("top", "target_1"))
-    el += [
-        _text(8, 287, "Expected payout per bet", 20, MUTED),
-        _text(8, 318, f"{old:.2f} before, {new:.2f} after ablation", 23, INK, weight=700),
-    ]
+        value = bets.returns([pair], arm)["value"] / 200
+        el.append(_text(417, y + 8, f"{value:.2f}", 22, INK, "middle", 700))
+    el.append("</g>")
     # An empty before-row and empty after-column remain explicit, including the zero counts.
     outcomes = [(_bet_category(p, "top"), _bet_category(p, "target_1")) for p in pairs]
     names = ("Repeat", "Reverse", "Optimal", "Other")

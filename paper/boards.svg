@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 451" width="1080" height="451" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" width="1080" height="600" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
 <title id="title">Raw margin and top-1 changes by test board</title>
-<desc id="desc">Each selected group exceeds its best control in raw margin on all six boards. Qwen3-4B corrects five mistakes but loses seven previous hits. Qwen3-1.7B gains eight and loses four.</desc>
-<rect width="1080" height="451" fill="#ffffff"/>
+<desc id="desc">On all six boards, the selected group increases the margin more than any control. Qwen3-4B corrects five mistakes but loses seven previous hits. Qwen3-1.7B gains eight and loses four. On two Astronomy prompts the correct answer gains on its rival, but Pluto overtakes both Comet and Asteroid.</desc>
+<rect width="1080" height="600" fill="#ffffff"/>
 <rect x="11.0" y="13.0" width="14.0" height="14.0" fill="#174cb0"/>
 <text x="36.0" y="28.0" text-anchor="start" font-size="21" fill="#10283f">Selected eight</text>
 <line x1="200.0" y1="20.0" x2="267.0" y2="20.0" stroke="#52677b" stroke-width="3.0"/>
@@ -197,4 +197,35 @@
 <text x="1063.0" y="399.0" text-anchor="end" font-size="22" fill="#007961" font-weight="700">+4</text>
 <line x1="608.0" y1="52.0" x2="608.0" y2="439.0" stroke="#dbe4ed" stroke-width="2.0"/>
 <text x="8.0" y="122.0" text-anchor="start" font-size="20" fill="#334155">Board</text>
+<line x1="6.0" y1="458.0" x2="1074.0" y2="458.0" stroke="#a9bdcc" stroke-width="1.8"/>
+<text x="8.0" y="492.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(c)  Astronomy, Qwen3-4B</text>
+<text x="358.0" y="492.0" text-anchor="middle" font-size="20" fill="#334155">Target</text>
+<text x="569.0" y="492.0" text-anchor="middle" font-size="20" fill="#334155">Log odds vs rival</text>
+<text x="877.0" y="492.0" text-anchor="middle" font-size="20" fill="#334155">Top answer before and after</text>
+<g id="astronomy-pair">
+<text x="8.0" y="535.0" text-anchor="start" font-size="21" fill="#10283f">rock, orbit, icy</text>
+<text x="358.0" y="535.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Comet</text>
+<line x1="551.0" y1="528.0" x2="587.0" y2="528.0" stroke="#52677b" stroke-width="2.0"/>
+<polyline fill="none" stroke="#52677b" stroke-width="2.0" points="578.0,521.0 587.0,528.0 578.0,535.0"/>
+<text x="484.0" y="536.0" text-anchor="middle" font-size="21" fill="#174cb0" font-weight="700">+3.375</text>
+<text x="654.0" y="536.0" text-anchor="middle" font-size="21" fill="#174cb0" font-weight="700">+5.000</text>
+<line x1="859.0" y1="528.0" x2="895.0" y2="528.0" stroke="#52677b" stroke-width="2.0"/>
+<polyline fill="none" stroke="#52677b" stroke-width="2.0" points="886.0,521.0 895.0,528.0 886.0,535.0"/>
+<rect x="735.0" y="510.0" width="114.0" height="37.0" fill="#deefe9"/>
+<text x="792.0" y="535.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Comet</text>
+<rect x="905.0" y="510.0" width="114.0" height="37.0" fill="#fff1e5"/>
+<text x="962.0" y="535.0" text-anchor="middle" font-size="21" fill="#a3480b" font-weight="700">Pluto</text>
+<text x="8.0" y="580.0" text-anchor="start" font-size="21" fill="#10283f">rock, orbit, belt</text>
+<text x="358.0" y="580.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Asteroid</text>
+<line x1="551.0" y1="573.0" x2="587.0" y2="573.0" stroke="#52677b" stroke-width="2.0"/>
+<polyline fill="none" stroke="#52677b" stroke-width="2.0" points="578.0,566.0 587.0,573.0 578.0,580.0"/>
+<text x="484.0" y="581.0" text-anchor="middle" font-size="21" fill="#174cb0" font-weight="700">+0.625</text>
+<text x="654.0" y="581.0" text-anchor="middle" font-size="21" fill="#174cb0" font-weight="700">+1.750</text>
+<line x1="859.0" y1="573.0" x2="895.0" y2="573.0" stroke="#52677b" stroke-width="2.0"/>
+<polyline fill="none" stroke="#52677b" stroke-width="2.0" points="886.0,566.0 895.0,573.0 886.0,580.0"/>
+<rect x="735.0" y="555.0" width="114.0" height="37.0" fill="#deefe9"/>
+<text x="792.0" y="580.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Asteroid</text>
+<rect x="905.0" y="555.0" width="114.0" height="37.0" fill="#fff1e5"/>
+<text x="962.0" y="580.0" text-anchor="middle" font-size="21" fill="#a3480b" font-weight="700">Pluto</text>
+</g>
 </svg>

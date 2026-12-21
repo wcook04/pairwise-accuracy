@@ -44,7 +44,7 @@
 
 \setlength{\parindent}{1em}
 \setlength{\emergencystretch}{1.5em}
-\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.7.0/#1}{#2}}
+\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.8.0/#1}{#2}}
 \begin{document}
 \special{pdf:minorversion 7}
 \maketitle
@@ -60,28 +60,28 @@
 \label{app:selection}
 
 \paragraph{Qwen3-4B head selection.}
-In the discovery task the model identified a word from clues and used two code cards to map it to opposite letters. We kept pairs for which it identified both words and gave both codes for each. Three pairs from Drinks and Furniture qualified across seven topics. Patching in both directions gave six tests.
+We chose the 4B heads using a separate task with seven topics. The model first identified a word from clues. It then used two code cards to map that word to opposite letters. We kept a pair only if the model identified both words and gave the correct letter for each word on each card. Three pairs qualified, all from Drinks and Furniture. Testing both directions gave six patches.
 
-The donor provides the activation. The recipient is the prompt whose prediction we measure. We define the letter margin as the log odds of the donor's letter against the recipient's. For each head at the last prompt token, we took the dot product of the change in activation (donor minus recipient) with the gradient of the donor-letter margin in the recipient~\cite{atp}. Rankings for naming, letter prediction and task specificity narrowed 1,152 heads to 42. We patched each and kept the eight that increased the margin most on average across cards and directions.
+We call the prompt that supplies the activation the \emph{donor} and the one we intervene on the \emph{recipient}. We measured the log odds of the donor's letter relative to the recipient's letter. At the final prompt token, we estimated the effect of patching each head by taking the dot product of the activation difference (donor minus recipient) with the gradient of these log odds in the recipient~\cite{atp}. We narrowed 1,152 heads to 42 using rankings for naming, letter prediction and task specificity. We then patched each candidate and selected the eight with the largest mean increase across cards and directions.
 \studyfile{scripts/run_head_circuit_parameters.py}{Selection code} and \studyfile{scripts/last_word/v3_common.py}{control definitions}.
 
 \paragraph{Qwen3-1.7B head selection.}
-We multiplied each head's output by a scalar at every prefix position. We evaluated the derivative of the target--rival logit difference at a multiplier of one, using the first token where the names differ~\cite{michel}. We ranked heads by the mean derivative on the original 48 prompts. We doubled the top 32 individually and kept the eight that increased $D$ most on the 24 prompts with the distinguishing clue first (\texttt{data/qwen17b\_discovery.csv}).
+We multiplied each head's output by a scalar at every prefix position. At the first token where the two names differed, we computed the derivative of the target--rival logit difference with respect to the scalar at one~\cite{michel}. We ranked heads by their mean derivative over the 48 original prompts. We then doubled each of the top 32 heads separately. We kept the eight that increased $D$ most on the 24 prompts with the distinguishing clue first (\texttt{data/qwen17b\_discovery.csv}).
 
-\paragraph{Matched clue controls.}
+\paragraph{Layer-matched controls.}
 We sampled 19 groups per model, matching head counts by layer. Groups could overlap but excluded the selected heads. Original 4B controls also excluded heads chosen for naming or letter prediction. We used seeds 61001--61019 for 1.7B.
 
 \paragraph{Betting heads.}
 In \studyfile{scripts/last_word/rescue_head_patches.py}{4B} we ablated 224 heads individually on 144 Food prompts (Section S9). In 1.7B we estimated the change in first-token log odds of the best bet for 448 heads using the negative derivative with respect to the output multiplier. We ablated the top 20 individually and kept the head with the largest measured increase on 24 Food prompts. These reappear in the 48-prompt Food test. We held out Animals, Countries and Elements.
 
-\paragraph{Scope of transfer.}
+\paragraph{Scoring and test set overlap.}
 We scored each name from its leading space through the end of turn. The highest score agreed with greedy decoding on all 48 original prompts before and after doubling. We did not check this on the new boards. No item or full clue sequence recurs between the original six grids (five topics) and the six new grids. Some clues recur, including \emph{jazz} and \emph{athens}. Animals and Sports appeared in the discovery pool.
 
 \paragraph{Indices and groups.}
 We index \emph{layer.head} from zero (4B in Table~\ref{tab:anatomy}). In 1.7B the early group contains 0.10, 1.3, 1.11 and 2.0, the late group 2.6, 2.12, 11.12 and 13.15. They share layer 2. Four-head comparisons are exploratory. In the tables, single ranks place ties last. Ranges show all tied positions.
 
-\paragraph{Versions.}
-We used PyTorch 2.15 for clues, MLX for Food and bfloat16 on Apple MPS with PyTorch 2.8.0 and Transformers 4.57.6 for reruns (\resource{data/design.json}{versions}). Each run has its own baseline. In the 4B rerun, baseline $D$ fell from 7.084 to 7.07. The model initially chose the rival Snow White for \emph{braid, maiden, prince}. Swapping gave five hits before and after doubling. Random assignment retained 2.5 of the five new hits, compared with three originally.
+\paragraph{Differences between runs.}
+We used PyTorch 2.15 for clues, MLX for Food and bfloat16 on Apple MPS with PyTorch 2.8.0 and Transformers 4.57.6 for reruns (\resource{data/design.json}{versions}). Each run has its own baseline. In 4B, baseline $D$ was 7.084 in the original run and 7.07 in the rerun. The model initially chose the rival Snow White for \emph{braid, maiden, prince}. Swapping gave five hits before and after doubling. Random assignment retained 2.5 of the five new hits, compared with three originally.
 
 \clearpage
 \section{The original 48 prompts}
@@ -107,9 +107,9 @@ Topic & Prompts & Unedited & Doubled & $\Delta D$ & $\Delta$ loss & $\Delta D$ &
 \end{tabular*}
 \end{table}
 
-The 19 control groups matched the selected group by layer and favoured heads with similar projection norms. Doubling them changed $D$ by $\DayMinControl$ to $\DayMaxControl$ nats. Doubling the selected group changed it by $\DayEffect$ nats. The largest contribution (0.564 nats) came from \emph{E.T.} and \emph{Titanic}, although the model already answered all four prompts correctly. Only the margin for \emph{Chicago} and \emph{Hamilton} declined. The model chose \emph{Hamilton} for both targets in both orders before and after doubling.
+For each of the 19 control groups we matched the number of heads per layer and favoured heads with similar projection norms. Doubling the control groups changed $D$ by $\DayMinControl$ to $\DayMaxControl$ nats. The increase for the selected group was $\DayEffect$ nats. The largest contribution (0.564 nats) came from \emph{E.T.} and \emph{Titanic}, although all four answers were already correct. Only the margin for \emph{Chicago} and \emph{Hamilton} declined. The model chose \emph{Hamilton} on all four prompts before and after doubling.
 
-The two clue orders for a roll share the same targets and clues. We therefore kept both orders together when testing sensitivity to individual rolls. We reversed the sign of each roll's contribution to $\Delta D$ in all $2^{12}$ combinations, keeping topic weights fixed. Two combinations gave a change at least as large as the observed one. Reversing signs by topic gave one of 32. A null interpretation would require joint invariance under the corresponding sign changes. We report these counts descriptively because we chose the interventions and topics deliberately.
+Reversing the clues gives a second pair with the same targets. We kept both orders together and reversed the sign of each roll's contribution to $\Delta D$ in all $2^{12}$ combinations, holding topic weights fixed. Two combinations gave an increase at least as large as the one we observed. Reversing signs by topic gave one of 32. Interpreting these fractions as $p$-values would require a null distribution invariant to the corresponding sign changes. Given our choice of interventions and topics, we report them as descriptive counts.
 
 \clearpage
 \section{Changes in top-1 predictions and comparisons with controls}
@@ -129,12 +129,12 @@ Clues in order & Target & Unedited & Doubled & Target rank \\
 \end{table}
 
 \paragraph{Pairs of correct predictions.}
-Three corrections (\emph{Potatoes}, \emph{Toy Story} and \emph{Rapunzel}) gave the model two correct answers in a pair. The other two (\emph{Beef} and \emph{Cats}) gave it one correct answer in a pair where both had been wrong. Thus the number of pairs with two correct answers rose from 12 to 15 and the number with none fell from three to one. The corresponding totals are $24+12-3=33$ and $24+15-1=38$.
+For \emph{Potatoes}, \emph{Toy Story} and \emph{Rapunzel}, the model had already answered the other prompt correctly. For \emph{Beef} and \emph{Cats}, both answers had been wrong. The number of pairs with two correct answers therefore rose from 12 to 15, and the number with none fell from three to one. Counting one hit per pair, adding one for each double success and subtracting one for each double error gives $24+12-3=33$ and $24+15-1=38$ hits.
 
 We can also compare each target with all fifteen alternatives. Across $48\times15=720$ comparisons, the target gained 23 wins and lost two. Eighteen gains occurred on prompts that the model still answered incorrectly.
 
 \paragraph{Changes in log loss.}
-Of the $0.913$-nat reduction, $0.197$ came from the five corrections, $0.039$ from the 33 retained hits and $0.677$ from the ten remaining errors. On \emph{abba, ensemble, dancing}, the model still chooses Hamilton, although the loss on Mamma Mia falls from $15.50$ to $12.00$. Removing Musicals leaves a gain of $0.50$ nats. Merging all wrong names into one category hides \JsErrorShare{} of the mean Jensen--Shannon divergence between the original and edited distributions across all 48 prompts.
+The ten prompts the model still answered incorrectly accounted for $0.677$ of the $0.913$-nat reduction in log loss. The five corrections contributed $0.197$ and the 33 retained hits $0.039$. For example, given \emph{abba, ensemble, dancing}, the model still chose \emph{Hamilton}, but the loss on \emph{Mamma Mia} fell from $15.50$ to $12.00$. Excluding Musicals leaves a reduction of $0.50$ nats. Pooling all incorrect names into a single category reduces the mean Jensen--Shannon divergence between the original and edited distributions by \JsErrorShare{} across the 48 prompts.
 
 \begin{table}[H]\centering\footnotesize
 \caption{Rerun on the original prompts. Wins count pairwise wins, Hits count top-1 hits and Both counts pairs with two hits. We report log loss before scaling (Raw), with a temperature fit on the same data (Fitted) and with the test topic held out (LOTO). Net compares how well the two output distributions distinguish the prompts (Section~\ref{sec:binary-deficiency-supplement}). Ranks compare the selected group with 19 controls.}
@@ -201,11 +201,11 @@ For names, most of the 0.913-nat improvement came from assigning more probabilit
 \clearpage
 \section{Matched and randomly reassigned predictions}
 
-Let $s_{ij}$ score prediction $i$ under target or rule $j$, with larger scores preferred. In each pair the original predictions score $M=(s_{11}+s_{22})/2$ on average and the swapped predictions score $C=(s_{12}+s_{21})/2$. A fair coin gives $R=(M+C)/2$. Hence
+The main text counts hits. To compare other outcomes, let $s_{ij}$ score prediction $i$ under target or rule $j$, with higher scores preferred. The mean scores in the original and swapped orders are $M=(s_{11}+s_{22})/2$ and $C=(s_{12}+s_{21})/2$. Under random assignment $R=(M+C)/2$, so
 \[
  \Delta M=\Delta R+\tfrac12\Delta(M-C).
 \]
-For log scores $M-C=D$. For payouts $M-C=A$. The matching benefit $(M-C)/2$ is the interaction in the two-by-two decomposition of Anudeep and Poddar~\cite{anudeep}. Related tests compare assignments~\cite{zhu} or permute within groups~\cite{fisher}. For a uniform pair, the log score contrast in Cheng et al.~\cite{cheng} also gives $D/2$ at the model probabilities. We make no mutual information claim.
+For log scores $M-C=D$. For payouts $M-C=A$. The matching benefit $(M-C)/2$ is the interaction in the two-by-two decomposition of Anudeep and Poddar~\cite{anudeep}. Related tests compare assignments~\cite{zhu} or permute within groups~\cite{fisher}. For a uniform pair, the log score contrast in Cheng et al.~\cite{cheng} also gives $D/2$ at the model probabilities. We use it to compare prompts, without estimating mutual information.
 
 \paragraph{Target probability.}
 Here $R$ is half the mean probability of the two targets combined. Moving probability to the target from a third answer increases $R$ by half the increase in $M$. Moving it from the rival leaves $R$ unchanged. In general $\Delta R/\Delta M$ can lie outside $[0,1]$. Of the $0.107$ increase on the original prompts, random assignment retained $0.049$.
@@ -281,10 +281,10 @@ In 4B, $D$ increased on 21 of 24 rolls. The two clue orders share a roll. Revers
 We omitted each board in turn and fitted temperatures on four of the five remaining boards to score the fifth (Figure~\ref{fig:scale}c). Across omissions, scaled $\Delta D$ ranged from $+0.223$ to $+0.516$ nats in 4B and $+0.076$ to $+0.135$ in 1.7B. Mean loss changed by $-0.198$ to $-0.114$ nats in 4B and $-0.107$ to $-0.071$ in 1.7B.
 
 \paragraph{How often do the two measures disagree?}
-Of twelve prompts per model where doubling corrected an answer or introduced an error, eight in 4B and ten in 1.7B retained the same pairwise ordering. In 1.7B, nine of eleven pairwise reversals left top-1 correctness unchanged.
+In each model, doubling corrected an answer or introduced an error on twelve prompts. The pairwise ordering stayed the same on eight of the twelve in 4B and ten in 1.7B. In 1.7B, nine of eleven pairwise reversals left top-1 correctness unchanged.
 
 \paragraph{Four heads versus eight.}
-In 4B, doubling the early heads gave 47 hits and 11 pairs with both answers correct. All eight gave 44 and 12, the baseline 46 and 13. In 1.7B, doubling all eight gave more hits and lower held-out loss than the early four, but a negative Net score relative to baseline (Section S11).
+In 4B, the baseline, early four and all eight gave 46, 47 and 44 hits respectively. The number of pairs with two correct answers fell from 13 to 11 for the early four and to 12 for all eight. In 1.7B, all eight gave more hits and lower held-out loss than the early four, but a negative Net score relative to baseline (Section S11).
 
 \clearpage
 \section{Activation patching and the early--late interaction}
@@ -350,10 +350,10 @@ Head & Group & $2\times$ & $0\times$ & Hits & DLA & Clues & Items & Spk DLA & Sp
 \end{tabular*}
 \end{table}
 
-Head 35.25 gives the largest direct advantage to the target's first token ($+0.56$ logits). Doubling it alone lowers $D$ by $0.02$ nats and loses one hit. Head 21.19 gives just $+0.01$ logits directly but doubling it raises $D$ by $1.45$ nats.
+Head 35.25 contributed most directly to the logit difference between the target and rival at their first tokens ($+0.56$). Doubling it reduced $D$ by $0.02$ nats and cost one hit. Head 21.19 contributed just $+0.01$ logits directly, yet doubling it increased $D$ by $1.45$ nats.
 
 \paragraph{Does a better guess change the clue the model gives?}
-On four of the five prompts where doubling corrected the model's guess, the clue it gave as the uninformed player stayed the same under greedy decoding and both sampling seeds. For \emph{cowboy, pixar, rescue}, its guess changed from Titanic to Toy Story. In both runs it gave \emph{action} when decoding greedily and \emph{action} and \emph{film} when sampling. Only the correction to \emph{Cats} coincided with a change in any of these replies.
+When the model lacked the secret word, we also asked it to give a clue. On four of the five prompts where doubling corrected its guess, the clue stayed the same under greedy decoding and both sampling seeds. For \emph{cowboy, pixar, rescue}, the guess changed from Titanic to Toy Story. In both runs the greedy clue was \emph{action} and the sampled clues were \emph{action} and \emph{film}. Only the correction to \emph{Cats} coincided with a change in these replies.
 
 \paragraph{Informed speakers.}
 On each of three boards we tested two secret words and two opening clues in all four combinations. In each context the model proposed a fresh clue twice, with matching random streams across settings. A referee rejected repeats, board names, forbidden fragments and coordinates and allowed two retries. With Toy Story and an opening of Pixar, the unedited model proposed \emph{voice} twice. After doubling it proposed \emph{Toy} on all six attempts.
@@ -396,10 +396,10 @@ Block & Hits /288 & Pairs /144 & Fish pairs /36 & Totals /144 & Fish errors /337
 \end{tabular*}
 \end{table}
 
-At the preselected block 28, the classifier got both bets right on four pairs and on 22 with totals printed. The output projection favoured Pizza over Cake on all 1,152 main prompts. On 337 prompts where the model wrongly chose Fish, all 129 correct projections were Pizza.
+At block 28, chosen in advance, the classifier got both bets right on four pairs without printed totals and 22 with them. The output projection ranked Pizza above Cake on all 1,152 main prompts. On 337 prompts where the model wrongly chose Fish, all 129 correct projections were Pizza.
 
 \paragraph{Head discovery and held-out interventions.}
-We ablated 224 heads in blocks 29--35 individually on 144 prompts from three grid orders. We ranked heads by the mean change in first-token log odds of the optimal bet against the other member of the Pizza--Cake pair and Fish combined. Cached baseline scores differed from full passes by at most 0.314 nats. We kept the top three and sampled distinct controls in the same layers.
+We tested 224 heads in blocks 29--35 on 144 prompts from three grid orders. For each ablation, we compared the first-token probability of the optimal bet with the sum for Fish and the other member of the Pizza--Cake pair. We selected the three heads with the largest mean increase in log odds and sampled distinct controls in the same layers. Cached baseline scores differed from full passes by at most 0.314 nats.
 
 \begin{table}[H]\centering\small
 \caption{Discovery scores and layer-matched controls. Block and head indices start at zero.}
@@ -422,8 +422,8 @@ For bets $a_0,a_3$ with ticket shares $t_{a_0},t_{a_3}$, matched minus swapped p
 
 If we allow swaps across layouts with the same favourite, each favourite occurs in 36 pairs with at least 36 bets on it. Using favourites for all 72 bets at $w=0$ leaves 25 favourites and 47 alternatives at $w=3$, giving $(72\cdot2.16+47\cdot3.72+25\cdot3.54)/144=2.90875$.
 
-\paragraph{Post hoc reranking check.}
-The 45 original Fish bets account for the entire net gain of 53.34. Excluding Fish predicts 44 of these 45 choices after ablation and 97 of the other 99. All three errors favour Cake after ablation. We therefore added the mean change in first-token Cake versus Pizza log odds on the 144 discovery prompts ($+0.3533$) to Cake's original sequence score and renormalized without Fish. Agreement rose to 143/144 and mean total variation distance fell from 0.0376 to 0.0172. We chose this check after seeing the errors.
+\paragraph{Can removing Fish explain the new bets?}
+The entire net gain of 53.34 came from the 45 prompts where the model originally chose Fish. Excluding Fish predicts 44 of these 45 choices after ablation and 97 of the other 99. All three errors favour Cake after ablation. We therefore added the mean change in first-token Cake versus Pizza log odds on the 144 discovery prompts ($+0.3533$) to Cake's original sequence score and renormalized without Fish. Agreement rose to 143/144 and mean total variation distance fell from 0.0376 to 0.0172. We chose this check after seeing the errors.
 
 \clearpage
 \normalsize
@@ -439,7 +439,7 @@ The 45 original Fish bets account for the entire net gain of 53.34. Excluding Fi
 \caption{\textbf{Distractor choices across four boards.} Each row counts distractor bets in 48 decisions. After ablation 4B never chose Fish but still chose Silver on the same nine prompts. We selected the 1.7B head separately.}
 \end{figure}
 
-The 4B Food rerun reused 12 discovery and 36 validation prompts. Random assignment retained $93.5\%$ of the payout gain. On Animals, the model got both bets right in two more pairs.
+The second 4B Food test included 12 discovery and 36 validation prompts. Random assignment retained $93.5\%$ of the payout gain. On Animals, the model got both bets right in two more pairs.
 
 \begin{table}[H]\centering\footnotesize
 \caption{Each card has 24 pairs. Dist. counts choices of the named distractor.
@@ -460,7 +460,7 @@ Qwen3-4B card and arm & DLA & Hits & Both & Dist. & Payout & Random & $A$ & Net 
 \end{tabular*}
 \end{table}
 
-When we showed only three options on 16 Food prompts, Qwen3-4B chose Fish zero times, down from nine. With three options it never changed bets within a pair on any board. It chose the last payout row on Food, Countries and Elements and the last grid entry on Animals. When we printed expected payouts and asked for the largest, it got both bets right on one Food pair and three Elements pairs, up from zero. Ablating head 32.0 then reduced Food hits from nine to eight and correct pairs from one to zero.
+Restricting the choices to three foods on 16 prompts reduced Fish choices from nine to zero. With three options it never changed bets within a pair on any board. It chose the last payout row on Food, Countries and Elements and the last grid entry on Animals. When we printed expected payouts and asked for the largest, it got both bets right on one Food pair and three Elements pairs, up from zero. Ablating head 32.0 then reduced Food hits from nine to eight and correct pairs from one to zero.
 
 We selected head 16.6 in 1.7B using 24 of the 48 Food prompts. We held out the other three boards. On Countries, ablation cut Greece choices from 31 to five and added 15 hits. The model never got both bets right. Random assignment preserved $99.8\%$ of the gain. On Animals, ablating the control head reduced Bird choices from 40 to four, and the model chose Panda 25 times.
 
@@ -502,8 +502,8 @@ The affine term has the same expectation under both channels since the posterior
 \paragraph{Calculation.}
 On each affine segment of the source curve $B_Q$, the difference $B_P-B_Q$ is convex and attains its maximum at an endpoint of the segment. The gap is zero at $a=0,1$, so the implementation checks the interior bends $q_1(j)/(q_0(j)+q_1(j))$ with both entries positive. It subtracts the same prior-only accuracy $\max\{a,1-a\}$ from both curves before taking their difference. The reverse direction uses the bends of $B_P$. For at most $K$ symbols per channel, two length-$K$ sums at each of $O(K)$ priors take $O(K^2)$ time. The calculation uses floating-point arithmetic and requires no prior grid.
 
-\paragraph{Tolerance sensitivity.}
-An edit wins at tolerance $\tau$ if $d(P\Vert Q)>\tau$ and $d(Q\Vert P)\le\tau$. It loses when the two deficiencies exchange roles. The other two cases are both gaps above $\tau$ and both within $\tau$. For the original name and Food files (before the multi-board re-run), the mean gaps $(d(P\Vert Q),d(Q\Vert P))$ are $(0.05010,0.00134)$ for the original name scores and $(0.01778,0.05116)$ for the original Food bets after deleting 32.0. These are pairwise channel comparisons. The counts depend on the chosen softmax scale even when rescaling preserves every answer rank.
+\paragraph{Sensitivity to numerical tolerance.}
+An edit wins at tolerance $\tau$ if $d(P\Vert Q)>\tau$ and $d(Q\Vert P)\le\tau$. It loses when the two deficiencies exchange roles. The other two cases are both gaps above $\tau$ and both within $\tau$. In the original experiments, the mean gaps $(d(P\Vert Q),d(Q\Vert P))$ are $(0.05010,0.00134)$ for the original name scores and $(0.01778,0.05116)$ for the original Food bets after deleting 32.0. The counts depend on the softmax scale even when rescaling preserves every answer rank.
 
 \begin{table}[H]
 \caption{Counts in the order wins, losses, both gaps above tolerance, and both gaps within tolerance. At $10^{-4}$, Food's optimal decoding curves cross by more than the tolerance in both directions on 47 of 72 pairs.}

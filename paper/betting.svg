@@ -1,29 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 331" width="1000" height="331" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
 <title id="title">Betting decisions before and after ablating head 32.0</title>
-<desc id="desc">The model chooses Fish under both rules before ablation and Pizza under both after ablation. Repeated bets increase from 55 to 61 of 72 pairs. After ablation, ten would be correct if exchanged and one gets both bets right.</desc>
+<desc id="desc">Switching from Fish to Pizza under both rules raises expected payout from 1.55 to 2.85. Repeated bets increase from 55 to 61 of 72 pairs. After ablation, ten would be correct if exchanged and one gets both bets right.</desc>
 <rect width="1000" height="331" fill="#ffffff"/>
-<text x="8.0" y="25.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(a)  Food, one pair</text>
+<text x="8.0" y="25.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(a)  Bet and expected payout</text>
 <text x="480.0" y="25.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(b)  All 72 held-out pairs</text>
 <line x1="464.0" y1="7.0" x2="464.0" y2="324.0" stroke="#dbe4ed" stroke-width="2.0"/>
-<text x="213.0" y="78.0" text-anchor="middle" font-size="20" fill="#334155">Miss pays 0</text>
-<text x="365.0" y="78.0" text-anchor="middle" font-size="20" fill="#334155">Miss pays 3</text>
-<text x="8.0" y="125.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Best bet</text>
-<rect x="138.0" y="96.0" width="150.0" height="46.0" fill="#e4f4ee"/>
-<text x="213.0" y="126.0" text-anchor="middle" font-size="23" fill="#007961" font-weight="700">Pizza</text>
-<rect x="290.0" y="96.0" width="150.0" height="46.0" fill="#e4f4ee"/>
-<text x="365.0" y="126.0" text-anchor="middle" font-size="23" fill="#007961" font-weight="700">Cake</text>
-<text x="8.0" y="179.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Unedited</text>
-<rect x="138.0" y="150.0" width="150.0" height="46.0" fill="#eff3f7"/>
-<text x="213.0" y="180.0" text-anchor="middle" font-size="23" fill="#334155" font-weight="400">Fish</text>
-<rect x="290.0" y="150.0" width="150.0" height="46.0" fill="#eff3f7"/>
-<text x="365.0" y="180.0" text-anchor="middle" font-size="23" fill="#334155" font-weight="400">Fish</text>
-<text x="8.0" y="233.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Ablated</text>
-<rect x="138.0" y="204.0" width="150.0" height="46.0" fill="#e4f4ee"/>
-<text x="213.0" y="234.0" text-anchor="middle" font-size="23" fill="#007961" font-weight="700">Pizza</text>
-<rect x="290.0" y="204.0" width="150.0" height="46.0" fill="#eff3f7"/>
-<text x="365.0" y="234.0" text-anchor="middle" font-size="23" fill="#334155" font-weight="400">Pizza</text>
-<text x="8.0" y="287.0" text-anchor="start" font-size="20" fill="#334155">Expected payout per bet</text>
-<text x="8.0" y="318.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">1.55 before, 2.85 after ablation</text>
+<text x="189.0" y="74.0" text-anchor="middle" font-size="19" fill="#334155">Miss pays 0</text>
+<text x="315.0" y="74.0" text-anchor="middle" font-size="19" fill="#334155">Miss pays 3</text>
+<text x="417.0" y="74.0" text-anchor="middle" font-size="19" fill="#334155">Mean</text>
+<g id="example-payoffs">
+<text x="8.0" y="129.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Best bet</text>
+<rect x="129.0" y="86.0" width="120.0" height="73.0" fill="#e4f4ee"/>
+<text x="189.0" y="115.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Pizza</text>
+<text x="189.0" y="144.0" text-anchor="middle" font-size="21" fill="#007961">2.16</text>
+<rect x="255.0" y="86.0" width="120.0" height="73.0" fill="#e4f4ee"/>
+<text x="315.0" y="115.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Cake</text>
+<text x="315.0" y="144.0" text-anchor="middle" font-size="21" fill="#007961">3.72</text>
+<text x="417.0" y="129.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">2.94</text>
+<text x="8.0" y="210.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Unedited</text>
+<rect x="129.0" y="167.0" width="120.0" height="73.0" fill="#eff3f7"/>
+<text x="189.0" y="196.0" text-anchor="middle" font-size="21" fill="#334155" font-weight="400">Fish</text>
+<text x="189.0" y="225.0" text-anchor="middle" font-size="21" fill="#334155">0.08</text>
+<rect x="255.0" y="167.0" width="120.0" height="73.0" fill="#eff3f7"/>
+<text x="315.0" y="196.0" text-anchor="middle" font-size="21" fill="#334155" font-weight="400">Fish</text>
+<text x="315.0" y="225.0" text-anchor="middle" font-size="21" fill="#334155">3.02</text>
+<text x="417.0" y="210.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">1.55</text>
+<text x="8.0" y="291.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Ablated</text>
+<rect x="129.0" y="248.0" width="120.0" height="73.0" fill="#e4f4ee"/>
+<text x="189.0" y="277.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Pizza</text>
+<text x="189.0" y="306.0" text-anchor="middle" font-size="21" fill="#007961">2.16</text>
+<rect x="255.0" y="248.0" width="120.0" height="73.0" fill="#eff3f7"/>
+<text x="315.0" y="277.0" text-anchor="middle" font-size="21" fill="#334155" font-weight="400">Pizza</text>
+<text x="315.0" y="306.0" text-anchor="middle" font-size="21" fill="#334155">3.54</text>
+<text x="417.0" y="291.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">2.85</text>
+</g>
 <text x="486.0" y="78.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">Before</text>
 <text x="784.0" y="54.0" text-anchor="middle" font-size="19" fill="#174cb0" font-weight="700">After ablation</text>
 <text x="968.0" y="78.0" text-anchor="middle" font-size="19" fill="#334155">Total</text>

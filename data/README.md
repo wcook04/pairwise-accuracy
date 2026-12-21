@@ -6,9 +6,13 @@ Start with [the Movies row](clues.csv?plain=1#L6). The key is `pair=1, order=ear
 
 The [main paper](../paper/report.pdf) has tables 1–5. The [supplement](../paper/supplement.pdf) has tables S1–S18. Head indices start at zero. For example, `32.0` means layer 32, head 0. [design.json](design.json) records the model revisions, board definitions, selected heads, controls, measurements and file hashes.
 
-The [seven main figures](../analysis/figures.py) use the same rows as the tables. Figure 1 aligns the two decisions on all 48 prompts grouped by pairwise outcome and top-1 correctness before and after the edit. Figure 2 scores one film pair under both assignments. Figure 3 uses single-head ablations, amplification and activation patches in [mechanisms_scores.csv](mechanisms_scores.csv). Figures 4 and 5 compare each model's selected group with its 19 controls. Filled signs in Figure 4 indicate a change in top-1 correctness with unchanged pairwise status. Each line in Figure 5 follows the same group across all three rankings. For a tie, plot the mean of the positions that the tied groups occupy.
+The [seven main figures](../analysis/figures.py) use the same rows as the tables. Figure 1 shows the probability of Toy Story after normalizing all sixteen scores. Its bottom panel aligns the two decisions on all 48 prompts, grouped by pairwise outcome and top-1 correctness before and after doubling. Figure 2 holds the predictions fixed and swaps only the scoring targets. Figure 3 uses single-head ablations, amplification and activation patches in [mechanisms_scores.csv](mechanisms_scores.csv).
 
-Figure 6 follows one held-out [bet pair](bets.csv) with grid 1, table 1, points and Pizza as favourite. Its matrix counts all 72 pairs by the combination of outcomes before and after ablation. The top left cell counts 52 pairs that repeat a bet under both rules in each run. The bet itself can change between runs, as it does for Fish and Pizza. Shading follows the square root of the count.
+Figures 4 and 5 compare each model's selected group with 19 controls. In Figure 4, filled signs mark a change in top-1 correctness with no change in the pairwise result. To reproduce panel (c), select pair 2 in [ood_clues.csv](ood_clues.csv), order `late`, on both sides. In [ood_scores_4b.csv](ood_scores_4b.csv), subtract the rival's log score from the target's and find the maximum across all sixteen names in each condition. The margins rise from 3.375 to 5.000 and from 0.625 to 1.750 nats. Pluto becomes the most likely answer on both prompts.
+
+Each line in Figure 5 follows one group across three rankings. Tied groups share their mean rank. Below each panel, one mark per group shows the number of correct answers, including ties. The baseline is the unedited model and is excluded from the 20 groups.
+
+Figure 6 follows one held-out [bet pair](bets.csv) with grid 1, table 1, points and Pizza as favourite. For each bet, multiply its prize by its ticket share and add the miss payment times the remaining share. Average the two payouts in each row of panel (a). The matrix in (b) counts all 72 pairs by the combination of outcomes before and after ablation. The top left cell counts 52 pairs that repeat a bet under both rules in each run. The bet itself can change between runs, as it does for Fish and Pizza. Shading follows the square root of the count.
 
 Figure 7 uses [decision_comparisons and assignment_totals](../analysis/extensions.py). For each pair, add the scores of the two fixed choices in the observed order and then in the opposite order. Take the maximum within each pair before summing for the best case. Take the minimum instead for the worst case. For payout, divide the summed hundredths by 14,400 to obtain the expected amount per bet. [The tests](../tests/test_paper.py) check the three held-out layouts separately and distinguish this bound from pooling by favourite.
 
@@ -102,7 +106,7 @@ python analysis/export.py build/archive build/export
 for file in build/export/*.csv; do cmp "$file" "data/$(basename "$file")" || exit 1; done
 ```
 
-Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.7.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.7.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
+Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.8.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.8.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
 
 ```sh
 unzip -q build/pairwise-accuracy-protocol.zip -d build
