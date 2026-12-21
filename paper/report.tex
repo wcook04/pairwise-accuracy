@@ -81,8 +81,8 @@ In \emph{The Chameleon}, three players give clues to a secret word determined by
 \paragraph{Three measures.}
 We score each complete answer by summing its token log probabilities. The \emph{target} is the correct answer. The \emph{rival} is correct on the other prompt. A \emph{pairwise win} means the target outscores its rival. The \emph{pairwise margin} is the target's score minus the rival's. A \emph{top-1 hit} requires the target to rank first among all sixteen answers.
 
-\paragraph{Does the model match each answer to the right prompt?}
-Predicting \emph{Finding Nemo} twice gives one hit in either order. Figure~\ref{fig:assignment} counts hits with the original targets ($M$) and after swapping them ($C$).
+\paragraph{Matching answers to prompts.}
+Predicting \emph{Finding Nemo} twice gives one hit in either order. We count hits before ($M$) and after ($C$) swapping targets (Figure~\ref{fig:assignment}).
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{assignments.pdf}
 \caption{\textbf{Swapping targets leaves the predictions fixed.} Bold predictions are correct. After doubling, the model gains one hit against the original targets and none against the swapped targets.}
@@ -144,10 +144,10 @@ Before patching, \emph{Titanic} led \emph{Toy Story} by only $4.07\times10^{-7}$
 \clearpage
 \section{Larger margins on all six new boards}
 \label{sec:transfer}
-We scored all sixteen names on 96 prompts from six new boards (four rolls each). No answer or full clue sequence appeared in the original set. We checked agreement with greedy decoding only on that set (\supp{1}).
+We scored 96 prompts from six new boards (four rolls each). The answers and complete clue sequences differed from those on the original boards. We checked agreement between the highest-scoring name and greedy decoding only on the original boards (\supp{1}).
 
 \paragraph{Controls.}
-We kept the 4B heads. In 1.7B we screened heads by gradient and doubled the top 32 individually on the original prompts. We selected the eight that increased $D$ most with the distinguishing clue first. We used 19 layer-matched controls per model (Figure~\ref{fig:boards}).
+We kept the 4B heads. In 1.7B we ranked heads by gradient on the original prompts. We doubled the top 32 individually and kept the eight that raised $D$ most when the distinguishing clue came first. We used 19 layer-matched controls per model (Figure~\ref{fig:boards}).
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{boards.pdf}
