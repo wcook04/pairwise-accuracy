@@ -8,27 +8,27 @@
 <circle cx="200.0" cy="20.0" r="4.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <circle cx="267.0" cy="20.0" r="4.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <text x="283.0" y="28.0" text-anchor="start" font-size="21" fill="#10283f">19 controls (range)</text>
-<text x="524.0" y="28.0" text-anchor="start" font-size="20" fill="#334155">Pairwise result</text>
-<rect x="686.0" y="10.0" width="18.0" height="20.0" fill="#10283f" stroke="#10283f" stroke-width="1.6" rx="2.0"/>
-<line x1="690.0" y1="20.0" x2="700.0" y2="20.0" stroke="white" stroke-width="2.3"/>
-<rect x="709.0" y="10.0" width="18.0" height="20.0" fill="#10283f" stroke="#10283f" stroke-width="1.6" rx="2.0"/>
-<line x1="713.0" y1="20.0" x2="723.0" y2="20.0" stroke="white" stroke-width="2.3"/>
-<line x1="718.0" y1="15.0" x2="718.0" y2="25.0" stroke="white" stroke-width="2.3"/>
-<text x="739.0" y="28.0" text-anchor="start" font-size="20" fill="#10283f">Unchanged</text>
-<rect x="896.0" y="10.0" width="18.0" height="20.0" fill="white" stroke="#10283f" stroke-width="1.6" rx="2.0"/>
-<line x1="900.0" y1="20.0" x2="910.0" y2="20.0" stroke="#10283f" stroke-width="2.3"/>
-<rect x="919.0" y="10.0" width="18.0" height="20.0" fill="white" stroke="#10283f" stroke-width="1.6" rx="2.0"/>
-<line x1="923.0" y1="20.0" x2="933.0" y2="20.0" stroke="#10283f" stroke-width="2.3"/>
-<line x1="928.0" y1="15.0" x2="928.0" y2="25.0" stroke="#10283f" stroke-width="2.3"/>
-<text x="949.0" y="28.0" text-anchor="start" font-size="20" fill="#10283f">Reversed</text>
+<text x="510.0" y="28.0" text-anchor="start" font-size="20" fill="#334155">Pairwise result</text>
+<rect x="678.0" y="10.0" width="18.0" height="20.0" fill="#10283f" stroke="#10283f" stroke-width="1.6" rx="2.0"/>
+<line x1="682.0" y1="20.0" x2="692.0" y2="20.0" stroke="white" stroke-width="2.3"/>
+<rect x="701.0" y="10.0" width="18.0" height="20.0" fill="#10283f" stroke="#10283f" stroke-width="1.6" rx="2.0"/>
+<line x1="705.0" y1="20.0" x2="715.0" y2="20.0" stroke="white" stroke-width="2.3"/>
+<line x1="710.0" y1="15.0" x2="710.0" y2="25.0" stroke="white" stroke-width="2.3"/>
+<text x="731.0" y="28.0" text-anchor="start" font-size="20" fill="#10283f">Unchanged</text>
+<rect x="886.0" y="10.0" width="18.0" height="20.0" fill="white" stroke="#10283f" stroke-width="1.6" rx="2.0"/>
+<line x1="890.0" y1="20.0" x2="900.0" y2="20.0" stroke="#10283f" stroke-width="2.3"/>
+<rect x="909.0" y="10.0" width="18.0" height="20.0" fill="white" stroke="#10283f" stroke-width="1.6" rx="2.0"/>
+<line x1="913.0" y1="20.0" x2="923.0" y2="20.0" stroke="#10283f" stroke-width="2.3"/>
+<line x1="918.0" y1="15.0" x2="918.0" y2="25.0" stroke="#10283f" stroke-width="2.3"/>
+<text x="939.0" y="28.0" text-anchor="start" font-size="20" fill="#10283f">Changed</text>
 <rect x="1.0" y="187.0" width="1078.0" height="42.0" fill="#f2f6fa"/>
 <rect x="1.0" y="279.0" width="1078.0" height="42.0" fill="#f2f6fa"/>
 <rect x="1.0" y="371.0" width="1078.0" height="42.0" fill="#f2f6fa"/>
 <text x="153.0" y="77.0" text-anchor="start" font-size="25" fill="#10283f" font-weight="700">(a)  Qwen3-4B</text>
 <text x="584.0" y="77.0" text-anchor="end" font-size="23" fill="#10283f" font-weight="700">46 to 44 correct</text>
 <line x1="153.0" y1="91.0" x2="585.0" y2="91.0" stroke="#a9bdcc" stroke-width="1.5"/>
-<text x="153.0" y="123.0" text-anchor="start" font-size="20" fill="#334155">Change in D  ·  nats</text>
-<text x="433.0" y="123.0" text-anchor="middle" font-size="19" fill="#a3480b" font-weight="700">Lost</text>
+<text x="153.0" y="123.0" text-anchor="start" font-size="20" fill="#334155">Margin change (nats)</text>
+<text x="429.0" y="123.0" text-anchor="middle" font-size="19" fill="#a3480b" font-weight="700">Lost</text>
 <text x="507.0" y="123.0" text-anchor="middle" font-size="19" fill="#007961" font-weight="700">Gained</text>
 <text x="585.0" y="123.0" text-anchor="end" font-size="19" fill="#334155" font-weight="700">Net</text>
 <line x1="153.0" y1="142.0" x2="153.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
@@ -40,14 +40,14 @@
 <line x1="333.0" y1="142.0" x2="333.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
 <text x="333.0" y="438.0" text-anchor="middle" font-size="19" fill="#334155">+4</text>
 <line x1="459.0" y1="142.0" x2="459.0" y2="409.0" stroke="#a9bdcc" stroke-width="1.6"/>
-<text x="6.0" y="169.0" text-anchor="start" font-size="21" fill="#10283f">Animals</text>
+<text x="6.0" y="169.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="400">Animals</text>
 <line x1="199.5" y1="168.0" x2="217.2" y2="168.0" stroke="#52677b" stroke-width="2.8"/>
 <circle cx="199.5" cy="168.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <circle cx="217.2" cy="168.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <rect x="224.3" y="149.5" width="13.0" height="13.0" fill="#174cb0"/>
 <text x="398.0" y="169.0" text-anchor="end" font-size="20" fill="#174cb0" font-weight="700">+0.59</text>
 <text x="585.0" y="169.0" text-anchor="end" font-size="22" fill="#334155" font-weight="700">0</text>
-<text x="6.0" y="215.0" text-anchor="start" font-size="21" fill="#10283f">Astronomy</text>
+<text x="6.0" y="215.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">Astronomy (c)</text>
 <line x1="197.8" y1="214.0" x2="222.1" y2="214.0" stroke="#52677b" stroke-width="2.8"/>
 <circle cx="197.8" cy="214.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <circle cx="222.1" cy="214.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
@@ -67,7 +67,7 @@
 <line x1="510.0" y1="208.0" x2="520.0" y2="208.0" stroke="#007961" stroke-width="2.3"/>
 <line x1="515.0" y1="203.0" x2="515.0" y2="213.0" stroke="#007961" stroke-width="2.3"/>
 <text x="585.0" y="215.0" text-anchor="end" font-size="22" fill="#007961" font-weight="700">+1</text>
-<text x="6.0" y="261.0" text-anchor="start" font-size="21" fill="#10283f">Elements</text>
+<text x="6.0" y="261.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="400">Elements</text>
 <line x1="200.2" y1="260.0" x2="218.0" y2="260.0" stroke="#52677b" stroke-width="2.8"/>
 <circle cx="200.2" cy="260.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <circle cx="218.0" cy="260.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
@@ -78,7 +78,7 @@
 <rect x="416.0" y="245.0" width="16.0" height="18.0" fill="#a3480b" stroke="#a3480b" stroke-width="2.0" rx="2.0"/>
 <line x1="419.0" y1="254.0" x2="429.0" y2="254.0" stroke="white" stroke-width="2.3"/>
 <text x="585.0" y="261.0" text-anchor="end" font-size="22" fill="#a3480b" font-weight="700">−2</text>
-<text x="6.0" y="307.0" text-anchor="start" font-size="21" fill="#10283f">Instruments</text>
+<text x="6.0" y="307.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="400">Instruments</text>
 <line x1="201.2" y1="306.0" x2="219.6" y2="306.0" stroke="#52677b" stroke-width="2.8"/>
 <circle cx="201.2" cy="306.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <circle cx="219.6" cy="306.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
@@ -92,7 +92,7 @@
 <line x1="468.0" y1="300.0" x2="478.0" y2="300.0" stroke="#007961" stroke-width="2.3"/>
 <line x1="473.0" y1="295.0" x2="473.0" y2="305.0" stroke="#007961" stroke-width="2.3"/>
 <text x="585.0" y="307.0" text-anchor="end" font-size="22" fill="#a3480b" font-weight="700">−1</text>
-<text x="6.0" y="353.0" text-anchor="start" font-size="21" fill="#10283f">Landmarks</text>
+<text x="6.0" y="353.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="400">Landmarks</text>
 <line x1="156.5" y1="352.0" x2="262.8" y2="352.0" stroke="#52677b" stroke-width="2.8"/>
 <circle cx="156.5" cy="352.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <circle cx="262.8" cy="352.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
@@ -101,7 +101,7 @@
 <rect x="437.0" y="337.0" width="16.0" height="18.0" fill="#a3480b" stroke="#a3480b" stroke-width="2.0" rx="2.0"/>
 <line x1="440.0" y1="346.0" x2="450.0" y2="346.0" stroke="white" stroke-width="2.3"/>
 <text x="585.0" y="353.0" text-anchor="end" font-size="22" fill="#a3480b" font-weight="700">−1</text>
-<text x="6.0" y="399.0" text-anchor="start" font-size="21" fill="#10283f">Sports</text>
+<text x="6.0" y="399.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="400">Sports</text>
 <line x1="183.9" y1="398.0" x2="223.9" y2="398.0" stroke="#52677b" stroke-width="2.8"/>
 <circle cx="183.9" cy="398.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <circle cx="223.9" cy="398.0" r="3.3" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
@@ -114,8 +114,8 @@
 <text x="631.0" y="77.0" text-anchor="start" font-size="25" fill="#10283f" font-weight="700">(b)  Qwen3-1.7B</text>
 <text x="1062.0" y="77.0" text-anchor="end" font-size="23" fill="#10283f" font-weight="700">10 to 14 correct</text>
 <line x1="631.0" y1="91.0" x2="1063.0" y2="91.0" stroke="#a9bdcc" stroke-width="1.5"/>
-<text x="631.0" y="123.0" text-anchor="start" font-size="20" fill="#334155">Change in D  ·  nats</text>
-<text x="911.0" y="123.0" text-anchor="middle" font-size="19" fill="#a3480b" font-weight="700">Lost</text>
+<text x="631.0" y="123.0" text-anchor="start" font-size="20" fill="#334155">Margin change (nats)</text>
+<text x="907.0" y="123.0" text-anchor="middle" font-size="19" fill="#a3480b" font-weight="700">Lost</text>
 <text x="985.0" y="123.0" text-anchor="middle" font-size="19" fill="#007961" font-weight="700">Gained</text>
 <text x="1063.0" y="123.0" text-anchor="end" font-size="19" fill="#334155" font-weight="700">Net</text>
 <line x1="631.0" y1="142.0" x2="631.0" y2="409.0" stroke="#dbe4ed" stroke-width="1.5"/>
@@ -198,7 +198,7 @@
 <line x1="608.0" y1="52.0" x2="608.0" y2="439.0" stroke="#dbe4ed" stroke-width="2.0"/>
 <text x="8.0" y="122.0" text-anchor="start" font-size="20" fill="#334155">Board</text>
 <line x1="6.0" y1="458.0" x2="1074.0" y2="458.0" stroke="#a9bdcc" stroke-width="1.8"/>
-<text x="8.0" y="492.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(c)  Astronomy, Qwen3-4B</text>
+<text x="8.0" y="492.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(c)  Two new errors in 4B</text>
 <text x="358.0" y="492.0" text-anchor="middle" font-size="20" fill="#334155">Target</text>
 <text x="569.0" y="492.0" text-anchor="middle" font-size="20" fill="#334155">Log odds vs rival</text>
 <text x="877.0" y="492.0" text-anchor="middle" font-size="20" fill="#334155">Top answer before and after</text>

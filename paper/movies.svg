@@ -77,11 +77,11 @@
 <circle cx="777.0" cy="318.0" r="5.0" fill="#007961" stroke="#007961" stroke-width="1.4"/>
 <rect x="873.0" y="270.0" width="10.0" height="10.0" fill="#007961"/>
 <line x1="8.0" y1="357.0" x2="1070.0" y2="357.0" stroke="#a9bdcc" stroke-width="1.4"/>
-<text x="8.0" y="394.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(c)  All 48 prompts</text>
-<rect x="293.0" y="376.0" width="13.0" height="18.0" fill="#52677b"/>
-<text x="318.0" y="393.0" text-anchor="start" font-size="20" fill="#334155">Correct</text>
-<rect x="426.0" y="376.0" width="13.0" height="18.0" fill="white" stroke="#52677b" stroke-width="1.6"/>
-<text x="452.0" y="393.0" text-anchor="start" font-size="20" fill="#334155">Wrong</text>
+<text x="8.0" y="394.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">(c)  Original 48 prompts</text>
+<rect x="311.0" y="376.0" width="13.0" height="18.0" fill="#52677b"/>
+<text x="336.0" y="393.0" text-anchor="start" font-size="20" fill="#334155">Correct</text>
+<rect x="444.0" y="376.0" width="13.0" height="18.0" fill="white" stroke="#52677b" stroke-width="1.6"/>
+<text x="470.0" y="393.0" text-anchor="start" font-size="20" fill="#334155">Wrong</text>
 <rect x="561.0" y="376.0" width="15.0" height="18.0" fill="#174cb0"/>
 <line x1="564.0" y1="385.0" x2="573.0" y2="385.0" stroke="white" stroke-width="2.0"/>
 <line x1="568.5" y1="380.0" x2="568.5" y2="390.0" stroke="white" stroke-width="2.0"/>

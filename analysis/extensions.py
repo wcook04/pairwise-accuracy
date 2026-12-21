@@ -1,6 +1,7 @@
 """Compute the study comparisons from saved model outputs and format the tables."""
 
 from collections import Counter, defaultdict
+from itertools import combinations
 from statistics import mean, pstdev
 
 from . import audit, bets, clues, paired, read, table
@@ -51,8 +52,8 @@ def archived_unified():
     name_scores = {a: {} for a in ("unedited", "doubled", "zeroed")}
     for c in cases:
         b = boards[clues.key(c)]
-        for a in name_scores:
-            name_scores[a][clues.key(c)] = {b[cell]["name"]: float(b[cell][a]) for cell in clues.CELLS}
+        for a, scores in name_scores.items():
+            scores[clues.key(c)] = {b[cell]["name"]: float(b[cell][a]) for cell in clues.CELLS}
     n_u = audit.eval_clue_arm(cases, name_scores["unedited"], clues.TOPICS)
     n_d = audit.eval_clue_arm(
         cases, name_scores["doubled"], clues.TOPICS, base_scores_by_case=name_scores["unedited"]
@@ -87,9 +88,9 @@ def archived_unified():
             lc = dict(c, order=f"{c['order']}_m{i}")
             let_cases.append(lc)
             lk = (lc["pair"], lc["order"], lc["side"])
-            for a in let_scores:
+            for a, scores in let_scores.items():
                 m = maps[clues.key(c), a][i]
-                let_scores[a][lk] = {b[cell]["name"]: float(m[cell]) for cell in clues.CELLS}
+                scores[lk] = {b[cell]["name"]: float(m[cell]) for cell in clues.CELLS}
     l_u = audit.eval_clue_arm(let_cases, let_scores["unedited"], clues.TOPICS)
     l_d = audit.eval_clue_arm(let_cases, let_scores["doubled"], clues.TOPICS)
     l_z = audit.eval_clue_arm(let_cases, let_scores["zeroed"], clues.TOPICS)
@@ -493,6 +494,21 @@ def summary_data():
     }
 
 
+def _place(value, controls, tolerance=0.0):
+    """Typeset a higher-is-better rank, including the full span of a tie."""
+    if not controls:
+        return "---"
+    first = 1 + sum(v > value + tolerance for v in controls)
+    last = 1 + sum(v >= value - tolerance for v in controls)
+    position = str(first) if first == last else f"{first}--{last}"
+    return f"{position}/{len(controls) + 1}"
+
+
+def _count_place(arms, metric):
+    controls = [row[metric] for name, row in arms.items() if name.startswith("ctrl_")]
+    return _place(arms["doubled"][metric], controls)
+
+
 def results(data=None):
     """Build LaTeX table macros and scalar commands for all extended experiments."""
     d = summary_data() if data is None else data
@@ -545,9 +561,9 @@ def results(data=None):
     e1_rows.append(
         [
             "Selected 8 rank (of 20)",
-            f"{rk['wins']['rank']}/20",
-            f"{rk['hits']['rank']}/20",
-            f"{rk['both']['rank']}/20",
+            _count_place(e1["res"], "wins"),
+            _count_place(e1["res"], "hits"),
+            _count_place(e1["res"], "both"),
             f"{rk['D']['rank']}/20",
             f"{rk['ll_raw']['rank']}/20",
             f"{rk['cal_ll']['rank']}/20",
@@ -610,7 +626,7 @@ def results(data=None):
     # Multi-board betting (4 cards Qwen3-4B + Qwen3-1.7B summary + shown EV)
     mbet_rows = []
     for card in BET_CARDS:
-        A, D, B = d["bet_triples"][card]
+        _, D, _ = d["bet_triples"][card]
         dla_D = e2a["bet_L32H0"][(card, "ADB_ADB")]["dla_D"]
         rc = mbets["qwen3-4b"]["full"][card]["clean"]
         rd = mbets["qwen3-4b"]["full"][card]["delete_L32H0"]
@@ -640,7 +656,7 @@ def results(data=None):
     # Qwen3-1.7B 4-card betting & Qwen3-4B shorter modes (compact3 / shown)
     mbet_extra = []
     for card in BET_CARDS:
-        A, D, B = d["bet_triples"][card]
+        _, D, _ = d["bet_triples"][card]
         rc = mbets["qwen3-1.7b"]["full"][card]["clean"]
         rt = mbets["qwen3-1.7b"]["full"][card]["delete_top1"]
         rk1 = mbets["qwen3-1.7b"]["full"][card]["delete_ctrl1"]
@@ -699,8 +715,8 @@ def results(data=None):
         ood_rows.append(
             [
                 f"{m_lbl} Selected 8 rank (of 20)",
-                f"{rks['wins']['rank']}/20",
-                f"{rks['hits']['rank']}/20",
+                _count_place(sub["res"], "wins"),
+                _count_place(sub["res"], "hits"),
                 f"{rks['D']['rank']}/20",
                 f"{rks['ll_raw']['rank']}/20",
                 f"{rks['cal_ll']['rank']}/20",
@@ -715,28 +731,30 @@ def results(data=None):
     spk_e_share = (spk["E_2x"]["logp_secret"] - spk["clean"]["logp_secret"]) / (
         spk["EL_2x"]["logp_secret"] - spk["clean"]["logp_secret"]
     )
-    return dict(
-        Transitions=transition_rows(d),
-        CrossFit=table(crossfit_rows(d)),
-        RankAudit=table(rank_rows(d)),
-        Tolerance=blackwell_tolerance_rows(d),
-        ByTopic=topic_rows(d),
-        ControlsSixteenWay=table(e1_rows),
-        ScaleChecks=table(scale_rows(d)),
-        OmittedBoards=table(omission_rows(d)),
-        MechanismsClamp=table(mech_rows),
-        HeadAnatomy=table(head_rows),
-        MultiBoardBets=table(mbet_rows),
-        MultiBoardExtra=table(mbet_extra),
-        OodValidation=table(ood_rows),
-        CounterDeltaAct=f"{ce[0.35]['ll'] - ce[0.15]['ll']:+.3f}",
-        CounterDeltaRnd=f"{ce[0.35]['rnd'] - ce[0.15]['rnd']:+.3f}",
-        OppSignControls=f"{e1['opp_sign']}/19",
-        EarlyShareD=f"{sp_d['E_share']:.1%}",
-        LiveFrozenRatio=f"{sp_d['live_frozen_ratio']:.1%}",
-        EarlyShareSpeaker=f"{spk_e_share:.1%}",
-        JsErrorShare=f"{arch['js']['err_share']:.1%}",
-    )
+    return {
+        "Transitions": transition_rows(d),
+        "ReversalsLarge": str(compare_interventions(d["exp3a"]["res"])[1][1]),
+        "ReversalsSmall": str(compare_interventions(d["exp3b"]["res"])[1][1]),
+        "CrossFit": table(crossfit_rows(d)),
+        "RankAudit": table(rank_rows(d)),
+        "Tolerance": blackwell_tolerance_rows(d),
+        "ByTopic": topic_rows(d),
+        "ControlsSixteenWay": table(e1_rows),
+        "ScaleChecks": table(scale_rows(d)),
+        "OmittedBoards": table(omission_rows(d)),
+        "MechanismsClamp": table(mech_rows),
+        "HeadAnatomy": table(head_rows),
+        "MultiBoardBets": table(mbet_rows),
+        "MultiBoardExtra": table(mbet_extra),
+        "OodValidation": table(ood_rows),
+        "CounterDeltaAct": f"{ce[0.35]['ll'] - ce[0.15]['ll']:+.3f}",
+        "CounterDeltaRnd": f"{ce[0.35]['rnd'] - ce[0.15]['rnd']:+.3f}",
+        "OppSignControls": f"{e1['opp_sign']}/19",
+        "EarlyShareD": f"{sp_d['E_share']:.1%}",
+        "LiveFrozenRatio": f"{sp_d['live_frozen_ratio']:.1%}",
+        "EarlyShareSpeaker": f"{spk_e_share:.1%}",
+        "JsErrorShare": f"{arch['js']['err_share']:.1%}",
+    }
 
 
 def blackwell_tolerance_rows(data):
@@ -779,14 +797,13 @@ def crossfit_rows(data):
     for label, results, arm in clue_comparisons(data):
         unedited, changed = results["unedited"], results[arm]
         controls = [row["loto_D"] for name, row in results.items() if name.startswith("ctrl_")]
-        rank = 1 + sum(score >= changed["loto_D"] for score in controls)
         rows.append(
             [
                 label,
                 f"{changed['loto_D'] - unedited['loto_D']:+.3f}",
                 f"{changed['loto_ll'] - unedited['loto_ll']:+.3f}",
                 f"{changed['loto_rnd'] - unedited['loto_rnd']:+.3f}",
-                f"{rank}/{len(controls) + 1}" if controls else "---",
+                _place(changed["loto_D"], controls),
             ]
         )
     return rows
@@ -807,6 +824,23 @@ def clue_comparisons(data):
     )
 
 
+def compare_interventions(arms, metric="loto_D"):
+    """Order equal-size groups by margin and compare their correct counts on the same prompts.
+
+    Count each unordered pair once. The archived margins are distinct at full precision.
+    A tie in hits stays in the denominator, as a separate category.
+    """
+    groups = ["doubled", *(k for k in arms if k.startswith("ctrl_"))]
+    if len(groups) != 20 or len({arms[k][metric] for k in groups}) != 20:
+        raise ValueError("Expected 20 groups with distinct margins")
+    ordered = sorted(groups, key=lambda k: arms[k][metric], reverse=True)
+    outcomes = Counter()
+    for a, b in combinations(ordered, 2):
+        difference = arms[a]["hits"] - arms[b]["hits"]
+        outcomes["more" if difference > 0 else "fewer" if difference < 0 else "same"] += 1
+    return ordered, (outcomes["more"], outcomes["fewer"], outcomes["same"])
+
+
 def rank_rows(data):
     """Scale-free comparison using target and rival midranks."""
 
@@ -819,7 +853,6 @@ def rank_rows(data):
         before = arms["clean" if key == "target_1" else "unedited"]
         after = arms[key]
         controls = [advantage(row) for k, row in arms.items() if k.startswith("ctrl_")]
-        rank = 1 + sum(gap >= advantage(after) - 1e-12 for gap in controls)
         rows.append(
             [
                 label,
@@ -828,7 +861,7 @@ def rank_rows(data):
                 f"{after['rank'] - before['rank']:+.3f}",
                 f"{after['random_rank'] - before['random_rank']:+.3f}",
                 f"{advantage(after) - advantage(before):+.3f}",
-                f"{rank}/{len(controls) + 1}" if controls else "---",
+                _place(advantage(after), controls, tolerance=1e-12),
             ]
         )
     return rows

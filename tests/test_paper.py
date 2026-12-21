@@ -140,19 +140,77 @@ class Paper(unittest.TestCase):
             expected.extend([r["clues"], r["target"], *(f"{m:+.3f}" for m in margins), *winners])
         self.assertEqual(labels, expected)
 
-    def test_accuracy_stacks_include_ties(self):
+    def test_each_group_plotted_at_its_own_margin_rank_and_hit_count(self):
         svg = ElementTree.parse(PAPER / "controls_ood.svg").getroot()
         for model in ("exp3a", "exp3b"):
             arms = self.ext[model]["res"]
             group = svg.find(f"{{*}}g[@id='{model}-totals']")
-            labels = {float(t.get("x")): int(t.text) for t in group.findall("{*}text")}
-            controls = [labels[float(dot.get("cx"))] for dot in group.findall("{*}circle")]
-            self.assertCountEqual(controls, [v["hits"] for k, v in arms.items() if k.startswith("ctrl_")])
-            squares = group.findall("{*}rect")
-            self.assertEqual(len(squares), 1)
-            chosen = squares[0]
-            marker = float(chosen.get("x")) + float(chosen.get("width")) / 2
-            self.assertEqual(labels[round(marker, 1)], arms["doubled"]["hits"])
+            labels = [
+                (float(t.get("x")), float(t.get("y")), t.text)
+                for t in svg.findall("{*}text")
+                if t.text.isdecimal()
+            ]
+            # Read axis scales from the artwork, independently of the plot functions.
+            labels = [(x, y, int(t)) for x, y, t in labels if (x < 540) == (model == "exp3a")]
+            x_ticks = {n: x for x, y, n in labels if y == max(yt for _, yt, _ in labels)}
+            y_ticks = {n: y - 7 for x, y, n in labels if x == min(xt for xt, _, _ in labels)}
+            order = sorted(
+                ["doubled", *(k for k in arms if k.startswith("ctrl_"))], key=lambda k: -arms[k]["loto_D"]
+            )
+            self.assertEqual(len(group), len(order))
+            low, high = min(y_ticks), max(y_ticks)
+            for rank, key in enumerate(order, 1):
+                point = group.find(f"{{*}}g[@id='{model}-{key}']")
+                if key == "doubled":
+                    marker = point.find("{*}rect")
+                    x = float(marker.get("x")) + float(marker.get("width")) / 2
+                    y = float(marker.get("y")) + float(marker.get("height")) / 2
+                else:
+                    marker = point.find("{*}circle")
+                    x = float(marker.get("cx"))
+                    y = float(marker.get("cy"))
+                self.assertAlmostEqual(1 + 19 * (x - x_ticks[1]) / (x_ticks[20] - x_ticks[1]), rank)
+                actual = low + (high - low) * (y - y_ticks[low]) / (y_ticks[high] - y_ticks[low])
+                self.assertAlmostEqual(actual, arms[key]["hits"])
+                self.assertIn(f"{arms[key]['hits']} correct", point.findtext("{*}title"))
+
+    def test_all_intervention_comparisons(self):
+        svg = ElementTree.parse(PAPER / "controls_ood.svg").getroot()
+        for model, expected in (("exp3a", (129, 47, 14)), ("exp3b", (148, 25, 17))):
+            arms = self.ext[model]["res"]
+            ordered, counts = extensions.compare_interventions(arms)
+            self.assertEqual(sum(counts), 190)
+            self.assertEqual(counts, expected)
+            # Compare signs in both directions without using the margin ordering.
+            groups = [v for k, v in arms.items() if k.startswith("ctrl_") or k == "doubled"]
+            signs = Counter()
+            for a in groups:
+                for b in groups:
+                    if a is b:
+                        continue
+                    product = (a["loto_D"] - b["loto_D"]) * (a["hits"] - b["hits"])
+                    signs[(product > 0) - (product < 0)] += 1
+            self.assertEqual(tuple(signs[i] for i in (1, -1, 0)), tuple(2 * n for n in counts))
+            bars = svg.find(f"{{*}}g[@id='{model}-comparisons']")
+            self.assertEqual(tuple(int(t.text) for t in bars.findall("{*}text")), counts)
+            widths = [float(r.get("width")) + 2 for r in bars.findall("{*}rect")]
+            for w, n in zip(widths, counts, strict=True):
+                self.assertAlmostEqual(w / sum(widths), n / 190, places=3)
+            duplicate = dict(arms)
+            duplicate[ordered[1]] = arms[ordered[0]]
+            with self.assertRaisesRegex(ValueError, "distinct margins"):
+                extensions.compare_interventions(duplicate)
+
+    def test_patched_counts_in_figure(self):
+        scores = self.ext["exp2a"]["res"]
+        svg = ElementTree.parse(PAPER / "mechanisms.svg").getroot()
+        labels = [t.text for t in svg.iterfind(".//{*}text") if t.text.endswith(" correct")]
+        paths = (("00_clean", "00_clamp_L_to_10"), ("10_E_2x", "10_clamp_L_to_00"))
+
+        def correct(key):
+            return sum(r["hit"] for r in scores[key]["rows"])
+
+        self.assertEqual(labels, [f"{correct(i)} to {correct(j)} correct" for i, j in paths])
 
     def test_expected_payout_example(self):
         svg = ElementTree.parse(PAPER / "betting.svg").getroot()
@@ -427,9 +485,17 @@ class Paper(unittest.TestCase):
             self.assertEqual(self.ext["multiboard_bets"]["qwen3-4b"]["compact3"][card]["clean"]["dist"], 0)
         self.assertEqual(mb17["food"]["clean"]["dist"], 0)
 
+    def test_table_ranks_include_all_tied_positions(self):
+        tables = extensions.results(self.ext)
+        self.assertIn("4B Selected 8 rank (of 20) & 5--9/20 & 13--14/20", tables["OodValidation"])
+        self.assertIn("Selected 8 rank (of 20) & 1--2/20 & 1/20", tables["ControlsSixteenWay"])
+        self.assertEqual(extensions._place(5, [5, 5, 5]), "1--4/4")
+        self.assertEqual(extensions._place(4, [1, 2, 3]), "1/4")
+        self.assertEqual(extensions._place(4, []), "---")
+
     def test_ood_and_second_model(self):
         e3a, e3b = self.ext["exp3a"], self.ext["exp3b"]
-        # 4B OOD: D, cal_ll, loto_ll, BW all rank #1/20 despite raw hits #14/20 & raw LL #4/20
+        # 4B OOD: D, cal_ll, loto_ll, BW all rank #1/20 despite raw hits tied for #13/20 & raw LL #4/20
         for m in ("D", "cal_ll", "loto_ll", "bw_net_doubled", "bw_net_E_2x"):
             self.assertEqual(e3a["ranks"][m]["rank"], 1, m)
         self.assertEqual(e3a["ranks"]["hits"]["rank"], 14)
@@ -520,7 +586,7 @@ class Paper(unittest.TestCase):
                 self.assertAlmostEqual(arm[k], value, places=10, msg=name)
         rows = extensions.rank_rows(self.ext)
         self.assertEqual(rows[3][-2:], ["+0.052", "9/20"])
-        self.assertEqual(rows[4][-2:], ["-0.031", "20/20"])
+        self.assertEqual(rows[4][-2:], ["-0.031", "19--20/20"])
         self.assertEqual(rows[5][-2:], ["+0.297", "1/20"])
         self.assertEqual(rows[-1][3:6], ["-0.583", "-0.552", "+0.031"])
 

@@ -2,12 +2,12 @@
 <title id="title">Keep the predictions fixed and exchange the scoring targets</title>
 <desc id="desc">Under matched scoring one hit becomes two. Swapped scoring gives zero hits in both runs. The expected gain under a fair swap is half a hit. Correct matching adds the other half.</desc>
 <rect width="1180" height="319" fill="#ffffff"/>
-<text x="8.0" y="27.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(a)  Score against the original target</text>
+<text x="8.0" y="27.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(a)  Original targets (M)</text>
 <line x1="8.0" y1="42.0" x2="571.0" y2="42.0" stroke="#a9bdcc" stroke-width="1.7"/>
 <text x="8.0" y="72.0" text-anchor="start" font-size="21" fill="#334155">Clue</text>
 <text x="120.0" y="72.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Target</text>
-<text x="342.0" y="72.0" text-anchor="middle" font-size="21" fill="#334155">Before</text>
-<text x="496.0" y="72.0" text-anchor="middle" font-size="21" fill="#334155">After</text>
+<text x="342.0" y="72.0" text-anchor="middle" font-size="21" fill="#334155">Unedited</text>
+<text x="496.0" y="72.0" text-anchor="middle" font-size="21" fill="#334155">Doubled</text>
 <g id="assignment-0">
 <text x="8.0" y="114.0" text-anchor="start" font-size="20" fill="#10283f">cowboy</text>
 <text x="120.0" y="114.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">Toy Story</text>
@@ -26,12 +26,12 @@
 <text x="8.0" y="224.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Correct answers</text>
 <text x="342.0" y="224.0" text-anchor="middle" font-size="24" fill="#10283f" font-weight="700">1 / 2</text>
 <text x="496.0" y="224.0" text-anchor="middle" font-size="24" fill="#174cb0" font-weight="700">2 / 2</text>
-<text x="605.0" y="27.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(b)  Score against the other target</text>
+<text x="605.0" y="27.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(b)  Swapped targets (C)</text>
 <line x1="605.0" y1="42.0" x2="1168.0" y2="42.0" stroke="#a9bdcc" stroke-width="1.7"/>
 <text x="605.0" y="72.0" text-anchor="start" font-size="21" fill="#334155">Clue</text>
 <text x="717.0" y="72.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Target</text>
-<text x="939.0" y="72.0" text-anchor="middle" font-size="21" fill="#334155">Before</text>
-<text x="1093.0" y="72.0" text-anchor="middle" font-size="21" fill="#334155">After</text>
+<text x="939.0" y="72.0" text-anchor="middle" font-size="21" fill="#334155">Unedited</text>
+<text x="1093.0" y="72.0" text-anchor="middle" font-size="21" fill="#334155">Doubled</text>
 <g id="assignment-1">
 <text x="605.0" y="114.0" text-anchor="start" font-size="20" fill="#10283f">cowboy</text>
 <text x="717.0" y="114.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">Finding Nemo</text>
@@ -54,10 +54,10 @@
 <line x1="8.0" y1="246.0" x2="1172.0" y2="246.0" stroke="#a9bdcc" stroke-width="1.5"/>
 <text x="12.0" y="292.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">Observed gain</text>
 <text x="190.0" y="292.0" text-anchor="start" font-size="24" fill="#174cb0" font-weight="700">+1 hit</text>
-<text x="362.0" y="292.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">With random swaps</text>
-<text x="599.0" y="292.0" text-anchor="start" font-size="24" fill="#174cb0" font-weight="700">+0.5 hit</text>
-<text x="806.0" y="292.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">Matching benefit</text>
-<text x="1012.0" y="292.0" text-anchor="start" font-size="24" fill="#174cb0" font-weight="700">+0.5 hit</text>
+<text x="362.0" y="292.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">Random swaps</text>
+<text x="546.0" y="292.0" text-anchor="start" font-size="24" fill="#174cb0" font-weight="700">+0.5 hit</text>
+<text x="767.0" y="292.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">Matching benefit</text>
+<text x="975.0" y="292.0" text-anchor="start" font-size="24" fill="#174cb0" font-weight="700">+0.5 hit</text>
 <text x="301.0" y="292.0" text-anchor="start" font-size="26" fill="#10283f" font-weight="700">=</text>
-<text x="746.0" y="292.0" text-anchor="start" font-size="26" fill="#10283f" font-weight="700">+</text>
+<text x="698.0" y="292.0" text-anchor="start" font-size="26" fill="#10283f" font-weight="700">+</text>
 </svg>

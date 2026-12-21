@@ -10,7 +10,9 @@ The [seven main figures](../analysis/figures.py) use the same rows as the tables
 
 Figures 4 and 5 compare each model's selected group with 19 controls. In Figure 4, filled signs mark a change in top-1 correctness with no change in the pairwise result. To reproduce panel (c), select pair 2 in [ood_clues.csv](ood_clues.csv), order `late`, on both sides. In [ood_scores_4b.csv](ood_scores_4b.csv), subtract the rival's log score from the target's and find the maximum across all sixteen names in each condition. The margins rise from 3.375 to 5.000 and from 0.625 to 1.750 nats. Pluto becomes the most likely answer on both prompts.
 
-Each line in Figure 5 follows one group across three rankings. Tied groups share their mean rank. Below each panel, one mark per group shows the number of correct answers, including ties. The baseline is the unedited model and is excluded from the 20 groups.
+**Figure 5 compares 20 interventions on the same 96 prompts.** The horizontal axis orders groups by their mean pairwise margin after [temperature scaling](../analysis/audit.py). Each point’s height gives the number of correct first choices. The dashed line shows the unedited model, which is excluded from the ranking. Section S5 and Table S6 report the change in mean rank attributable to matching predictions to their prompts.
+
+For panel (c), [compare_interventions](../analysis/extensions.py) sorts the selected group and 19 controls by unrounded scaled margin. Each group is compared with every group to its right. This gives 19 comparisons involving the selected group and 171 between controls. All margins are distinct. The group with the larger margin has more, fewer or equally many correct answers in 129, 47 and 14 comparisons in 4B and 148, 25 and 17 in 1.7B. These counts describe the tested groups, which can share heads. All groups use the same prompts. The [figure tests](../tests/test_paper.py) also compute the counts from the signs of the two score differences.
 
 Figure 6 follows one held-out [bet pair](bets.csv) with grid 1, table 1, points and Pizza as favourite. For each bet, multiply its prize by its ticket share and add the miss payment times the remaining share. Average the two payouts in each row of panel (a). The matrix in (b) counts all 72 pairs by the combination of outcomes before and after ablation. The top left cell counts 52 pairs that repeat a bet under both rules in each run. The bet itself can change between runs, as it does for Fish and Pizza. Shading follows the square root of the count.
 
@@ -106,7 +108,7 @@ python analysis/export.py build/archive build/export
 for file in build/export/*.csv; do cmp "$file" "data/$(basename "$file")" || exit 1; done
 ```
 
-Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.8.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.8.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
+Download the [protocol](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/pairwise-accuracy-protocol.zip) and [measurements](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/pairwise-accuracy-measurements.zip) into `build/`. The second export recovers eight additional CSVs and independently exports `bet_scores.csv` from the same archive. No model weights are needed.
 
 ```sh
 unzip -q build/pairwise-accuracy-protocol.zip -d build

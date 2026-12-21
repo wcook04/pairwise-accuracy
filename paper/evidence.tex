@@ -27,12 +27,12 @@ Selected heads doubled & 13 & 0 & 9 \\
 Matched group A doubled & 4 & 1 & 2 \\
 Matched group B doubled & 2 & 6 & 3 \\}
 \newcommand{\FoodEdits}{Unedited & 41 & 0 & 31 & 45 & 2.32833 & 2.36375 & -0.07083 \\
-Delete L32 H0 & 63 & 1 & 10 & 0 & 2.69875 & 2.73250 & -0.06750 \\
-Delete L32 H22 & 41 & 0 & 31 & 45 & 2.32833 & 2.36375 & -0.07083 \\
-Delete selected & 64 & 1 & 9 & 0 & 2.70000 & 2.73000 & -0.06000 \\
-Delete control & 37 & 0 & 35 & 44 & 2.32694 & 2.38278 & -0.11167 \\
-Transfer selected & 55 & 0 & 17 & 26 & 2.49069 & 2.51278 & -0.04417 \\
-Transfer control & 41 & 1 & 32 & 45 & 2.33333 & 2.36875 & -0.07083 \\
+Ablate 32.0 & 63 & 1 & 10 & 0 & 2.69875 & 2.73250 & -0.06750 \\
+Ablate 32.22 & 41 & 0 & 31 & 45 & 2.32833 & 2.36375 & -0.07083 \\
+Ablate selected three & 64 & 1 & 9 & 0 & 2.70000 & 2.73000 & -0.06000 \\
+Ablate three controls & 37 & 0 & 35 & 44 & 2.32694 & 2.38278 & -0.11167 \\
+Patch selected three & 55 & 0 & 17 & 26 & 2.49069 & 2.51278 & -0.04417 \\
+Patch three controls & 41 & 1 & 32 & 45 & 2.33333 & 2.36875 & -0.07083 \\
 Ignore Fish & 62 & 1 & 11 & 0 & 2.69750 & 2.73500 & -0.07500 \\
 Most tickets & 72 & 0 & 0 & 0 & 2.85000 & 2.85000 & +0.00000 \\}
 \newcommand{\FoodReaders}{20 & 145 & 3 & 2 & 11 & 0 \\
@@ -50,6 +50,8 @@ Most tickets & 72 & 0 & 0 & 0 & 2.85000 & 2.85000 & +0.00000 \\}
 1.7B new boards & Unedited to eight & 96 & \(51\to58\) & 9/2 & \(10\to14\) & 8/4 \\
 1.7B new boards & Eight to early four & 96 & \(58\to51\) & 2/9 & \(14\to13\) & 5/6 \\
 Original 4B letters & Unedited to eight & 192 & \(114\to121\) & 11/4 & \(34\to58\) & 24/0 \\}
+\newcommand{\ReversalsLarge}{47}
+\newcommand{\ReversalsSmall}{25}
 \newcommand{\CrossFit}{4B archived names (48), all eight & +1.661 & -0.369 & +0.462 & --- \\
 4B archived letters (192), all eight & +0.376 & -0.182 & +0.006 & --- \\
 4B re-scored names (48), all eight & +1.687 & -0.295 & +0.548 & 1/20 \\
@@ -61,7 +63,7 @@ Original 4B letters & Unedited to eight & 192 & \(114\to121\) & 11/4 & \(34\to58
 4B archived letters (192), all eight & 6.586 & 5.766 & -0.820 & -0.346 & +0.474 & --- \\
 4B re-scored names (48), all eight & 2.475 & 1.800 & -0.675 & -0.287 & +0.388 & 1/20 \\
 4B new boards (96), all eight & 2.667 & 2.594 & -0.073 & -0.021 & +0.052 & 9/20 \\
-4B new boards (96), early four & 2.667 & 2.521 & -0.146 & -0.177 & -0.031 & 20/20 \\
+4B new boards (96), early four & 2.667 & 2.521 & -0.146 & -0.177 & -0.031 & 19--20/20 \\
 1.7B new boards (96), all eight & 7.510 & 6.146 & -1.365 & -1.068 & +0.297 & 1/20 \\
 1.7B new boards (96), early four & 7.510 & 6.812 & -0.698 & -0.635 & +0.062 & 3/20 \\
 4B Food (144), zero 32.0 & 2.229 & 1.646 & -0.583 & -0.552 & +0.031 & --- \\}
@@ -83,7 +85,7 @@ XOR-specific 8 zeroed & 39/48 & 31/48 & 11/24 & 4.56 & 2.684 & 1.699 & 2.097 & -
 Naming-specific 8 zeroed & 34/48 & 21/48 & 6/24 & 3.11 & 3.541 & 2.086 & 2.245 & -0.130 \\
 Random 8 zeroed (51001) & 42/48 & 37/48 & 14/24 & 8.43 & 1.756 & 1.110 & 1.322 & +0.029 \\
 19 matched controls (range) & 38--43 & 29--36 & 10--14 & 5.96--7.91 & 1.972--3.013 & 1.234--1.626 & 1.553--2.084 & -0.024--+0.025 \\
-Selected 8 rank (of 20) & 2/20 & 1/20 & 1/20 & 1/20 & 1/20 & 1/20 & 1/20 & 1/20 \\}
+Selected 8 rank (of 20) & 1--2/20 & 1/20 & 1/20 & 1/20 & 1/20 & 1/20 & 1/20 & 1/20 \\}
 \newcommand{\ScaleChecks}{4B & Fixed & +0.582 & -0.140 & +0.151 & 1 & 1 \\
 4B & Refitted & +0.326 & -0.146 & +0.017 & 1 & 1 \\
 4B & Standardized & +0.290 & -0.173 & -0.028 & 1 & 1 \\
@@ -140,7 +142,7 @@ Elements (Silver), clean & +0.05 & 18/48 & 1/24 & 9/48 & 2.440 & 2.445 & -0.010 
 4B Late 4 doubled & 72/96 & 45/96 & 4.15 & 2.334 & 1.550 & 1.562 & -0.013 \\
 4B Selected 8 zeroed & 66/96 & 35/96 & 1.86 & 3.001 & 2.114 & 2.134 & -0.088 \\
 4B 19 controls (range) & 69--75 & 41--49 & 3.48--4.38 & 2.122--2.680 & 1.461--1.775 & 1.471--1.798 & -0.031--+0.011 \\
-4B Selected 8 rank (of 20) & 9/20 & 14/20 & 1/20 & 4/20 & 1/20 & 1/20 & 1/20 \\
+4B Selected 8 rank (of 20) & 5--9/20 & 13--14/20 & 1/20 & 4/20 & 1/20 & 1/20 & 1/20 \\
 \midrule 1.7B Unedited & 51/96 & 10/96 & 0.47 & 5.971 & 2.749 & 2.755 & --- \\
 1.7B Selected 8 doubled & 58/96 & 14/96 & 1.26 & 7.420 & 2.639 & 2.660 & -0.012 \\
 1.7B Early 4 doubled & 51/96 & 13/96 & 0.66 & 5.429 & 2.680 & 2.700 & +0.021 \\

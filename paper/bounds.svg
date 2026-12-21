@@ -2,14 +2,14 @@
 <title id="title">Which gains survive reassignment?</title>
 <desc id="desc">On new 4B boards two hits are lost even as the matching benefit increases by 1.5. The best attainable number of hits falls from 51 to 45. Food gains 22 hits despite losing half a hit in matching benefit. The worst payout after ablation beats the best before, but all remain below most tickets.</desc>
 <rect width="1050" height="575" fill="#ffffff"/>
-<text x="8.0" y="27.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(a)  Top-1 hits before and after intervention</text>
-<text x="810.0" y="27.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Change in hits</text>
+<text x="8.0" y="27.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(a)  Correct answers before and after</text>
+<text x="810.0" y="27.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Change in correct answers</text>
 <line x1="8.0" y1="43.0" x2="513.0" y2="43.0" stroke="#a9bdcc" stroke-width="1.6"/>
 <line x1="535.0" y1="43.0" x2="1040.0" y2="43.0" stroke="#a9bdcc" stroke-width="1.6"/>
 <text x="8.0" y="74.0" text-anchor="start" font-size="20" fill="#334155">Task and model</text>
 <text x="206.0" y="74.0" text-anchor="end" font-size="20" fill="#334155">n</text>
 <text x="297.0" y="74.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Observed</text>
-<text x="451.0" y="74.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Best</text>
+<text x="451.0" y="74.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Best order</text>
 <line x1="525.0" y1="51.0" x2="525.0" y2="251.0" stroke="#dbe4ed" stroke-width="1.6"/>
 <text x="602.0" y="74.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Matched</text>
 <text x="770.0" y="74.0" text-anchor="middle" font-size="21" fill="#10283f" font-weight="700">Random</text>
@@ -85,7 +85,7 @@
 <rect x="790.0" y="285.0" width="16.0" height="16.0" fill="#10283f"/>
 <text x="819.0" y="301.0" text-anchor="start" font-size="20" fill="#10283f">Observed</text>
 <line x1="876.5" y1="342.0" x2="876.5" y2="490.0" stroke="#007961" stroke-width="2.5" stroke-dasharray="6,4"/>
-<text x="876.5" y="333.0" text-anchor="middle" font-size="20" fill="#007961" font-weight="700">Most tickets  2.85</text>
+<text x="1037.0" y="333.0" text-anchor="end" font-size="20" fill="#007961" font-weight="700">Always bet on 54 tickets  2.85</text>
 <text x="8.0" y="362.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Unedited</text>
 <line x1="306.6" y1="355.0" x2="444.8" y2="355.0" stroke="#52677b" stroke-width="5.0"/>
 <line x1="306.6" y1="345.0" x2="306.6" y2="365.0" stroke="#52677b" stroke-width="3.0"/>
@@ -94,7 +94,7 @@
 <text x="339.2" y="392.0" text-anchor="middle" font-size="20" fill="#52677b" font-weight="700">2.328</text>
 <text x="293.6" y="362.0" text-anchor="end" font-size="20" fill="#52677b" font-weight="700">2.297</text>
 <text x="457.8" y="362.0" text-anchor="start" font-size="20" fill="#52677b" font-weight="700">2.431</text>
-<text x="8.0" y="469.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Ablate 32.0</text>
+<text x="8.0" y="469.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Ablate head 32.0</text>
 <line x1="713.0" y1="462.0" x2="798.0" y2="462.0" stroke="#174cb0" stroke-width="5.0"/>
 <line x1="713.0" y1="452.0" x2="713.0" y2="472.0" stroke="#174cb0" stroke-width="3.0"/>
 <line x1="798.0" y1="452.0" x2="798.0" y2="472.0" stroke="#174cb0" stroke-width="3.0"/>

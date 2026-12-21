@@ -2,6 +2,10 @@
 
 [Read the paper · 8 pages](paper/report.pdf) · [Supplement · 13 pages](paper/supplement.pdf) · [Inspect the data](data/) · [Reproduce the results](#reproduce-the-results)
 
+We compared 20 groups of attention heads per model on 96 prompts. In Qwen3-4B, one group gave the correct answer the largest average advantage over its rival. When we scored all sixteen choices, that group [tied for thirteenth in accuracy](paper/report.pdf#page=5). In Qwen3-1.7B, one group ranked first on both measures.
+
+## What does a pairwise test miss?
+
 Which of sixteen films fits the clues *cowboy, pixar, rescue*? The intended answer is *Toy Story*. Change *cowboy* to *clownfish* and the answer becomes *Finding Nemo*.
 
 On the first prompt, Qwen3-4B ranks Toy Story above Finding Nemo. It passes the pairwise test. Its first choice is **Titanic**.
@@ -18,9 +22,9 @@ On the original 48 prompts, Qwen3-4B wins the same 43 pairwise comparisons befor
 
 In each of two Qwen3 models, we compare eight selected attention heads with 19 groups of eight heads from the same layers. We double one group’s outputs at a time and score all sixteen choices on 96 new prompts. We use different head selection procedures for the two models.
 
-The **pairwise margin** is the average log odds of the correct answer relative to its rival. **Top-1 accuracy** is the fraction of prompts on which the correct answer ranks first. The middle axis below shows *rank benefit*, the number of places the correct answer gains on average when we match predictions to their own prompts instead of assigning them at random within each pair.
+The **pairwise margin** is the average log odds of the correct answer relative to its rival. **Top-1 accuracy** is the fraction of prompts on which the correct answer ranks first. A larger margin can reflect higher confidence alone. We [fit a temperature on other boards](paper/report.pdf#page=5) before ranking groups by their margins.
 
-[![Of 20 groups per model, the selected group ranks first by scaled margin in both models. It ties for thirteenth with 44 correct answers in Qwen3-4B and ranks first with 14 in Qwen3-1.7B.](paper/controls_ood.svg)](paper/controls_ood.svg)
+[![Each point represents one group, ordered from largest to smallest scaled margin. The selected group gave 44 correct answers in Qwen3-4B and 14 in Qwen3-1.7B.](paper/controls_ood.svg)](paper/controls_ood.svg)
 
 | On 96 new prompts | Pairwise wins | Correct first choices | Rank by scaled margin | Rank by accuracy |
 | --- | ---: | ---: | ---: | ---: |
@@ -31,7 +35,9 @@ In Qwen3-4B, doubling the selected heads gives the largest increase in margin. I
 
 In Qwen3-1.7B, the selected group ranks first on both measures. The [net gain of four](paper/boards.svg) comes from one Sports roll. The model changes Golf to Rowing or Swimming in both clue orders.
 
-Raising confidence alone can increase the margin without changing a single prediction. We [fit a temperature on other boards](paper/report.pdf#page=5) to account for a common change in confidence. Both selected groups still rank first by scaled margin, even when we [leave out any one board](paper/supplement.pdf#page=12).
+**How often did the rankings disagree?** Following [Geng et al.’s convention for counting comparisons](https://arxiv.org/html/2610.02098v2#A1.SS3), we compared every pair of groups once. The group with the larger scaled margin gave fewer correct answers in **47 of 190** comparisons in 4B and **25 of 190** in 1.7B. The totals include 14 and 17 ties in accuracy. The same groups and prompts appear in many comparisons.
+
+Both selected groups still ranked first by scaled margin when we [left out any one board](paper/supplement.pdf#page=12).
 
 ## Why did accuracy fall in Qwen3-4B?
 
@@ -77,7 +83,7 @@ python3 reproduce.py
 python3 -m unittest discover -s tests -v
 ```
 
-The first command checks all 23 tables and ten generated figures. [Rebuild the PDFs or export the data](data/README.md#verification). The [release](https://github.com/wcook04/pairwise-accuracy/releases/tag/v1.8.0) includes the model outputs and inference scripts as separate downloads.
+The first command checks all 23 tables and ten generated figures. [Rebuild the PDFs or export the data](data/README.md#verification). The [release](https://github.com/wcook04/pairwise-accuracy/releases/tag/v1.9.0) includes the model outputs and inference scripts as separate downloads.
 
 | Directory | Contents |
 | --- | --- |

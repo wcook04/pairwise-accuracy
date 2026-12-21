@@ -5,12 +5,12 @@ from . import paired, read, table
 KEYS = ("grid", "table", "frame", "favourite")
 RULES = {
     "top": "Unedited",
-    "target_1": "Delete L32 H0",
-    "control_1": "Delete L32 H22",
-    "target_joint": "Delete selected",
-    "control_joint": "Delete control",
-    "target_transfer": "Transfer selected",
-    "control_transfer": "Transfer control",
+    "target_1": "Ablate 32.0",
+    "control_1": "Ablate 32.22",
+    "target_joint": "Ablate selected three",
+    "control_joint": "Ablate three controls",
+    "target_transfer": "Patch selected three",
+    "control_transfer": "Patch three controls",
     "clean_without_fish": "Ignore Fish",
     "favourite": "Most tickets",
 }
@@ -57,17 +57,17 @@ def returns(pairs, rule):
         fish += (x == "Fish") + (y == "Fish")
         value += actual
         reverse += swapped
-    return dict(
-        hits=hits,
-        both=both,
-        neither=neither,
-        fish=fish,
-        switches=switches,
-        backwards=backwards,
-        value=value,
-        reverse=reverse,
-        random=(value + reverse) / 2,
-    )
+    return {
+        "hits": hits,
+        "both": both,
+        "neither": neither,
+        "fish": fish,
+        "switches": switches,
+        "backwards": backwards,
+        "value": value,
+        "reverse": reverse,
+        "random": (value + reverse) / 2,
+    }
 
 
 def readers():
@@ -126,7 +126,7 @@ def results():
         ]
         for r in ranked[:3]
     ]
-    return dict(FoodEdits=table(edits), FoodReaders=table(readers()), FoodScreen=table(top))
+    return {"FoodEdits": table(edits), "FoodReaders": table(readers()), "FoodScreen": table(top)}
 
 
 def pair_payouts(pairs, arm):
