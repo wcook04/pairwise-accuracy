@@ -3,7 +3,7 @@
 <desc id="desc">Switching from Fish to Pizza under both rules raises expected payout from 1.55 to 2.85. Repeated bets increase from 55 to 61 of 72 pairs. After ablation, ten would be correct if exchanged and one gets both bets right.</desc>
 <rect width="1000" height="331" fill="#ffffff"/>
 <text x="8.0" y="25.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(a)  Bet and expected payout</text>
-<text x="480.0" y="25.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(b)  Same bet or different bets?</text>
+<text x="480.0" y="25.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(b)  Pairs before and after ablation</text>
 <line x1="464.0" y1="7.0" x2="464.0" y2="324.0" stroke="#dbe4ed" stroke-width="2.0"/>
 <text x="189.0" y="74.0" text-anchor="middle" font-size="19" fill="#334155">Miss pays 0</text>
 <text x="315.0" y="74.0" text-anchor="middle" font-size="19" fill="#334155">Miss pays 3</text>

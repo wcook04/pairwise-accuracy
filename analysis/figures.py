@@ -861,7 +861,7 @@ def betting_svg(data):
     )
     el += [
         _text(8, 25, "(a)  Bet and expected payout", 23, INK, weight=700),
-        _text(480, 25, "(b)  Same bet or different bets?", 23, INK, weight=700),
+        _text(480, 25, "(b)  Pairs before and after ablation", 23, INK, weight=700),
         _line(464, 7, 464, 324, GRID, 2),
     ]
     for j, r in enumerate(pair):
