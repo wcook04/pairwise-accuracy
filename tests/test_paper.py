@@ -6,7 +6,7 @@ import unittest
 from collections import Counter, defaultdict
 from decimal import Decimal
 from hashlib import sha256
-from math import log
+from math import exp, log
 from statistics import mean
 from xml.etree import ElementTree
 
@@ -110,8 +110,18 @@ class Paper(unittest.TestCase):
 
     def test_film_probabilities_and_assignment(self):
         movie = ElementTree.parse(PAPER / "movies.svg").getroot()
-        probabilities = [t.text for t in movie.findall("{*}text") if t.text.endswith("%")]
-        self.assertEqual(probabilities, ["23.4%", "75.2%"])
+        labels = [t.text for t in movie.findall("{*}g[@id='film-probabilities']/{*}text")]
+        # Normalize the archived scores here, independently of the figure's own probabilities.
+        scores = [r for r in read("scores", 768) if clues.key(r) == ("1", "early", "0")]
+        shares = []
+        for arm in ("unedited", "doubled"):
+            weights = {r["name"]: exp(float(r[arm])) for r in scores}
+            shares.append({name: w / sum(weights.values()) for name, w in weights.items()})
+        leading = sorted(shares[0], key=shares[0].get, reverse=True)[:5]
+        expected = [[name, *(f"{s[name]:.1%}" for s in shares)] for name in leading]
+        expected.append(["Other eleven", *(f"{1 - sum(s[n] for n in leading):.1%}" for s in shares)])
+        self.assertEqual([labels[i : i + 3] for i in range(0, len(labels), 3)], expected)
+        self.assertEqual(expected[:2], [["Titanic", "34.1%", "14.8%"], ["Toy Story", "23.4%", "75.2%"]])
         svg = ElementTree.parse(PAPER / "assignments.svg").getroot()
         for i, targets in enumerate((("Toy Story", "Finding Nemo"), ("Finding Nemo", "Toy Story"))):
             labels = [t.text for t in svg.findall(f"{{*}}g[@id='assignment-{i}']/{{*}}text")]
@@ -215,7 +225,7 @@ class Paper(unittest.TestCase):
     def test_expected_payout_example(self):
         svg = ElementTree.parse(PAPER / "betting.svg").getroot()
         labels = [t.text for t in svg.findall("{*}g[@id='example-payoffs']/{*}text")]
-        self.assertEqual(labels[:6], ["Best bet", "Pizza", "2.16", "Cake", "3.72", "2.94"])
+        self.assertEqual(labels[:6], ["Optimal bet", "Pizza", "2.16", "Cake", "3.72", "2.94"])
         self.assertEqual(labels[6:12], ["Unedited", "Fish", "0.08", "Fish", "3.02", "1.55"])
         self.assertEqual(labels[12:], ["Ablated", "Pizza", "2.16", "Pizza", "3.54", "2.85"])
 

@@ -1,102 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 331" width="1000" height="331" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 352" width="1040" height="352" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
 <title id="title">Betting decisions before and after ablating head 32.0</title>
-<desc id="desc">Switching from Fish to Pizza under both rules raises expected payout from 1.55 to 2.85. Repeated bets increase from 55 to 61 of 72 pairs. After ablation, ten would be correct if exchanged and one gets both bets right.</desc>
-<rect width="1000" height="331" fill="#ffffff"/>
-<text x="8.0" y="25.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(a)  Bet and expected payout</text>
-<text x="480.0" y="25.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(b)  Pairs before and after ablation</text>
-<line x1="464.0" y1="7.0" x2="464.0" y2="324.0" stroke="#dbe4ed" stroke-width="2.0"/>
-<text x="189.0" y="74.0" text-anchor="middle" font-size="19" fill="#334155">Miss pays 0</text>
-<text x="315.0" y="74.0" text-anchor="middle" font-size="19" fill="#334155">Miss pays 3</text>
-<text x="417.0" y="74.0" text-anchor="middle" font-size="19" fill="#334155">Mean</text>
+<desc id="desc">Switching from Fish to Pizza under both rules raises expected payout from 1.55 to 2.85. The model makes the same bet under both rules in 55 of 72 pairs before ablation and in 61 after it. After ablation, both bets would be optimal if swapped in ten pairs, and both are optimal in one pair.</desc>
+<rect width="1040" height="352" fill="#ffffff"/>
+<text x="8.0" y="25.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(a)  Bets on one pair</text>
+<text x="8.0" y="52.0" text-anchor="start" font-size="19" fill="#334155">with the expected payout of each</text>
+<text x="480.0" y="25.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(b)  Number of pairs by the two bets</text>
+<line x1="464.0" y1="7.0" x2="464.0" y2="345.0" stroke="#dbe4ed" stroke-width="2.0"/>
+<text x="189.0" y="82.0" text-anchor="middle" font-size="19" fill="#334155">w = 0</text>
+<text x="315.0" y="82.0" text-anchor="middle" font-size="19" fill="#334155">w = 3</text>
+<text x="417.0" y="82.0" text-anchor="middle" font-size="19" fill="#334155">Mean</text>
 <g id="example-payoffs">
-<text x="8.0" y="129.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Best bet</text>
-<rect x="129.0" y="86.0" width="120.0" height="73.0" fill="#e4f4ee"/>
-<text x="189.0" y="115.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Pizza</text>
-<text x="189.0" y="144.0" text-anchor="middle" font-size="21" fill="#007961">2.16</text>
-<rect x="255.0" y="86.0" width="120.0" height="73.0" fill="#e4f4ee"/>
-<text x="315.0" y="115.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Cake</text>
-<text x="315.0" y="144.0" text-anchor="middle" font-size="21" fill="#007961">3.72</text>
-<text x="417.0" y="129.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">2.94</text>
-<text x="8.0" y="210.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Unedited</text>
-<rect x="129.0" y="167.0" width="120.0" height="73.0" fill="#eff3f7"/>
-<text x="189.0" y="196.0" text-anchor="middle" font-size="21" fill="#334155" font-weight="400">Fish</text>
-<text x="189.0" y="225.0" text-anchor="middle" font-size="21" fill="#334155">0.08</text>
-<rect x="255.0" y="167.0" width="120.0" height="73.0" fill="#eff3f7"/>
-<text x="315.0" y="196.0" text-anchor="middle" font-size="21" fill="#334155" font-weight="400">Fish</text>
-<text x="315.0" y="225.0" text-anchor="middle" font-size="21" fill="#334155">3.02</text>
-<text x="417.0" y="210.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">1.55</text>
-<text x="8.0" y="291.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Ablated</text>
-<rect x="129.0" y="248.0" width="120.0" height="73.0" fill="#e4f4ee"/>
-<text x="189.0" y="277.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Pizza</text>
-<text x="189.0" y="306.0" text-anchor="middle" font-size="21" fill="#007961">2.16</text>
-<rect x="255.0" y="248.0" width="120.0" height="73.0" fill="#eff3f7"/>
-<text x="315.0" y="277.0" text-anchor="middle" font-size="21" fill="#334155" font-weight="400">Pizza</text>
-<text x="315.0" y="306.0" text-anchor="middle" font-size="21" fill="#334155">3.54</text>
-<text x="417.0" y="291.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">2.85</text>
+<text x="8.0" y="139.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Optimal bet</text>
+<rect x="129.0" y="96.0" width="120.0" height="73.0" fill="#e4f4ee"/>
+<text x="189.0" y="125.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Pizza</text>
+<text x="189.0" y="154.0" text-anchor="middle" font-size="21" fill="#007961">2.16</text>
+<rect x="255.0" y="96.0" width="120.0" height="73.0" fill="#e4f4ee"/>
+<text x="315.0" y="125.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Cake</text>
+<text x="315.0" y="154.0" text-anchor="middle" font-size="21" fill="#007961">3.72</text>
+<text x="417.0" y="139.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">2.94</text>
+<text x="8.0" y="220.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="400">Unedited</text>
+<rect x="129.0" y="177.0" width="120.0" height="73.0" fill="#eff3f7"/>
+<text x="189.0" y="206.0" text-anchor="middle" font-size="21" fill="#334155" font-weight="400">Fish</text>
+<text x="189.0" y="235.0" text-anchor="middle" font-size="21" fill="#334155">0.08</text>
+<rect x="255.0" y="177.0" width="120.0" height="73.0" fill="#eff3f7"/>
+<text x="315.0" y="206.0" text-anchor="middle" font-size="21" fill="#334155" font-weight="400">Fish</text>
+<text x="315.0" y="235.0" text-anchor="middle" font-size="21" fill="#334155">3.02</text>
+<text x="417.0" y="220.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">1.55</text>
+<text x="8.0" y="301.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Ablated</text>
+<rect x="129.0" y="258.0" width="120.0" height="73.0" fill="#e4f4ee"/>
+<text x="189.0" y="287.0" text-anchor="middle" font-size="21" fill="#007961" font-weight="700">Pizza</text>
+<text x="189.0" y="316.0" text-anchor="middle" font-size="21" fill="#007961">2.16</text>
+<rect x="255.0" y="258.0" width="120.0" height="73.0" fill="#eff3f7"/>
+<text x="315.0" y="287.0" text-anchor="middle" font-size="21" fill="#334155" font-weight="400">Pizza</text>
+<text x="315.0" y="316.0" text-anchor="middle" font-size="21" fill="#334155">3.54</text>
+<text x="417.0" y="301.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">2.85</text>
 </g>
-<text x="486.0" y="78.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">Before</text>
-<text x="784.0" y="54.0" text-anchor="middle" font-size="19" fill="#174cb0" font-weight="700">After ablation</text>
-<text x="968.0" y="78.0" text-anchor="middle" font-size="19" fill="#334155">Total</text>
-<text x="641.0" y="80.0" text-anchor="middle" font-size="18" fill="#10283f">Repeat</text>
-<text x="723.0" y="80.0" text-anchor="middle" font-size="18" fill="#10283f">Reverse</text>
-<text x="805.0" y="80.0" text-anchor="middle" font-size="18" fill="#10283f">Optimal</text>
-<text x="887.0" y="80.0" text-anchor="middle" font-size="18" fill="#10283f">Other</text>
+<text x="486.0" y="98.0" text-anchor="start" font-size="19" fill="#10283f" font-weight="700">Before ablation</text>
+<text x="813.0" y="54.0" text-anchor="middle" font-size="19" fill="#174cb0" font-weight="700">After ablation</text>
+<text x="1008.0" y="98.0" text-anchor="middle" font-size="18" fill="#334155">Total</text>
+<text x="696.0" y="78.0" text-anchor="middle" font-size="16.5" fill="#10283f">Same</text>
+<text x="696.0" y="98.0" text-anchor="middle" font-size="16.5" fill="#10283f">bet</text>
+<text x="774.0" y="78.0" text-anchor="middle" font-size="16.5" fill="#10283f">Optimal if</text>
+<text x="774.0" y="98.0" text-anchor="middle" font-size="16.5" fill="#10283f">swapped</text>
+<text x="852.0" y="78.0" text-anchor="middle" font-size="16.5" fill="#10283f">Both</text>
+<text x="852.0" y="98.0" text-anchor="middle" font-size="16.5" fill="#10283f">optimal</text>
+<text x="930.0" y="98.0" text-anchor="middle" font-size="16.5" fill="#10283f">Other</text>
 <g id="before-repeat">
-<text x="486.0" y="120.0" text-anchor="start" font-size="20" fill="#10283f">Repeat</text>
-<rect x="602.0" y="93.0" width="78.0" height="40.0" fill="#385bb6"/>
-<text x="641.0" y="121.0" text-anchor="middle" font-size="22" fill="white" font-weight="700">52</text>
-<rect x="684.0" y="93.0" width="78.0" height="40.0" fill="#ced8ed"/>
-<text x="723.0" y="121.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">2</text>
-<rect x="766.0" y="93.0" width="78.0" height="40.0" fill="#d8e1f1"/>
-<text x="805.0" y="121.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">1</text>
-<rect x="848.0" y="93.0" width="78.0" height="40.0" fill="#f5f7fa"/>
-<text x="887.0" y="121.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
-<text x="968.0" y="121.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">55</text>
+<text x="486.0" y="138.0" text-anchor="start" font-size="18.5" fill="#10283f">Same bet</text>
+<rect x="659.0" y="111.0" width="74.0" height="40.0" fill="#385bb6"/>
+<text x="696.0" y="139.0" text-anchor="middle" font-size="22" fill="white" font-weight="700">52</text>
+<rect x="737.0" y="111.0" width="74.0" height="40.0" fill="#ced8ed"/>
+<text x="774.0" y="139.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">2</text>
+<rect x="815.0" y="111.0" width="74.0" height="40.0" fill="#d8e1f1"/>
+<text x="852.0" y="139.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">1</text>
+<rect x="893.0" y="111.0" width="74.0" height="40.0" fill="#f5f7fa"/>
+<text x="930.0" y="139.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
+<text x="1008.0" y="139.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">55</text>
 </g>
 <g id="before-reverse">
-<text x="486.0" y="164.0" text-anchor="start" font-size="20" fill="#10283f">Reverse</text>
-<rect x="602.0" y="137.0" width="78.0" height="40.0" fill="#d8e1f1"/>
-<text x="641.0" y="165.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">1</text>
-<rect x="684.0" y="137.0" width="78.0" height="40.0" fill="#b8c6e5"/>
-<text x="723.0" y="165.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">5</text>
-<rect x="766.0" y="137.0" width="78.0" height="40.0" fill="#f5f7fa"/>
-<text x="805.0" y="165.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
-<rect x="848.0" y="137.0" width="78.0" height="40.0" fill="#f5f7fa"/>
-<text x="887.0" y="165.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
-<text x="968.0" y="165.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">6</text>
+<text x="486.0" y="182.0" text-anchor="start" font-size="18.5" fill="#10283f">Optimal if swapped</text>
+<rect x="659.0" y="155.0" width="74.0" height="40.0" fill="#d8e1f1"/>
+<text x="696.0" y="183.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">1</text>
+<rect x="737.0" y="155.0" width="74.0" height="40.0" fill="#b8c6e5"/>
+<text x="774.0" y="183.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">5</text>
+<rect x="815.0" y="155.0" width="74.0" height="40.0" fill="#f5f7fa"/>
+<text x="852.0" y="183.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
+<rect x="893.0" y="155.0" width="74.0" height="40.0" fill="#f5f7fa"/>
+<text x="930.0" y="183.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
+<text x="1008.0" y="183.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">6</text>
 </g>
 <g id="before-optimal">
-<text x="486.0" y="208.0" text-anchor="start" font-size="20" fill="#10283f">Optimal</text>
-<rect x="602.0" y="181.0" width="78.0" height="40.0" fill="#f5f7fa"/>
-<text x="641.0" y="209.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
-<rect x="684.0" y="181.0" width="78.0" height="40.0" fill="#f5f7fa"/>
-<text x="723.0" y="209.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
-<rect x="766.0" y="181.0" width="78.0" height="40.0" fill="#f5f7fa"/>
-<text x="805.0" y="209.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
-<rect x="848.0" y="181.0" width="78.0" height="40.0" fill="#f5f7fa"/>
-<text x="887.0" y="209.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
-<text x="968.0" y="209.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">0</text>
+<text x="486.0" y="226.0" text-anchor="start" font-size="18.5" fill="#10283f">Both optimal</text>
+<rect x="659.0" y="199.0" width="74.0" height="40.0" fill="#f5f7fa"/>
+<text x="696.0" y="227.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
+<rect x="737.0" y="199.0" width="74.0" height="40.0" fill="#f5f7fa"/>
+<text x="774.0" y="227.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
+<rect x="815.0" y="199.0" width="74.0" height="40.0" fill="#f5f7fa"/>
+<text x="852.0" y="227.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
+<rect x="893.0" y="199.0" width="74.0" height="40.0" fill="#f5f7fa"/>
+<text x="930.0" y="227.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
+<text x="1008.0" y="227.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">0</text>
 </g>
 <g id="before-other">
-<text x="486.0" y="252.0" text-anchor="start" font-size="20" fill="#10283f">Other</text>
-<rect x="602.0" y="225.0" width="78.0" height="40.0" fill="#a9b9df"/>
-<text x="641.0" y="253.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">8</text>
-<rect x="684.0" y="225.0" width="78.0" height="40.0" fill="#c5d1ea"/>
-<text x="723.0" y="253.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">3</text>
-<rect x="766.0" y="225.0" width="78.0" height="40.0" fill="#f5f7fa"/>
-<text x="805.0" y="253.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
-<rect x="848.0" y="225.0" width="78.0" height="40.0" fill="#f5f7fa"/>
-<text x="887.0" y="253.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
-<text x="968.0" y="253.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">11</text>
+<text x="486.0" y="270.0" text-anchor="start" font-size="18.5" fill="#10283f">Other</text>
+<rect x="659.0" y="243.0" width="74.0" height="40.0" fill="#a9b9df"/>
+<text x="696.0" y="271.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">8</text>
+<rect x="737.0" y="243.0" width="74.0" height="40.0" fill="#c5d1ea"/>
+<text x="774.0" y="271.0" text-anchor="middle" font-size="22" fill="#000000" font-weight="700">3</text>
+<rect x="815.0" y="243.0" width="74.0" height="40.0" fill="#f5f7fa"/>
+<text x="852.0" y="271.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
+<rect x="893.0" y="243.0" width="74.0" height="40.0" fill="#f5f7fa"/>
+<text x="930.0" y="271.0" text-anchor="middle" font-size="22" fill="#52677b" font-weight="400">0</text>
+<text x="1008.0" y="271.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">11</text>
 </g>
-<line x1="486.0" y1="275.0" x2="991.0" y2="275.0" stroke="#a9bdcc" stroke-width="1.6"/>
-<line x1="929.0" y1="61.0" x2="929.0" y2="322.0" stroke="#a9bdcc" stroke-width="1.5"/>
+<line x1="486.0" y1="293.0" x2="1032.0" y2="293.0" stroke="#a9bdcc" stroke-width="1.6"/>
+<line x1="976.0" y1="61.0" x2="976.0" y2="340.0" stroke="#a9bdcc" stroke-width="1.5"/>
 <g id="after-totals">
-<text x="486.0" y="309.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">Total</text>
-<text x="641.0" y="309.0" text-anchor="middle" font-size="23" fill="#174cb0" font-weight="700">61</text>
-<text x="723.0" y="309.0" text-anchor="middle" font-size="23" fill="#174cb0" font-weight="700">10</text>
-<text x="805.0" y="309.0" text-anchor="middle" font-size="23" fill="#174cb0" font-weight="700">1</text>
-<text x="887.0" y="309.0" text-anchor="middle" font-size="23" fill="#174cb0" font-weight="700">0</text>
-<text x="968.0" y="309.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">72</text>
+<text x="486.0" y="327.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">Total</text>
+<text x="696.0" y="327.0" text-anchor="middle" font-size="23" fill="#174cb0" font-weight="700">61</text>
+<text x="774.0" y="327.0" text-anchor="middle" font-size="23" fill="#174cb0" font-weight="700">10</text>
+<text x="852.0" y="327.0" text-anchor="middle" font-size="23" fill="#174cb0" font-weight="700">1</text>
+<text x="930.0" y="327.0" text-anchor="middle" font-size="23" fill="#174cb0" font-weight="700">0</text>
+<text x="1008.0" y="327.0" text-anchor="middle" font-size="22" fill="#10283f" font-weight="700">72</text>
 </g>
 </svg>

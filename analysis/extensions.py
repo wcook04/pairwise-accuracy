@@ -580,11 +580,11 @@ def results(data=None):
         ("10_E_2x", "Early 4 doubled (10)"),
         ("01_L_2x", "Late 4 doubled (01)"),
         ("11_EL_2x", "All 8 doubled (11)"),
-        ("11_frozen_2x", r"All doubled, clean outputs"),
+        ("11_frozen_2x", r"All doubled, unedited outputs"),
         ("11_add_clean_copy", r"Add clean copy to live heads"),
         ("10_clamp_L_to_00", r"Early doubled, late outputs from $00$"),
         ("11_clamp_L_to_01", r"All doubled, late outputs from $01$"),
-        ("00_clamp_L_to_10", r"Clean, late outputs from $10$"),
+        ("00_clamp_L_to_10", r"Unedited, late outputs from $10$"),
         ("01_clamp_L_to_11", r"Late doubled, late outputs from $11$"),
     ):
         r = e2a["res"][key]
@@ -633,10 +633,10 @@ def results(data=None):
         rl = mbets["qwen3-4b"]["full"][card]["delete_L32H22"]
         rm = mbets["qwen3-4b"]["full"][card]["ignore_dist"]
         for arm_lbl, r, d_str in (
-            (f"{card.title()} ({D}), clean", rc, f"{dla_D:+.2f}"),
-            (r"\quad delete L32 H0", rd, "---"),
-            (r"\quad delete L32 H22 (ctrl)", rl, "---"),
-            (r"\quad ignore distractor", rm, "---"),
+            (f"{card.title()} ({D}), unedited", rc, f"{dla_D:+.2f}"),
+            (r"\quad ablate 32.0", rd, "---"),
+            (r"\quad ablate 32.22 (control)", rl, "---"),
+            (r"\quad exclude distractor", rm, "---"),
         ):
             bw_s = "---" if r is rc else f"{r['bw']['net']:+.3f}"
             mbet_rows.append(
@@ -814,9 +814,9 @@ def clue_comparisons(data):
     transfer4 = data["exp3a"]["res"]
     transfer17 = data["exp3b"]["res"]
     return (
-        ("4B archived names (48), all eight", archive["names"], "doubled"),
-        ("4B archived letters (192), all eight", archive["letters"], "doubled"),
-        ("4B re-scored names (48), all eight", data["exp1"]["res"], "doubled"),
+        ("4B original (48), all eight", archive["names"], "doubled"),
+        ("4B original, letters (192), all eight", archive["letters"], "doubled"),
+        ("4B original, rerun (48), all eight", data["exp1"]["res"], "doubled"),
         ("4B new boards (96), all eight", transfer4, "doubled"),
         ("4B new boards (96), early four", transfer4, "E_2x"),
         ("1.7B new boards (96), all eight", transfer17, "doubled"),
@@ -942,7 +942,7 @@ def transition_counts(summary):
     small = summary["exp3b"]["res"]
     specs = [
         ("Original 4B names", "Unedited to eight", orig["unedited"], orig["doubled"]),
-        ("4B re-scored names", "Eight to early four", mps["doubled"], mechanics["10_E_2x"]),
+        ("Original 4B names, rerun", "Eight to early four", mps["doubled"], mechanics["10_E_2x"]),
         ("4B new boards", "Unedited to eight", four["unedited"], four["doubled"]),
         ("4B new boards", "Eight to early four", four["doubled"], four["E_2x"]),
         ("1.7B new boards", "Unedited to eight", small["unedited"], small["doubled"]),

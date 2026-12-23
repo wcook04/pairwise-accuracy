@@ -2,11 +2,11 @@
 <title id="title">Rescaling changes log loss even when ranks stay fixed</title>
 <desc id="desc">On the original prompts, higher confidence reduces actual loss and raises random loss. On new boards the eight-head edit raises raw loss in both models and lowers it after scaling. Scaled margins rise and scaled loss falls for all six single-board omissions in each model.</desc>
 <rect width="1030" height="590" fill="#ffffff"/>
-<text x="8.0" y="28.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(a)  Uniform rescaling</text>
+<text x="8.0" y="28.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(a)  Scaling the scores</text>
 <text x="8.0" y="61.0" text-anchor="start" font-size="19" fill="#334155">Original 4B predictions · loss in nats</text>
 <line x1="424.0" y1="7.0" x2="424.0" y2="382.0" stroke="#dbe4ed" stroke-width="2.0"/>
-<text x="448.0" y="28.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(b)  Head amplification</text>
-<text x="448.0" y="61.0" text-anchor="start" font-size="19" fill="#334155">Change in matched loss (lower is better)</text>
+<text x="448.0" y="28.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(b)  Doubling heads</text>
+<text x="448.0" y="61.0" text-anchor="start" font-size="19" fill="#334155">Change in matched loss, in nats per prompt</text>
 <line x1="51.0" y1="265.9" x2="300.0" y2="265.9" stroke="#dbe4ed" stroke-width="1.5"/>
 <text x="41.0" y="271.9" text-anchor="end" font-size="17" fill="#334155">1.5</text>
 <line x1="51.0" y1="197.4" x2="300.0" y2="197.4" stroke="#dbe4ed" stroke-width="1.5"/>
@@ -71,13 +71,12 @@
 <rect x="653.6" y="326.0" width="12.0" height="12.0" fill="#174cb0"/>
 <text x="896.0" y="339.0" text-anchor="end" font-size="20" fill="#52677b">+1.449</text>
 <text x="1010.0" y="339.0" text-anchor="end" font-size="21" fill="#174cb0" font-weight="700">−0.095</text>
-<text x="1010.0" y="375.0" text-anchor="end" font-size="18" fill="#334155">Nats per prompt</text>
 <line x1="8.0" y1="396.0" x2="1020.0" y2="396.0" stroke="#a9bdcc" stroke-width="1.5"/>
-<text x="8.0" y="431.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(c)  Omit one board and refit</text>
+<text x="8.0" y="431.0" text-anchor="start" font-size="23" fill="#10283f" font-weight="700">(c)  Leaving out one board</text>
 <line x1="481.0" y1="424.0" x2="547.0" y2="424.0" stroke="#52677b" stroke-width="3.0"/>
 <circle cx="481.0" cy="424.0" r="4.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <circle cx="547.0" cy="424.0" r="4.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
-<text x="560.0" y="431.0" text-anchor="start" font-size="19" fill="#334155">Six omissions (range)</text>
+<text x="560.0" y="431.0" text-anchor="start" font-size="19" fill="#334155">Range over six omissions</text>
 <rect x="807.0" y="417.0" width="14.0" height="14.0" fill="#174cb0"/>
 <text x="834.0" y="431.0" text-anchor="start" font-size="19" fill="#334155">All six boards</text>
 <text x="161.0" y="467.0" text-anchor="start" font-size="20" fill="#10283f" font-weight="700">Change in scaled D (nats)</text>

@@ -1,20 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 588" width="1080" height="588" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 622" width="1080" height="622" role="img" aria-labelledby="title desc" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
 <title id="title">Does the group with the largest pairwise margin give the most correct answers?</title>
-<desc id="desc">The selected group ranks first by scaled margin in both models. It answers 44 of 96 prompts correctly in Qwen3-4B (tied for 13th) and 14 in Qwen3-1.7B (first). The group with the larger margin gets fewer answers right in 47 and 25 of 190 comparisons, respectively.</desc>
-<rect width="1080" height="588" fill="#ffffff"/>
+<desc id="desc">The selected group has the largest scaled margin in both models. It answers 44 of 96 prompts correctly in Qwen3-4B (tied for 13th) and 14 in Qwen3-1.7B (first). The group with the larger margin gets fewer answers right in 47 and 25 of 190 comparisons, respectively.</desc>
+<rect width="1080" height="622" fill="#ffffff"/>
 <rect x="11.0" y="10.0" width="17.0" height="17.0" fill="#174cb0"/>
 <text x="40.0" y="26.0" text-anchor="start" font-size="21" fill="#10283f" font-weight="700">Selected group</text>
 <circle cx="265.0" cy="18.0" r="6.0" fill="#52677b" stroke="#52677b" stroke-width="1.4"/>
 <text x="282.0" y="26.0" text-anchor="start" font-size="21" fill="#10283f">Layer-matched control</text>
 <line x1="581.0" y1="18.0" x2="644.0" y2="18.0" stroke="#52677b" stroke-width="2.4" stroke-dasharray="8,5"/>
 <text x="659.0" y="26.0" text-anchor="start" font-size="21" fill="#10283f">Unedited model</text>
-<text x="1068.0" y="26.0" text-anchor="end" font-size="21" fill="#334155">96 prompts</text>
 <line x1="540.0" y1="48.0" x2="540.0" y2="394.0" stroke="#dbe4ed" stroke-width="2.0"/>
 <text x="8.0" y="72.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(a)  Qwen3-4B</text>
 <text x="516.0" y="72.0" text-anchor="end" font-size="23" fill="#174cb0" font-weight="700">44 correct · rank 13 (tie)</text>
 <line x1="8.0" y1="88.0" x2="518.0" y2="88.0" stroke="#a9bdcc" stroke-width="1.6"/>
-<text x="8.0" y="118.0" text-anchor="start" font-size="20" fill="#334155">Correct answers</text>
-<text x="516.0" y="118.0" text-anchor="end" font-size="20" fill="#334155">Unedited  46</text>
+<text x="8.0" y="118.0" text-anchor="start" font-size="20" fill="#334155">Correct answers, of 96</text>
+<text x="516.0" y="118.0" text-anchor="end" font-size="20" fill="#334155">unedited model: 46</text>
 <text x="37.0" y="330.0" text-anchor="end" font-size="19" fill="#334155">40</text>
 <line x1="48.0" y1="323.0" x2="517.0" y2="323.0" stroke="#dbe4ed" stroke-width="1.5"/>
 <text x="37.0" y="294.0" text-anchor="end" font-size="19" fill="#334155">42</text>
@@ -95,21 +94,21 @@
 <text x="270.0" y="353.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="400">10</text>
 <text x="385.0" y="353.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="400">15</text>
 <text x="500.0" y="353.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="400">20</text>
-<text x="279.0" y="389.0" text-anchor="middle" font-size="21" fill="#10283f">Rank by scaled margin (1 is best)</text>
-<text x="8.0" y="497.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Qwen3-4B</text>
+<text x="279.0" y="389.0" text-anchor="middle" font-size="21" fill="#10283f">Rank by scaled margin (1 = largest)</text>
+<text x="8.0" y="536.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Qwen3-4B</text>
 <g id="exp3a-comparisons">
-<rect x="179.0" y="466.0" width="600.9" height="46.0" fill="#dbe8f7"/>
-<text x="479.5" y="497.0" text-anchor="middle" font-size="23" fill="#10283f" font-weight="700">129</text>
-<rect x="781.9" y="466.0" width="217.7" height="46.0" fill="#a3480b"/>
-<text x="890.7" y="497.0" text-anchor="middle" font-size="23" fill="white" font-weight="700">47</text>
-<rect x="1001.6" y="466.0" width="63.4" height="46.0" fill="#e7edf2"/>
-<text x="1033.3" y="497.0" text-anchor="middle" font-size="23" fill="#10283f" font-weight="700">14</text>
+<rect x="179.0" y="505.0" width="600.9" height="46.0" fill="#dbe8f7"/>
+<text x="479.5" y="536.0" text-anchor="middle" font-size="23" fill="#10283f" font-weight="700">129</text>
+<rect x="781.9" y="505.0" width="217.7" height="46.0" fill="#a3480b"/>
+<text x="890.7" y="536.0" text-anchor="middle" font-size="23" fill="white" font-weight="700">47</text>
+<rect x="1001.6" y="505.0" width="63.4" height="46.0" fill="#e7edf2"/>
+<text x="1033.3" y="536.0" text-anchor="middle" font-size="23" fill="#10283f" font-weight="700">14</text>
 </g>
 <text x="557.0" y="72.0" text-anchor="start" font-size="24" fill="#10283f" font-weight="700">(b)  Qwen3-1.7B</text>
 <text x="1065.0" y="72.0" text-anchor="end" font-size="23" fill="#174cb0" font-weight="700">14 correct · rank 1</text>
 <line x1="557.0" y1="88.0" x2="1067.0" y2="88.0" stroke="#a9bdcc" stroke-width="1.6"/>
-<text x="557.0" y="118.0" text-anchor="start" font-size="20" fill="#334155">Correct answers</text>
-<text x="1065.0" y="118.0" text-anchor="end" font-size="20" fill="#334155">Unedited  10</text>
+<text x="557.0" y="118.0" text-anchor="start" font-size="20" fill="#334155">Correct answers, of 96</text>
+<text x="1065.0" y="118.0" text-anchor="end" font-size="20" fill="#334155">unedited model: 10</text>
 <text x="586.0" y="330.0" text-anchor="end" font-size="19" fill="#334155">4</text>
 <line x1="597.0" y1="323.0" x2="1066.0" y2="323.0" stroke="#dbe4ed" stroke-width="1.5"/>
 <text x="586.0" y="294.0" text-anchor="end" font-size="19" fill="#334155">6</text>
@@ -190,22 +189,22 @@
 <text x="819.0" y="353.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="400">10</text>
 <text x="934.0" y="353.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="400">15</text>
 <text x="1049.0" y="353.0" text-anchor="middle" font-size="20" fill="#10283f" font-weight="400">20</text>
-<text x="828.0" y="389.0" text-anchor="middle" font-size="21" fill="#10283f">Rank by scaled margin (1 is best)</text>
-<text x="8.0" y="559.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Qwen3-1.7B</text>
+<text x="828.0" y="389.0" text-anchor="middle" font-size="21" fill="#10283f">Rank by scaled margin (1 = largest)</text>
+<text x="8.0" y="594.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">Qwen3-1.7B</text>
 <g id="exp3b-comparisons">
-<rect x="179.0" y="528.0" width="689.7" height="46.0" fill="#dbe8f7"/>
-<text x="523.9" y="559.0" text-anchor="middle" font-size="23" fill="#10283f" font-weight="700">148</text>
-<rect x="870.7" y="528.0" width="114.8" height="46.0" fill="#a3480b"/>
-<text x="928.1" y="559.0" text-anchor="middle" font-size="23" fill="white" font-weight="700">25</text>
-<rect x="987.5" y="528.0" width="77.5" height="46.0" fill="#e7edf2"/>
-<text x="1026.3" y="559.0" text-anchor="middle" font-size="23" fill="#10283f" font-weight="700">17</text>
+<rect x="179.0" y="563.0" width="689.7" height="46.0" fill="#dbe8f7"/>
+<text x="523.9" y="594.0" text-anchor="middle" font-size="23" fill="#10283f" font-weight="700">148</text>
+<rect x="870.7" y="563.0" width="114.8" height="46.0" fill="#a3480b"/>
+<text x="928.1" y="594.0" text-anchor="middle" font-size="23" fill="white" font-weight="700">25</text>
+<rect x="987.5" y="563.0" width="77.5" height="46.0" fill="#e7edf2"/>
+<text x="1026.3" y="594.0" text-anchor="middle" font-size="23" fill="#10283f" font-weight="700">17</text>
 </g>
 <line x1="8.0" y1="407.0" x2="1068.0" y2="407.0" stroke="#a9bdcc" stroke-width="1.6"/>
-<text x="8.0" y="444.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">(c)  Accuracy of the group with the larger margin</text>
-<rect x="663.0" y="425.0" width="20.0" height="20.0" fill="#dbe8f7"/>
-<text x="692.0" y="443.0" text-anchor="start" font-size="20" fill="#10283f">Higher</text>
-<rect x="815.0" y="425.0" width="20.0" height="20.0" fill="#a3480b"/>
-<text x="844.0" y="443.0" text-anchor="start" font-size="20" fill="#10283f">Lower</text>
-<rect x="958.0" y="425.0" width="20.0" height="20.0" fill="#e7edf2"/>
-<text x="987.0" y="443.0" text-anchor="start" font-size="20" fill="#10283f">Tied</text>
+<text x="8.0" y="444.0" text-anchor="start" font-size="22" fill="#10283f" font-weight="700">(c)  In 190 comparisons of two groups, the group with the larger margin gives</text>
+<rect x="179.0" y="467.0" width="20.0" height="20.0" fill="#dbe8f7"/>
+<text x="208.0" y="485.0" text-anchor="start" font-size="20" fill="#10283f">more correct answers</text>
+<rect x="460.0" y="467.0" width="20.0" height="20.0" fill="#a3480b"/>
+<text x="489.0" y="485.0" text-anchor="start" font-size="20" fill="#10283f">fewer correct answers</text>
+<rect x="747.0" y="467.0" width="20.0" height="20.0" fill="#e7edf2"/>
+<text x="776.0" y="485.0" text-anchor="start" font-size="20" fill="#10283f">equally many correct answers</text>
 </svg>

@@ -7,7 +7,7 @@ authors:
     given-names: Will
 license: Apache-2.0
 repository-code: "https://github.com/wcook04/pairwise-accuracy"
-version: 1.10.2
+version: 1.11.0
 preferred-citation:
   type: report
   title: "What Pairwise Accuracy Misses in a Language Model Intervention"
@@ -15,7 +15,7 @@ preferred-citation:
     - family-names: Cook
       given-names: Will
   year: 2026
-  url: "https://github.com/wcook04/pairwise-accuracy/blob/v1.10.2/paper/report.pdf"
+  url: "https://github.com/wcook04/pairwise-accuracy/blob/v1.11.0/paper/report.pdf"
 references:
   - type: software
     title: "Chameleon Active Design"
