@@ -44,7 +44,7 @@
 
 \setlength{\parindent}{1em}
 \setlength{\emergencystretch}{1.5em}
-\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.10.0/#1}{#2}}
+\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.10.1/#1}{#2}}
 \newcommand{\supp}[1]{\resource{paper/supplement.pdf\#page=#1}{Section~S#1}}
 \begin{document}
 \special{pdf:minorversion 7}
@@ -132,7 +132,7 @@ We multiplied the eight heads' contributions to the residual stream by two at ev
 We ran each prompt twice, with and without doubling the earlier heads. In each direction (Figure~\ref{fig:patches}b), we copied the four later heads' outputs from one run into the other, before the output projection, at every prompt and answer position.
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{mechanisms.pdf}
-\caption{\textbf{Effects of single-head interventions and activation patching on $D$.} (a) We zero or double one head at a time. Layer and head indices start at zero. (b) Each bracket compares the same model with and without a patch. The bars show changes from the unedited model. The right column gives the effect of the patch alone.}
+\caption{\textbf{Effects of single-head interventions and activation patching on $D$.} (a) We zero or double one head at a time. Layer and head indices start at zero. (b) Each bracket compares the same model with and without a patch. The bars show changes from the unedited model. The right column gives the effect of the patch alone. Head 21.19 has the largest effect in (a).}
 \label{fig:patches}
 \end{figure}
 
@@ -151,7 +151,7 @@ We kept the 4B heads. In 1.7B we ranked heads by gradient on the original prompt
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{boards.pdf}
-\caption{\textbf{Change in the pairwise margin on each new board.} (a,b) Lines span the controls. Plus and minus signs mark corrections and new errors. Filled signs mean the pairwise outcome stayed the same. (c) Both margins increased, but \emph{Pluto} ranked first.}
+\caption{\textbf{Change in the pairwise margin on each new board.} (a,b) Lines span the controls. Plus and minus signs mark corrections and new errors. Filled signs mean the pairwise outcome stayed the same. The selected group has the largest increase on all six boards. (c) Both margins increased, but \emph{Pluto} ranked first.}
 \label{fig:boards}
 \end{figure}
 
@@ -233,7 +233,7 @@ We zeroed each of 224 Qwen3-4B heads separately at the final prompt token. On 14
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{betting.pdf}
-\caption{\textbf{Bets before and after ablating head 32.0.} (a) Switching from Fish to Pizza earns 1.30 more per bet on average. (b) Rows count pairs before ablation, columns after. \emph{Optimal} gets both bets right. \emph{Reverse} gets both right if swapped. \emph{Other} switches involve Fish.}
+\caption{\textbf{Bets before and after ablating head 32.0.} (a) Switching from Fish to Pizza earns 1.30 more per bet on average. (b) Rows count pairs before ablation, columns after. \emph{Optimal} gets both bets right. \emph{Reverse} gets both right if swapped. \emph{Other} switches involve Fish. After ablation the model repeated its bet in 61 of 72 pairs.}
 \label{fig:food}
 \end{figure}
 
