@@ -649,8 +649,12 @@ class Paper(unittest.TestCase):
                 self.assertAlmostEqual(margin, 2 * ((after[1] - before[1]) - changes[-1]))
                 self.assertLess(loss, 0)
                 self.assertGreater(margin, 0)
-                if experiment == "exp3a" and omitted == "landmarks":
-                    self.assertAlmostEqual(after[1] - before[1], -0.011, places=3)
+                if experiment == "exp3a":
+                    printed = {"landmarks": "-0.011", "sports": "-0.010", "astronomy": "-0.003"}
+                    if omitted in printed:
+                        self.assertEqual(f"{after[1] - before[1]:.3f}", printed[omitted])
+                    else:
+                        self.assertGreater(after[1], before[1])
             self.assertEqual((f"{min(changes):.3f}", f"{max(changes):.3f}"), published)
 
     def test_hit_assignment_and_recovery(self):

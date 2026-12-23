@@ -44,7 +44,7 @@
 
 \setlength{\parindent}{1em}
 \setlength{\emergencystretch}{1.5em}
-\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.10.1/#1}{#2}}
+\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.10.2/#1}{#2}}
 \begin{document}
 \special{pdf:minorversion 7}
 \maketitle
@@ -548,7 +548,7 @@ Model & Scaling & $\Delta D$ & $\Delta L_{\rm match}$ & $\Delta L_{\rm random}$ 
 \bottomrule
 \end{tabular*}
 \end{table}
-In 4B, log loss under random assignment falls after standardization or when we omit Landmarks ($-0.011$ nats).
+In 4B, log loss under random assignment falls after standardization. It also falls when we omit Landmarks ($-0.011$ nats), Sports ($-0.010$) or Astronomy ($-0.003$).
 
 \begin{table}[H]\centering\footnotesize
 \caption{\textbf{Rank of the selected eight among twenty groups after omitting a board.} Ranks use 80 prompts and four-board fits. Benefit measures changes in places gained from matching. Ranges show ties.}
