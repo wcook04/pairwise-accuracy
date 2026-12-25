@@ -1,6 +1,6 @@
 # What Pairwise Accuracy Misses in a Language Model Intervention
 
-[Read the paper · 11 pages](paper/report.pdf) · [Supplement · 15 pages](paper/supplement.pdf) · [Inspect the data](data/) · [Reproduce the results](#reproduce-the-results)
+[Read the paper · 11 pages](paper/report.pdf) · [Supplement · 16 pages](paper/supplement.pdf) · [Inspect the data](data/) · [Reproduce the results](#reproduce-the-results)
 
 Some studies of language models measure the effect of an intervention by the log odds of the correct answer over one incorrect answer. We test whether an intervention that increases these log odds also gives more correct answers when the model chooses among sixteen. In each of two Qwen3 models we doubled the outputs of 20 groups of eight attention heads, one group at a time, and scored 96 new prompts. In Qwen3-4B, the group with the largest increase in the log odds gave 44 correct answers, compared with 46 for the unedited model, and [12 of the other 19 groups gave more than 44](paper/report.pdf#page=6). In Qwen3-1.7B, the group with the largest increase also gave the most correct answers.
 

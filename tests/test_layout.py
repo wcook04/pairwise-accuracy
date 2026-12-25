@@ -40,11 +40,11 @@ FROZEN = {
     "paper/interaction.svg": "f120728198661fd948288180e3659023624eeb0b355bf51165b57d9a2acd52e4",
     "paper/mechanisms.svg": "0f45fbe9ab59f57c6572f7ae2922c22188dacd2a67f7f14b12d819e83addc50a",
     "paper/movies.svg": "cd092526bfea3f6ed6bedb99fa8991d981ffc003d68893b8d51e142faa5b7642",
-    "paper/report.pdf": "7aab65abcf86a8cb242ad813f87da16b4bcb5b78fcb2333ee63053d9b19f8ca6",
-    "paper/report.tex": "d4e87c1600edbeec01277216e7e0c0e63895ab0d421e63fd6a9857badfff7cc2",
+    "paper/report.pdf": "d5a63a91437b385ceddfb1e3aebbec4fa30df5f27c5fc25356ac8dafd7e23b5f",
+    "paper/report.tex": "4fd3f15a19ab34ad16e257eefc6e6711328142c042007b9163e27c607fdea4d9",
     "paper/runner-up.svg": "9cc0ba5f606d7a053cdf2723b50475a4c7bde3cad43d5d9c6b4046a5bfdcde09",
-    "paper/supplement.pdf": "7d75a369fb06ccdcb37db539d246b4625def8712a960aa81d0b2ba806de28471",
-    "paper/supplement.tex": "3b400cf42aa7dfcbe7d3875245dd542327b02727cce0225aa753d2d30f297a2f",
+    "paper/supplement.pdf": "dcc6dedf94f663d8c68aac250d5e3232c4d14c315875381c800c263181ea2461",
+    "paper/supplement.tex": "e6d983765a86f67e4da43d2f1ab0bc16f8ba5151ee6d61a80730d8b9ceb19541",
 }
 REQUIRED = set(FROZEN) | {
     ".github/dependabot.yml",

@@ -44,7 +44,7 @@
 
 \setlength{\parindent}{1em}
 \setlength{\emergencystretch}{1.5em}
-\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.11.0/#1}{#2}}
+\newcommand{\resource}[2]{\href{https://github.com/wcook04/pairwise-accuracy/blob/v1.11.1/#1}{#2}}
 \begin{document}
 \special{pdf:minorversion 7}
 \maketitle
@@ -366,6 +366,8 @@ Setting & Part of secret & Other board violation & Final pass \\
 \bottomrule
 \end{tabular*}
 \end{table}
+
+Table~\ref{tab:speaker} reports the second of two versions of this test. In the \studyfile{docs/last-word/copy-context.md}{first version}, on the same twelve contexts, the instructions allowed the model to repeat an earlier clue, and 2 of 24 first proposals contained part of the secret word in each of the four settings. The increase from 3 to 13 therefore appears under only one of the two sets of instructions. The referee's rules differed as well, so we cannot attribute the difference to the instructions alone.
 
 Across the twelve contexts, doubling the eight heads increased the mean probability of the first token of the secret word, summed over its case and space variants, from 0.049 to 0.224. Doubling only the early four increased it to 0.175. For the single form with a leading space, the early four account for \EarlyShareSpeaker{} of the mean increase in \emph{log} probability. We did not patch the head outputs in this task.
 
