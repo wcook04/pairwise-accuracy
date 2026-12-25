@@ -92,6 +92,8 @@ The first command checks all 23 tables and ten generated figures. [Rebuild the P
 | [analysis/](analysis/) | [Clues](analysis/clues.py), [bets](analysis/bets.py), [scoring](analysis/audit.py), [comparisons](analysis/extensions.py), [figures](analysis/figures.py) and [archive export](analysis/export.py) |
 | [tests/](tests/) | Numerical checks, examples, input hashes and release layout |
 
+A later study tests whether language models tell a customer that an item on their list is sponsored: [Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer](https://github.com/wcook04/sponsorship-labels).
+
 Will Cook · [Citation](CITATION.cff) · [Apache 2.0](LICENSE) · [Credits](NOTICE) · [Original study](https://github.com/wcook04/chameleon-active-design/tree/v0.1.1)
 
 For corrections, open an issue with the affected row and command or send a pull request with a regression test.
